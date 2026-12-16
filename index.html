@@ -860,6 +860,17 @@ strong{font-weight:600;color:var(--ink)}
 .svc ol li::before{font-weight:600!important;font-size:13px!important;letter-spacing:.04em!important}
 .gw2 b{font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
 .ab .q{font-family:"PF",serif!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.08!important;font-size:clamp(38px,4vw,64px)!important}
+
+/* ===== v18: hero meta without rules — a status pill and a quiet locator ===== */
+.hero .meta{border:0!important;padding-top:0!important;padding-bottom:0!important;align-items:center;margin-bottom:clamp(28px,3vw,48px)}
+.hero .meta>div:first-child>span:last-child{display:inline-block}
+.hero .meta>div:first-child{display:flex;align-items:center}
+.hero .meta>div:first-child{width:fit-content;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:#FADDE8;color:#B3001B!important;box-shadow:inset 0 0 0 1px rgba(207,10,44,.25)}
+.hero .meta .dot{width:8px!important;height:8px!important;border-radius:50%!important;background:#CF0A2C!important;clip-path:none!important;position:relative;flex:none;margin:0!important}
+.hero .meta .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#CF0A2C;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}
+.hero .meta>div:last-child{color:#6B3A4C!important;justify-self:end}
+@media (max-width:700px){.hero .meta>div{grid-column:1/-1!important;text-align:left!important;justify-self:start}.hero .meta>div:last-child{margin-top:10px}}
 </style>
 </head>
 <body>
