@@ -1,6 +1,6 @@
-# Berenise Ramirez · Portfolio
+# the SIS · Estudio de diseño gráfico
 
-Brand design case for **Baza**, a Latin American home-appliance brand: brand strategy, identity, packaging, product photography, editorial, web and internal communication.
+Web del estudio the SIS: identidad, packaging, ilustración, editorial, motion y UX/UI. Argentina, para toda Latinoamérica.
 
-Graphic Designer · brand identity lead — Buenos Aires, Argentina.
-Contact: berennise.ramirez@gmail.com · behance.net/bereniseramirez · linkedin.com/in/bereniseramirez1
+- `/` — sitio del estudio
+- `/baza/` — caso completo Baza (identidad, packaging, fotografía, manuales y web)
