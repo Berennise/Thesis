@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the SIS · Conozcámonos</title>
+<meta name="description" content="Un cuestionario corto para conocernos antes de la primera charla.">
+<meta property="og:title" content="the SIS · Conozcámonos">
+<meta property="og:description" content="Contanos de tu marca en un par de minutos. Te respondemos en 48 horas.">
+<meta property="og:image" content="../og.jpg">
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:"PF";src:url(../fonts/playfair.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IT";src:url(../fonts/isans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Bod";src:url(../fonts/cormorant-bi.woff2) format("woff2");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:"Bod";src:url(../fonts/cormorant-bi.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
+:root{--rosa:#F5C6DA;--rc:#FADDE8;--rojo:#CF0A2C;--rp:#B3001B;--ci:#6B3A4C;--tinta:#1E1A1C;--azul:#5A6EAC;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--rosa);color:var(--tinta);font:400 17px/1.6 "IT",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .23 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.lab{font:600 11.5px/1.3 "IT";letter-spacing:.11em;text-transform:uppercase}
+.it{font-family:"Bod";font-style:italic;font-weight:700}
+
+/* frame */
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px)}
+header img{height:40px;display:block}
+header .back{display:flex;gap:10px;align-items:center;color:var(--rojo);text-decoration:none}
+.bar{position:fixed;left:0;right:0;top:0;height:3px;background:transparent;z-index:6}
+.bar i{display:block;height:100%;width:0;background:var(--rojo);transition:width .7s var(--ease)}
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:120px clamp(20px,4vw,56px) 120px}
+.stage{width:100%;max-width:760px;position:relative}
+
+/* corner frame */
+.cf{position:absolute;width:56px;height:56px;border-color:var(--rojo);border-style:solid;pointer-events:none}
+.cf.a{top:-28px;left:-28px;border-width:1px 0 0 1px}.cf.b{bottom:-28px;right:-28px;border-width:0 1px 1px 0}
+
+/* steps */
+.q{display:none}
+.q.on{display:block;animation:qin .7s var(--ease) both}
+.q.out{display:block;animation:qout .35s ease both}
+@keyframes qin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes qout{to{opacity:0;transform:translateY(-14px)}}
+.num{display:flex;align-items:baseline;gap:12px;color:var(--rojo);margin-bottom:22px}
+.num .it{font-size:30px;line-height:1}
+.num .lab{color:var(--ci)}
+h1,h2{font-family:"Bod";font-style:italic;font-weight:700;color:var(--rojo);line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(46px,7vw,96px)}
+h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:14px}
+.hint{color:var(--ci);max-width:52ch;margin-bottom:34px}
+.lead{font-size:19px;max-width:46ch;margin:26px 0 40px}
+.lead strong{font-weight:600}
+
+/* inputs */
+.field{position:relative;margin-bottom:18px}
+.field label{display:block;margin-bottom:8px;color:var(--ci)}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ci);border-radius:0;padding:10px 0 12px;font:400 clamp(22px,2.4vw,30px)/1.3 "IT";color:var(--tinta);outline:none;transition:border-color .3s}
+textarea{font-size:21px;line-height:1.5;resize:none;min-height:120px}
+select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23CF0A2C' stroke-width='1.6'/%3E%3C/svg%3E") right 4px center no-repeat}
+input::placeholder,textarea::placeholder{color:rgba(107,58,76,.45)}
+input:focus,textarea:focus,select:focus{border-bottom-color:var(--rojo);box-shadow:0 1px 0 var(--rojo)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid var(--rojo);border-radius:999px;color:var(--rojo);font:500 16px/1 "IT";transition:background .3s,color .3s,transform .3s var(--ease)}
+.chip span:before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;transition:background .3s}
+.chip:hover span{transform:translateY(-2px)}
+.chip input:checked+span{background:var(--rojo);color:#fff}
+.chip input:checked+span:before{background:#fff;border-color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{cursor:pointer;position:relative}
+.card input{position:absolute;opacity:0}
+.card div{height:100%;border:1px solid rgba(207,10,44,.35);padding:22px 20px 20px;background:rgba(250,221,232,.55);transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.card b{display:block;font:700 italic 26px/1.05 "Bod";color:var(--rojo);margin-bottom:8px}
+.card small{font-size:14.5px;line-height:1.45;color:var(--ci)}
+.card:hover div{transform:translateY(-3px)}
+.card input:checked+div{border-color:var(--rojo);background:var(--rc);box-shadow:inset 0 0 0 1px var(--rojo)}
+.card input:focus-visible+div{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* currency */
+.mon{display:inline-flex;border:1px solid var(--rojo);border-radius:999px;padding:3px;margin-bottom:22px}
+.mon button{border:0;background:none;padding:8px 18px;border-radius:999px;font:600 12px/1 "IT";letter-spacing:.1em;color:var(--rojo);cursor:pointer;transition:background .3s,color .3s}
+.mon button.on{background:var(--rojo);color:#fff}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:22px;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:17px 28px;font:600 13px/1 "IT";letter-spacing:.11em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .3s,transform .4s var(--ease)}
+.btn:hover{background:var(--rp);transform:translateY(-2px)}
+.btn i{font-style:normal;transition:transform .4s var(--ease)}.btn:hover i{transform:translateX(4px)}
+.ghost{background:none;border:0;color:var(--ci);font:600 12px/1 "IT";letter-spacing:.11em;text-transform:uppercase;cursor:pointer}
+.ghost:hover{color:var(--rojo)}
+.key{color:var(--ci);font-size:13px}
+.key kbd{font:600 11px "IT";border:1px solid var(--ci);border-radius:4px;padding:2px 6px;margin:0 2px}
+.err{color:var(--rp);font-size:14.5px;min-height:22px;margin-top:10px}
+
+/* summary */
+.sum{border-top:1px solid var(--ci)}
+.sum div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:13px 0;border-bottom:1px solid rgba(107,58,76,.3)}
+.sum dt{color:var(--ci)}
+.sum dd{font-size:16.5px}
+
+/* magic */
+#magic{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--rosa);opacity:0;pointer-events:none;transition:opacity .6s}
+#magic.on{opacity:1;pointer-events:auto}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.done{position:relative;padding-top:clamp(120px,22vh,220px)!important;text-align:center;padding:0 24px;opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+#magic.txt .done{opacity:1;transform:none}
+.done h2{font-size:clamp(64px,11vw,150px);margin-bottom:18px}
+.done p{max-width:40ch;margin:0 auto 34px;font-size:19px}
+.done .lab{color:var(--ci);display:block;margin-bottom:22px}
+
+footer{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px clamp(20px,4vw,56px);color:var(--ci);pointer-events:none}
+footer a{pointer-events:auto;text-decoration:none}
+
+@media(max-width:720px){
+ .row2,.cards{grid-template-columns:1fr}
+ .sum div{grid-template-columns:1fr;gap:2px}
+ .cf{display:none}
+ footer{position:static}
+ main{padding-top:110px}
+ .key{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+h1,h2,.done h2{font-family:"PF",serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.06!important}
+h2{font-size:clamp(32px,4vw,52px)!important}
+.card b{font:500 20px/1.15 "IT"!important;letter-spacing:-.01em!important}
+.num .it{font:600 13px/1 "IT"!important;letter-spacing:.04em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar"><i id="prog"></i></div>
+<header>
+ <a href="../" aria-label="the SIS, volver a la web"><img src="../img/thesis-logo-rojo.svg" alt="the SIS"></a>
+ <a class="back lab" href="../">Volver a la web <span aria-hidden="true">↗</span></a>
+</header>
+
+<main>
+<form class="stage" id="f" novalidate autocomplete="on">
+ <span class="cf a"></span><span class="cf b"></span>
+
+ <!-- 0 intro -->
+ <section class="q on" data-i="0">
+  <div class="num"><span class="lab">Antes de la primera charla</span></div>
+  <h1>conozcámonos un poco</h1>
+  <p class="lead">Son <strong>nueve preguntas cortas</strong>, no hay respuestas incorrectas y te lleva unos tres minutos. Así llegamos a la charla sabiendo quién sos y qué necesita tu marca.</p>
+  <div class="nav"><button type="button" class="btn" data-next>Empecemos <i>→</i></button><span class="key">o tocá <kbd>Enter</kbd></span></div>
+ </section>
+
+ <!-- 1 nombre -->
+ <section class="q" data-i="1" data-req="nombre">
+  <div class="num"><span class="it">1</span><span class="lab">Vos</span></div>
+  <h2>¿cómo te llamás?</h2>
+  <p class="hint">Como te gusta que te digan. Nosotras somos Berenise y Flor.</p>
+  <div class="field"><input type="text" name="Nombre" id="nombre" placeholder="Tu nombre" autocomplete="given-name"></div>
+ </section>
+
+ <!-- 2 pais -->
+ <section class="q" data-i="2" data-req="pais">
+  <div class="num"><span class="it">2</span><span class="lab">Desde dónde</span></div>
+  <h2>¿desde dónde nos escribís, <span class="nm">vos</span>?</h2>
+  <p class="hint">Trabajamos a distancia con toda Latinoamérica. Nos sirve para coordinar horarios y moneda.</p>
+  <div class="row2">
+   <div class="field"><label class="lab" for="pais">País</label>
+    <select name="País" id="pais">
+     <option value="">Elegí tu país</option>
+     <option>Argentina</option><option>Uruguay</option><option>Chile</option><option>Paraguay</option><option>Bolivia</option><option>Perú</option><option>Colombia</option><option>Ecuador</option><option>Venezuela</option><option>México</option><option>Costa Rica</option><option>Panamá</option><option>República Dominicana</option><option>Brasil</option><option>España</option><option>Estados Unidos</option><option>Otro</option>
+    </select></div>
+   <div class="field"><label class="lab" for="ciudad">Ciudad <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><input type="text" name="Ciudad" id="ciudad" placeholder="¿Dónde?"></div>
+  </div>
+ </section>
+
+ <!-- 3 marca -->
+ <section class="q" data-i="3" data-req="marca">
+  <div class="num"><span class="it">3</span><span class="lab">Tu marca</span></div>
+  <h2>contanos de tu marca</h2>
+  <p class="hint">Cómo se llama (o si todavía no tiene nombre), qué hace y para quién. Con dos líneas alcanza.</p>
+  <div class="field"><textarea name="Marca" id="marca" rows="3" placeholder="Ej.: Luna, velas de soja hechas a mano para regalar…"></textarea></div>
+ </section>
+
+ <!-- 4 momento -->
+ <section class="q" data-i="4" data-req="r:Momento">
+  <div class="num"><span class="it">4</span><span class="lab">El momento</span></div>
+  <h2>¿en qué momento está?</h2>
+  <p class="hint">Cada etapa pide un acompañamiento distinto.</p>
+  <div class="cards">
+   <label class="card"><input type="radio" name="Momento" value="Recién empieza"><div><b>recién empieza</b><small>Hay una idea, quizás un nombre, y nada diseñado todavía.</small></div></label>
+   <label class="card"><input type="radio" name="Momento" value="Existe y quiere crecer"><div><b>quiere crecer</b><small>Ya vende, pero la imagen le quedó chica o no es coherente.</small></div></label>
+   <label class="card"><input type="radio" name="Momento" value="Necesita un cambio"><div><b>pide un cambio</b><small>Algo no funciona y hay que repensarlo desde el principio.</small></div></label>
+  </div>
+ </section>
+
+ <!-- 5 servicios -->
+ <section class="q" data-i="5" data-req="c:Servicios">
+  <div class="num"><span class="it">5</span><span class="lab">Juntas</span></div>
+  <h2>¿qué te gustaría que hagamos juntas?</h2>
+  <p class="hint">Elegí todo lo que se te ocurra. Si no sabés, marcá la última y lo vemos en la charla.</p>
+  <div class="chips">
+   <label class="chip"><input type="checkbox" name="Servicios" value="Identidad de marca"><span>Identidad de marca</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="Packaging"><span>Packaging</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="Ilustración"><span>Ilustración</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="Editorial / catálogo"><span>Editorial y catálogos</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="Redes y fotografía"><span>Redes y fotografía</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="Motion graphics"><span>Motion graphics</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="Web / tienda online"><span>Web o tienda online</span></label>
+   <label class="chip"><input type="checkbox" name="Servicios" value="No sé todavía"><span>No sé todavía</span></label>
+  </div>
+ </section>
+
+ <!-- 6 palabras -->
+ <section class="q" data-i="6">
+  <div class="num"><span class="it">6</span><span class="lab">Personalidad</span></div>
+  <h2>si tu marca fuera una persona, ¿cómo sería?</h2>
+  <p class="hint">Tres palabras, las primeras que te vengan. Es nuestra pregunta favorita.</p>
+  <div class="field"><input type="text" name="Tres palabras" id="pal" placeholder="Cálida, curiosa, prolija…"></div>
+ </section>
+
+ <!-- 7 tiempos -->
+ <section class="q" data-i="7" data-req="r:Tiempos">
+  <div class="num"><span class="it">7</span><span class="lab">Tiempos</span></div>
+  <h2>¿para cuándo lo imaginás?</h2>
+  <p class="hint">Un proyecto de identidad lleva entre cuatro y seis semanas. Si hay una fecha que importa, contanos.</p>
+  <div class="chips">
+   <label class="chip"><input type="radio" name="Tiempos" value="Lo antes posible"><span>Lo antes posible</span></label>
+   <label class="chip"><input type="radio" name="Tiempos" value="En uno o dos meses"><span>En uno o dos meses</span></label>
+   <label class="chip"><input type="radio" name="Tiempos" value="Más adelante"><span>Más adelante</span></label>
+   <label class="chip"><input type="radio" name="Tiempos" value="Sin apuro"><span>Sin apuro</span></label>
+  </div>
+  <div class="field" style="margin-top:26px"><input type="text" name="Fecha importante" placeholder="¿Hay un lanzamiento o una fecha clave? (opcional)" style="font-size:19px"></div>
+ </section>
+
+ <!-- 8 presupuesto -->
+ <section class="q" data-i="8" data-req="r:Presupuesto">
+  <div class="num"><span class="it">8</span><span class="lab">Inversión</span></div>
+  <h2>¿cuánto pensás invertir, más o menos?</h2>
+  <p class="hint">Es solo una referencia para proponerte algo que tenga sentido. No es un compromiso.</p>
+  <div class="mon" role="group" aria-label="Moneda"><button type="button" data-m="ARS" class="on">Pesos</button><button type="button" data-m="USD">Dólares</button></div>
+  <input type="hidden" name="Moneda" id="moneda" value="ARS">
+  <div class="chips" id="rng"></div>
+ </section>
+
+ <!-- 9 contacto -->
+ <section class="q" data-i="9" data-req="email">
+  <div class="num"><span class="it">9</span><span class="lab">Seguimos hablando</span></div>
+  <h2>¿dónde te respondemos?</h2>
+  <p class="hint">Te escribimos en 48 horas con preguntas, ideas y una propuesta a medida.</p>
+  <div class="row2">
+   <div class="field"><label class="lab" for="email">Email</label><input type="email" name="email" id="email" placeholder="vos@marca.com" autocomplete="email"></div>
+   <div class="field"><label class="lab" for="wa">WhatsApp <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><input type="tel" name="WhatsApp" id="wa" placeholder="+54 9 11…" autocomplete="tel"></div>
+  </div>
+  <div class="field" style="margin-top:14px"><label class="lab">¿Cómo te gusta conversar?</label>
+   <div class="chips">
+    <label class="chip"><input type="radio" name="Prefiere" value="Videollamada"><span>Videollamada</span></label>
+    <label class="chip"><input type="radio" name="Prefiere" value="WhatsApp"><span>WhatsApp</span></label>
+    <label class="chip"><input type="radio" name="Prefiere" value="Email"><span>Email</span></label>
+   </div></div>
+  <div class="field" style="margin-top:14px"><label class="lab" for="como">¿Cómo nos conociste? <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><input type="text" name="Cómo nos conoció" id="como" placeholder="Instagram, una amiga, Behance…" style="font-size:19px"></div>
+ </section>
+
+ <!-- 10 resumen -->
+ <section class="q" data-i="10">
+  <div class="num"><span class="lab">Último paso</span></div>
+  <h2>¿está todo bien, <span class="nm">vos</span>?</h2>
+  <p class="hint">Revisá tus respuestas. Si querés cambiar algo, volvé atrás.</p>
+  <dl class="sum" id="sum"></dl>
+ </section>
+
+ <div class="nav" id="nav" hidden>
+  <button type="button" class="btn" id="go">Seguir <i>→</i></button>
+  <button type="button" class="ghost" id="bk">← Atrás</button>
+  <span class="key">o tocá <kbd>Enter</kbd></span>
+ </div>
+ <p class="err" id="err" role="alert"></p>
+
+ <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+</form>
+</main>
+
+<footer><span class="lab">the SIS · Estudio de diseño</span><a class="lab" href="mailto:thesis.studiodg@gmail.com">thesis.studiodg@gmail.com</a></footer>
+
+<div id="magic" aria-live="polite">
+ <canvas id="sky"></canvas>
+ <div class="done">
+  <span class="lab">Cuestionario recibido</span>
+  <h2>¡enviado!</h2>
+  <p id="thx">Gracias por contarnos de tu marca. Te escribimos en 48 horas.</p>
+  <a class="btn" href="../">Volver a la web <i>→</i></a>
+ </div>
+</div>
+
+<script>
+const ENDPOINT="https://formsubmit.co/ajax/berennise.ramirez@gmail.com";
+const f=document.getElementById('f'),Q=[...f.querySelectorAll('.q')],nav=document.getElementById('nav'),go=document.getElementById('go'),bk=document.getElementById('bk'),err=document.getElementById('err'),prog=document.getElementById('prog');
+let cur=0,last=Q.length-1,manualMon=false;
+
+/* presupuesto */
+const RNG={ARS:["Hasta $500.000","$500.000 a $1.500.000","$1.500.000 a $3.000.000","Más de $3.000.000","Todavía no lo sé"],USD:["Hasta US$500","US$500 a US$1.500","US$1.500 a US$3.000","Más de US$3.000","Todavía no lo sé"]};
+function drawRng(m){const sel=f.querySelector('input[name=Presupuesto]:checked'),idx=sel?RNG[sel.dataset.c].indexOf(sel.value):-1;
+ document.getElementById('rng').innerHTML=RNG[m].map((v,i)=>`<label class="chip"><input type="radio" name="Presupuesto" value="${v}" data-c="${m}"${i===idx?' checked':''}><span>${v}</span></label>`).join('');
+ document.getElementById('moneda').value=m;document.querySelectorAll('.mon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+drawRng('ARS');
+document.querySelectorAll('.mon button').forEach(b=>b.onclick=()=>{manualMon=true;drawRng(b.dataset.m)});
+document.getElementById('pais').addEventListener('change',e=>{if(!manualMon)drawRng(e.target.value==='Argentina'||!e.target.value?'ARS':'USD')});
+
+/* nombre en titulares */
+document.getElementById('nombre').addEventListener('input',e=>{const n=e.target.value.trim().split(' ')[0];document.querySelectorAll('.nm').forEach(s=>s.textContent=n||'vos')});
+
+function valid(i){const r=Q[i].dataset.req;if(!r)return true;
+ if(r.startsWith('r:'))return !!f.querySelector(`input[name="${r.slice(2)}"]:checked`)||'Elegí una opción para seguir.';
+ if(r.startsWith('c:'))return !!f.querySelector(`input[name="${r.slice(2)}"]:checked`)||'Elegí al menos una opción.';
+ const el=document.getElementById(r),v=el.value.trim();
+ if(r==='email')return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||'Revisá el email, así te podemos responder.';
+ if(r==='pais')return !!v||'Contanos desde qué país nos escribís.';
+ return !!v||'Esta nos ayuda mucho, completala para seguir.'}
+
+function summary(){const fd=new FormData(f),rows=[],seen={};
+ for(const [k,v] of fd){if(k.startsWith('_')||!v)continue;if(seen[k]){seen[k].push(v);continue}seen[k]=[v];rows.push(k)}
+ document.getElementById('sum').innerHTML=rows.map(k=>`<div><dt class="lab">${k==='email'?'Email':k}</dt><dd>${seen[k].join(', ').replace(/</g,'&lt;')}${k==='Presupuesto'?' ('+fd.get('Moneda')+')':''}</dd></div>`).filter(x=>!x.includes('>Moneda<')).join('')}
+
+function show(n){const old=Q[cur];old.classList.remove('on');
+ cur=n;const q=Q[cur];if(cur===last)summary();q.classList.add('on');
+ nav.hidden=cur===0;bk.style.visibility=cur<=1?'hidden':'visible';
+ go.innerHTML=cur===last?'Enviar <i>✦</i>':'Seguir <i>→</i>';
+ prog.style.width=(cur/last*100)+'%';err.textContent='';
+ window.scrollTo({top:0,behavior:'smooth'});
+ const inp=q.querySelector('input[type=text],input[type=email],textarea,select');if(inp&&matchMedia('(pointer:fine)').matches)setTimeout(()=>inp.focus({preventScroll:true}),350)}
+function next(){const v=valid(cur);if(v!==true){err.textContent=v;return}
+ if(cur===last)return send();show(cur+1)}
+f.querySelector('[data-next]').onclick=next;go.onclick=next;bk.onclick=()=>cur>1&&show(cur-1);
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();next()}});
+f.addEventListener('change',e=>{err.textContent='';if(e.target.type==='radio'&&e.target.name!=='Prefiere'&&e.target.name!=='Presupuesto'&&Q[cur].dataset.req&&Q[cur].dataset.req.startsWith('r:'))setTimeout(next,420)});
+f.addEventListener('submit',e=>{e.preventDefault()});
+
+async function send(){
+ if(f._honey.value)return;
+ go.disabled=true;go.innerHTML='Enviando…';
+ const fd=new FormData(f),data={};
+ for(const [k,v] of fd){if(k==='_honey')continue;data[k]=data[k]?data[k]+', '+v:v}
+ data._subject='Nuevo cuestionario the SIS · '+(data.Nombre||'')+' · '+(data['País']||'');
+ data._template='table';data._captcha='false';data._replyto=data.email;
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw new Error(j.message||'error');
+  magic(data.Nombre)}
+ catch(e){go.disabled=false;go.innerHTML='Probar de nuevo <i>✦</i>';
+  const body=encodeURIComponent(Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n'));
+  err.innerHTML='No pudimos enviarlo. Probá de nuevo o <a href="mailto:thesis.studiodg@gmail.com?subject=Cuestionario%20the%20SIS&body='+body+'">mandalo por mail</a>, ya va con tus respuestas.'}}
+
+/* ✦ magia: una estrella que crece, se abre en destellos y deja el cielo estrellado */
+function magic(nombre){
+ const n=(nombre||'').trim().split(' ')[0];
+ if(n)document.getElementById('thx').textContent='Gracias, '+n+'. Ya tenemos tu historia: te escribimos en 48 horas con preguntas e ideas.';
+ const M=document.getElementById('magic'),c=document.getElementById('sky'),x=c.getContext('2d');M.classList.add('on');prog.style.width='100%';
+ const dpr=Math.min(devicePixelRatio||1,2);let W,H;function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const C=['#CF0A2C','#B3001B','#6B3A4C','#FADDE8','#5A6EAC'];
+ function star(px,py,R,r,pts,rot,col,a){x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(rot);x.beginPath();for(let i=0;i<pts*2;i++){const rr=i%2?r:R,an=i*Math.PI/pts;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}x.closePath();x.fillStyle=col;x.fill();x.restore()}
+ function spark(px,py,s,rot,col,a){x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(rot);x.beginPath();x.moveTo(0,-s);x.quadraticCurveTo(0,0,s,0);x.quadraticCurveTo(0,0,0,s);x.quadraticCurveTo(0,0,-s,0);x.quadraticCurveTo(0,0,0,-s);x.fillStyle=col;x.fill();x.restore()}
+ const P=[];for(let i=0;i<70;i++){const an=Math.random()*Math.PI*2,sp=.35+Math.random()*.65;P.push({an,sp,s:3+Math.random()*9,col:C[i%C.length===3?0:i%C.length],rot:Math.random()*6,vr:(Math.random()-.5)*.08,d:Math.random()*.25})}
+ const ease=t=>1-Math.pow(1-t,3),back=t=>{const s=1.7;t=t-1;return t*t*((s+1)*t+s)+1};
+ const t0=performance.now();let shown=false;
+ function frame(now){const t=(now-t0)/1000;x.clearRect(0,0,W,H);const cx=W/2,cy=H/2,base=Math.min(W,H);
+  // 1. la estrella crece girando (0 a 1.1 s)
+  const g=Math.min(t/1.1,1),grow=back(g);
+  // 2. se abre (1.1 a 2.2 s): destellos hacia afuera y la estrella se achica hasta quedar como sello
+  const o=Math.max(0,Math.min((t-1.1)/1.2,1)),oe=ease(o);
+  const R=base*.2*grow*(1-.75*oe);
+  star(cx,cy-(base*.3)*oe,R,R*.82,16,t*.5,'#CF0A2C',1);
+  star(cx,cy-(base*.3)*oe,R*.38,R*.1,4,t*.5+.4,'#FADDE8',g);
+  if(t>1.05)for(const p of P){const k=Math.max(0,Math.min((o-p.d)/(1-p.d),1)),ke=ease(k),dist=ke*base*.75*p.sp;
+   const px=cx+Math.cos(p.an)*dist,py=cy-(base*.3)*oe+Math.sin(p.an)*dist*.8;p.rot+=p.vr;
+   const tw=t>2.3?.55+.45*Math.sin(t*2.2+p.an*7):1;
+   spark(px,py,p.s*(0.4+ke*.6),p.rot,p.col,Math.min(k*3,1)*tw*(p.col==='#FADDE8'?1:.9))}
+  if(!shown&&t>1.9){shown=true;M.classList.add('txt')}
+  if(t<14)requestAnimationFrame(frame)}
+ if(reduce){M.classList.add('txt');star(innerWidth/2,innerHeight/2-120,28,23,16,0,'#CF0A2C',1)}else requestAnimationFrame(frame)}
+
+show(0);nav.hidden=true;
+</script>
+</body>
+</html>
