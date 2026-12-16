@@ -876,6 +876,26 @@ strong{font-weight:600;color:var(--ink)}
 .rnd,.w .im.bx img{filter:drop-shadow(0 18px 14px rgba(107,58,76,.16))!important}
 .rnd.flo{filter:none!important}
 
+/* ===== v20: the two sisters ===== */
+.sisfig{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;margin:0 0 clamp(40px,5vw,72px)}
+.sisfig img{grid-column:6/13;width:100%;max-width:680px;justify-self:end;height:auto;transform-origin:50% 100%}
+.sisfig figcaption{grid-column:1/6;grid-row:1;align-self:end;color:var(--ink2);padding-bottom:18px}
+.sisfig.in img{animation:hop 1.1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hop{0%{transform:translateY(24px) scaleY(.92);opacity:0}60%{opacity:1}100%{transform:none}}
+.mate .mfig{display:block;height:clamp(150px,14vw,220px);width:auto;margin:0 0 22px;transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.mate:hover .mfig{transform:translateY(-8px) rotate(-3deg)}
+.fsisw{position:relative;height:0;z-index:2}
+.fsis{position:absolute;width:clamp(170px,17vw,280px);left:calc(70% - clamp(85px,8.5vw,140px));bottom:calc(-1 * (clamp(24px,3vw,48px) + clamp(160px,22vw,320px)*.31) - 6px);height:auto}
+@media (max-width:700px){.sisfig img{grid-column:1/-1;justify-self:center}.sisfig figcaption{grid-row:2;grid-column:1/-1;padding:10px 0 0}.fsis{left:calc(66% - 85px)}}
+html.min .sisfig img,html.min .mfig,html.min .fsis{filter:grayscale(1) contrast(1.05) brightness(1.05)}
+.sisfig img,.mate .mfig,.fsis{filter:drop-shadow(0 14px 10px rgba(107,58,76,.22)) drop-shadow(0 2px 2px rgba(107,58,76,.18))}
+.fsis{bottom:calc(-1 * (clamp(24px,3vw,48px) + clamp(160px,22vw,320px)*.31) + 8px)!important}
+
+/* v21: products whole, never cropped; hero group fills its figure */
+.w .im.bx img.rnd{position:absolute!important;inset:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:contain!important;padding:9% 12%!important;transform:none!important}
+.w:hover .im.bx img.rnd{transform:translateY(-6px) rotate(-1.5deg)!important}
+.hero .rnd.flo{top:0!important;height:100%!important;padding:0!important;transform:scale(1.2);transform-origin:55% 60%}
+
 /* ===== multi-page shell ===== */
 .nav a[aria-current=page]{color:var(--ink)!important;box-shadow:inset 0 -1.5px 0 currentColor}
 .mode{display:inline-flex;border:1px solid rgba(207,10,44,.45);border-radius:999px;padding:2px;margin-right:14px}
