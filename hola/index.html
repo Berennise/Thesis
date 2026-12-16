@@ -10,6 +10,7 @@
 <meta property="og:image" content="../og.jpg">
 <link rel="icon" href="../favicon.svg">
 <style>
+@font-face{font-family:"PF";src:url(../fonts/playfair.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IT";src:url(../fonts/isans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Bod";src:url(../fonts/cormorant-bi.woff2) format("woff2");font-style:italic;font-weight:700;font-display:swap}
 @font-face{font-family:"Bod";src:url(../fonts/cormorant-bi.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
@@ -125,6 +126,12 @@ footer a{pointer-events:auto;text-decoration:none}
  .key{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+h1,h2,.done h2{font-family:"PF",serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.06!important}
+h2{font-size:clamp(32px,4vw,52px)!important}
+.card b{font:500 20px/1.15 "IT"!important;letter-spacing:-.01em!important}
+.num .it{font:600 13px/1 "IT"!important;letter-spacing:.04em}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>

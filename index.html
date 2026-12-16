@@ -842,6 +842,24 @@ strong{font-weight:600;color:var(--ink)}
 .k.in .kil{opacity:1;transform:none}
 .k:hover .kil{transform:translateY(-4px) rotate(3deg)}
 @media (max-width:700px){.kil{width:72px;top:16px;right:0}}
+
+/* ===== v17: Playfair Display for large titles; smaller phrases in the clean text face ===== */
+@font-face{font-family:"PF";src:url(fonts/playfair.woff2) format("woff2");font-weight:400;font-display:swap}
+.h1,.h2,.big,.cnum .big,.chap .cn{font-family:"PF",serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.025em!important}
+.h1{line-height:1.02!important}.h2{line-height:1.04!important}
+.chap .cn{letter-spacing:-.02em!important}
+.ilb .ilq,.ilq,.cta2 p,.ab .q,.case h3,.st h4,.done h4,#bf h4,.svc h3,.story,.ibq,.gw2 b,.mono2,.svc ol li::before{font-family:"IT",sans-serif!important;font-style:normal!important;letter-spacing:-.02em!important}
+.ilb .ilq,.ilq,.cta2 p,.ab .q,.case h3,.svc h3{font-weight:500!important;line-height:1.12!important}
+.ilb .ilq,.ilq{font-size:clamp(30px,3vw,46px)!important}
+.cta2 p{font-size:clamp(30px,3.2vw,50px)!important}
+.ab .q{font-size:clamp(30px,3vw,48px)!important}
+.case h3{font-size:clamp(28px,2.6vw,40px)!important}
+.svc h3{font-size:clamp(24px,2vw,32px)!important}
+#bf h4,.st h4{font-weight:500!important;font-size:26px!important}
+.story{font-weight:400!important;letter-spacing:0!important}
+.svc ol li::before{font-weight:600!important;font-size:13px!important;letter-spacing:.04em!important}
+.gw2 b{font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
+.ab .q{font-family:"PF",serif!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.08!important;font-size:clamp(38px,4vw,64px)!important}
 </style>
 </head>
 <body>
@@ -1001,7 +1019,7 @@ strong{font-weight:600;color:var(--ink)}
    <article class="mate rv"><span class="mono">01</span><h4>Berenise Ramirez</h4><span class="rl" data-t="t1r">Directora creativa</span><p data-t="t1p">Diseñadora gráfica e ilustradora. Define la dirección de cada proyecto, dibuja lo que la marca necesita y arma los sistemas que lo sostienen.</p></article>
    <article class="mate rv"><span class="mono">02</span><h4>Florencia Short</h4><span class="rl" data-t="t2r">Diseñadora gráfica</span><p data-t="t2p">Diseña junto a Berenise en cada proyecto, del brief a la entrega final.</p></article>
   </div>
-  <p class="fn rv"><sup>1</sup> <span data-t="fn1">Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec: los autores con los que pensamos cada decisión.</span></p>
+  <p class="fnote rv"><sup>1</sup> <span data-t="fn1">Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec: los autores con los que pensamos cada decisión.</span></p>
  </div>
 </section>
 
