@@ -13,10 +13,10 @@
 <meta property="og:image" content="https://berennise.github.io/Portfolio/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:"IT";src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IT";src:url(fonts/isans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Bod";src:url(fonts/cormorant-bi.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Bod";src:url(fonts/cormorant-bi.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Mono";src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Mono";src:url(fonts/isans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
  --paper:#F5C6DA;--card:#FADDE8;--white:#FADDE8;--ink:#1E1A1C;--ink2:#6B3A4C;--gray:#6B3A4C;--line:rgba(207,10,44,.55);--lineD:rgba(245,198,218,.5);
  --acc:#CF0A2C;--accD:#B3001B;--accS:#FADDE8;--lila:#FADDE8;--lima:#F5C6DA;--azul:#5A6EAC;
@@ -502,6 +502,245 @@ footer{position:relative;overflow:hidden;padding-bottom:0}
 .svc{grid-template-columns:1.2fr 1fr}.svc .im{background:var(--card)!important;border-left:1.5px solid var(--line)}
 .svc ol li{grid-template-columns:6.8em 1fr}
 @media (max-width:700px){.svc{grid-template-columns:1fr}.svc .im{border-left:0;border-bottom:1.5px solid var(--line)}}
+
+/* ===== v10: nothing shouts ===== */
+body{font-weight:400}
+.h1{font-size:clamp(48px,7.4vw,136px)!important;line-height:.9}
+.h2{font-size:clamp(38px,4.6vw,80px)!important;line-height:.95}
+.chap .cn{font-size:clamp(40px,3.6vw,64px)!important}
+.ilb .ilq{font-size:clamp(38px,4.6vw,80px)!important}
+.big{font-size:clamp(44px,6.2vw,116px)!important}
+.svc h3{font-size:clamp(48px,4.4vw,76px)!important}
+.st h4{font-size:clamp(32px,2.6vw,46px)!important}
+.lead,.sd,.svc p,.row p,.w .cap .why,.ab .s,.mate p,.ils,.tbl .trw .c3,.case p,.ib p,.story,.svc ol li span,.bl p{font-weight:400!important;letter-spacing:-.002em}
+.lead{font-size:clamp(17px,1.3vw,19px)!important;line-height:1.7!important;max-width:52ch}
+.sd{font-size:clamp(16px,1.2vw,18px)!important;line-height:1.7!important;max-width:58ch}
+.mono,.chap .cl,.fl,.mate .rl,.svc ol li b,.w .cap .meta2,.tag,.nav a,.brand span{font-size:11px!important;letter-spacing:.12em!important;font-weight:600!important}
+.nav a{font-size:12px!important}
+.row h4{font-weight:600!important;font-size:clamp(17px,1.5vw,22px)!important;letter-spacing:.06em!important}
+.tbl .trw .c1{color:var(--ink)!important;font-weight:600!important;font-size:clamp(17px,1.5vw,22px)!important;letter-spacing:.06em}
+.mq .tk span{font-size:clamp(18px,1.8vw,26px)!important;font-weight:600!important;color:var(--accD)!important;letter-spacing:.08em}
+.mq .tk{animation-duration:52s}
+.kpi b{font-size:clamp(48px,5.2vw,92px)!important;font-weight:700!important}
+.svc .tx{gap:28px}
+.svc p{font-size:15.5px!important;line-height:1.7!important}
+.svc ol li{grid-template-columns:7.2em 1fr;padding:13px 0}
+.svc ol li span{font-size:14.5px!important;line-height:1.55}
+.svc ol li b{padding-top:3px}
+.mate h4{font-size:clamp(28px,2.4vw,38px)!important}
+/* intro */
+.intro{padding:clamp(72px,8vw,128px) 0 0}
+.ib{grid-column:span 4;border-top:1.5px solid var(--acc);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.ib .mono{color:var(--accD)}
+.ibq{font-family:"Bod",serif;font-style:italic;font-weight:700;color:var(--acc);font-size:clamp(28px,2.4vw,40px);line-height:1}
+.ib p:not(.ibq){font-size:15.5px;line-height:1.7;color:var(--ink2);max-width:40ch}
+.lnk{display:inline-flex;gap:8px;align-items:center;font-family:"IT";font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accD);border-bottom:1.5px solid var(--acc);padding-bottom:4px;width:fit-content;cursor:pointer}
+.lnk:hover{color:var(--acc)}
+/* accordion categories */
+details.acc{border-bottom:1.5px solid var(--line)}
+details.acc>summary{list-style:none;cursor:pointer;border-bottom:0!important}
+details.acc>summary::-webkit-details-marker{display:none}
+.row .pm{grid-column:12/13;justify-self:end;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--acc);position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.row .pm::before,.row .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--acc);transform:translate(-50%,-50%)}
+.row .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+details[open] .row .pm{background:var(--acc)}
+details[open] .row .pm::before,details[open] .row .pm::after{background:#fff}
+details[open] .row .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.row p{grid-column:6/11!important}
+details[open] .row h4{color:var(--acc)}
+.accp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:4px 0 32px;animation:accin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes accin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.story{grid-column:2/6;font-family:"Bod",serif!important;font-style:italic;font-weight:700!important;color:var(--acc);font-size:clamp(20px,1.6vw,26px);line-height:1.2;align-self:start}
+.ths{grid-column:6/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.th{display:block}.th img{width:100%;aspect-ratio:808/632;object-fit:cover;background:var(--card);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.th:hover img{transform:translateY(-4px)}
+.th span{display:block;margin-top:8px;font-family:"IT";font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accD)}
+.accp .lnk{grid-column:6/13;margin-top:18px}
+.svc .lnk{margin-top:4px}
+/* cta */
+.cta2{align-items:baseline;margin-top:clamp(56px,6vw,96px);border-top:1.5px solid var(--acc);padding-top:22px}
+.cta2 p{grid-column:1/9;font-family:"Bod",serif;font-style:italic;font-weight:700;color:var(--acc);font-size:clamp(32px,3.4vw,58px);line-height:1}
+.cta2 .btn{grid-column:10/13;justify-self:end}
+/* renders float with their own shadow */
+.spec{background:transparent!important}
+.spec .rnd{-webkit-mask-image:none!important;mask-image:none!important;object-fit:contain}
+.flo{animation:flo 6s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-10px) rotate(-1deg)}}
+.w .im.bx{background:var(--card)}
+.w .im.bx .rnd{object-fit:contain;padding:4%}
+/* hero strip: one row, equal heights, nothing cropped */
+.strip{grid-template-columns:1fr .941fr 1.278fr!important;align-items:stretch}
+.strip figure{grid-column:auto!important;aspect-ratio:auto!important}
+.s1{aspect-ratio:1/1!important}.s2{aspect-ratio:944/1003!important}.s3{aspect-ratio:808/632!important;background:transparent!important}
+.mul{mix-blend-mode:multiply}
+/* softer motion */
+.rv{transform:translateY(24px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+.w.rv .im,.strip figure.rv{clip-path:inset(10% 0 0 0);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1)}
+.w.rv.in .im,.strip figure.rv.in{clip-path:inset(0)}
+.w .im img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+/* currency selector */
+.mon{display:inline-flex;box-shadow:inset 0 0 0 1.5px var(--acc);border-radius:999px;padding:3px;margin-bottom:12px}
+.mon button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-family:"IT";font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--accD)}
+.mon button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.mon button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{font-size:13.5px;color:var(--ink2);margin-top:10px}
+@media (max-width:1100px){.ib{grid-column:1/-1}.story,.ths,.accp .lnk{grid-column:1/-1}.ths{margin-top:16px}.cta2 p,.cta2 .btn{grid-column:1/-1;justify-self:start}.cta2 .btn{margin-top:16px}}
+@media (max-width:700px){.strip{grid-template-columns:1fr!important}.row p{grid-column:3/13!important}.row .pm{grid-column:12/13;grid-row:1}.ths{grid-template-columns:1fr 1fr}.intro .g{row-gap:36px}}
+
+/* ===== v11 ===== */
+/* works: one module */
+.wk2{row-gap:clamp(40px,4vw,64px)!important}
+.w .im.fr{aspect-ratio:808/632;background:var(--card);display:grid;place-items:center}
+.w .im.fr img{width:100%;height:100%;object-fit:contain!important}
+.w .im.fr img.ct{padding:7%!important;background:transparent!important}
+.w .im.fr.bx img{padding:6%!important}
+.w .im.fr img[src*="ph_"],.w .im.fr img[src*="box-build"],.w .im.fr img[src*="proyecto-final"],.w .im.fr img[src*="editorial-"]{object-fit:cover!important;padding:0!important}
+/* cursor: a dot that becomes a ring, no label */
+.cur{width:8px!important;height:8px!important;padding:0!important;transform:translate(-50%,-50%)!important;background:var(--acc)!important;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),background .25s,box-shadow .25s!important}
+.cur.big{width:46px!important;height:46px!important;background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cur span,.cur::before{display:none!important}
+/* numbers: the voice, in colour, with a small chart each */
+.kpi{gap:var(--gut);border-top:0!important;margin-top:clamp(32px,3vw,48px)}
+.kpi>.k{grid-column:span 3;border:0!important;padding:clamp(18px,1.8vw,28px)!important;display:flex;flex-direction:column;gap:18px;min-height:340px}
+.k1{background:#FADDE8;color:#1E1A1C}.k2{background:#6B3A4C;color:#FADDE8}.k3{background:#F5C6DA;color:#1E1A1C}.k4{background:#5A6EAC;color:#fff}
+.kn{display:flex;align-items:baseline;gap:6px}
+.kn b{font-family:"Bod",serif!important;font-style:italic;font-weight:700!important;font-size:clamp(72px,6.6vw,124px)!important;line-height:.8;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;color:inherit!important}
+.k1 .kn b{color:#CF0A2C!important}.k3 .kn b{color:#B3001B!important}
+.kn sup{font-family:"Bod",serif;font-style:italic;font-weight:700;font-size:clamp(26px,2.2vw,40px);color:inherit!important;vertical-align:top}
+.kn .mono{margin-left:6px;color:inherit;opacity:.8}
+.k p{color:inherit!important;opacity:.88;font-size:14.5px!important;line-height:1.6;margin-top:auto}
+.kg{width:100%;max-width:220px;height:auto;overflow:visible}
+.lay rect{fill:#CF0A2C;transform-origin:left center;transform:scaleX(0);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.lay rect:nth-child(2){fill:#E2526B;transition-delay:.15s}.lay rect:nth-child(3){fill:#F08DA0;transition-delay:.3s}
+.k.in .lay rect{transform:none}
+.lt text{font:600 8.5px "IT",sans-serif;letter-spacing:.12em;fill:#fff;opacity:0;transition:opacity .6s .9s}.k.in .lt text{opacity:1}
+.dots circle{fill:#F5C6DA;opacity:.18;transition:opacity .4s var(--d),transform .4s var(--d);transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+.k.in .dots circle{opacity:1;transform:none}
+.boxes g{opacity:0;transform:translateY(6px);transition:opacity .35s var(--d),transform .5s cubic-bezier(.16,1,.3,1) var(--d)}
+.boxes path{fill:#FADDE8;stroke:#B3001B;stroke-width:1;stroke-linejoin:round}.boxes path.e{fill:none}
+.k.in .boxes g{opacity:1;transform:none}
+.ring{max-width:96px}.ring circle{fill:none;stroke-width:7;transform:rotate(-90deg);transform-origin:center}
+.ring .rb{stroke:rgba(255,255,255,.25)}.ring .rf{stroke:#fff;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.6s cubic-bezier(.16,1,.3,1) .2s}
+.k.in .ring .rf{stroke-dasharray:85 100}
+/* process: playhead sweeps the weeks */
+.gt{position:relative}
+.ph{position:absolute;top:0;bottom:0;left:0;width:1.5px;background:#fff;z-index:2;pointer-events:none;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.ph::before{content:"";position:absolute;top:-5px;left:-5px;width:11px;height:11px;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.gl .bar{transition:background .35s,color .35s,box-shadow .35s,transform 1s cubic-bezier(.2,.8,.2,1)!important;background:rgba(250,221,232,.55)!important;color:#B3001B!important}
+.gl .bar.on{background:#fff!important;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.gl .bar.done{background:#FADDE8!important}
+.gw2{font-family:"IT";font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.gw2 b{font-family:"Bod",serif;font-style:italic;font-weight:700;font-size:22px;letter-spacing:0;margin-left:4px}
+@media (max-width:1100px){.kpi>.k{grid-column:span 6;min-height:280px}}
+@media (max-width:700px){.kpi>.k{grid-column:1/-1;min-height:0}.ph{display:none}}
+
+/* ===== v12: one type system — every size has a job ===== */
+:root{
+ --t-display:clamp(52px,7.2vw,132px); /* the one opening phrase */
+ --t-section:clamp(40px,4.4vw,76px);  /* a section's thesis */
+ --t-title:clamp(30px,2.5vw,42px);    /* names: disciplines, projects, people */
+ --t-quote:clamp(22px,1.7vw,28px);    /* a short story told in the studio's voice */
+ --t-body:16px; --t-small:14px; --t-label:11px;
+ --s1:8px;--s2:16px;--s3:24px;--s4:56px;--s5:clamp(72px,7.8vw,112px);
+}
+.h1{font-size:var(--t-display)!important}
+.h2,.ilb .ilq,.cta2 p{font-size:var(--t-section)!important;line-height:.98!important}
+.big{font-size:clamp(44px,5.6vw,104px)!important}
+.svc h3{font-size:clamp(44px,3.8vw,64px)!important;margin-top:0!important}
+.ibq,.mate h4,.w .cap b{font-size:var(--t-title)!important;line-height:1!important}
+.w .cap b{font-size:clamp(26px,2vw,34px)!important}
+.story{font-size:var(--t-quote)!important;line-height:1.22!important}
+.chap .cn{font-size:clamp(36px,3vw,52px)!important;line-height:1!important}
+.chap{gap:var(--s1)!important}
+.chap .cl{font-size:var(--t-label)!important}
+/* body copy: one size, one measure */
+.lead{font-size:clamp(17px,1.25vw,19px)!important}
+.sd,.svc p,.row p,.ib p:not(.ibq),.ab .s,.mate p,.ils,.case p,.bl p,.tbl .trw .c3{font-size:var(--t-body)!important;line-height:1.7!important}
+.w .cap .why,.svc ol li span,.k p,.hint{font-size:var(--t-small)!important;line-height:1.6!important}
+/* rhythm on an 8px module */
+.sec{padding-top:var(--s5)!important}
+.sx{margin-bottom:var(--s4)!important}
+.sd{margin-top:var(--s3)!important}
+.svc .tx{gap:var(--s3)!important}
+/* captions share one baseline */
+.w .cap{align-items:last baseline!important;row-gap:var(--s1)!important}
+.w .cap .meta2{align-self:last baseline}
+.w .cap .why{margin-top:0!important}
+/* labels: same size, same tracking, everywhere */
+.mono,.chap .cl,.fl,.mate .rl,.svc ol li b,.w .cap .meta2,.nav a,.brand span,.lnk,.th span,.ib .mono,.strip figcaption,.gw2{font-size:var(--t-label)!important;letter-spacing:.12em!important;font-weight:600!important}
+
+/* ===== v12b ===== */
+.rnd,.w .im.bx img{filter:drop-shadow(0 22px 22px rgba(107,58,76,.28)) drop-shadow(0 4px 6px rgba(107,58,76,.18))}
+.w .im.bx img{padding:10%!important}
+.w .im.fr img[src*="proyecto-final"]{object-position:50% 100%;transform:scale(1.32);transform-origin:50% 100%}
+.w:hover .im.fr img[src*="proyecto-final"]{transform:scale(1.36)}
+.w .cap b{font-size:clamp(22px,1.7vw,28px)!important}
+.w .cap{grid-template-columns:1fr!important}
+.w .cap .meta2{grid-column:1/-1!important;justify-self:start!important;order:-1}
+/* hero figure: the render is the subject, the frame just holds it */
+.spec{min-height:min(520px,44vw)!important}
+.spec .rnd{top:36px!important;height:calc(100% - 72px)!important;padding:4% 10%}
+.brief,.band{padding-top:clamp(40px,4vw,64px)!important}
+
+/* ===== v13: two families, one system ===== */
+/* Instrument Sans is set a touch larger than Cormorant so their x-heights meet */
+body{font-family:"IT",system-ui,sans-serif;font-size:16.5px}
+strong{font-weight:600;color:var(--ink)}
+.brief strong,.band strong{color:#fff}
+.lead,.sd,.svc p,.row p,.ib p:not(.ibq),.ab .s,.mate p,.ils,.case p,.bl p,.tbl .trw .c3{font-size:17px!important;line-height:1.65!important;letter-spacing:0!important}
+.w .cap .why,.svc ol li span,.k p,.hint{font-size:15px!important}
+/* LABELS: metadata, captions, table heads, buttons — small caps-style */
+.mono,.chap .cl,.fl,.mate .rl,.w .cap .meta2,.nav a,.brand span,.lnk,.th span,.ib .mono,.strip figcaption,.gw2,.tbl .th,.btn,.flt button,.op span{font-family:"IT"!important}
+.mono,.chap .cl,.fl,.mate .rl,.w .cap .meta2,.nav a,.brand span,.lnk,.th span,.ib .mono,.strip figcaption,.gw2,.tbl .th span{font-size:11.5px!important;letter-spacing:.11em!important;font-weight:600!important;text-transform:uppercase}
+.btn{font-size:12.5px!important;letter-spacing:.09em!important;font-weight:600!important}
+.flt button,.op span{text-transform:none;letter-spacing:0;font-weight:500!important;font-size:15px}
+/* NAMES: projects, people, clients, disciplines, steps — the italic, in ink; red only when touched */
+.row h4,.tbl .trw .c1,.mate h4,.gl .lab b,.w .cap b,.ilt span,.th span.nm{font-family:"Bod",serif!important;font-style:italic!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
+.row h4{font-size:clamp(26px,2.2vw,36px)!important;color:var(--ink)!important;line-height:1!important}
+.row:hover h4,details[open] .row h4{color:var(--acc)!important}
+.tbl .trw .c1{font-size:clamp(26px,2.2vw,36px)!important;color:var(--ink)!important;line-height:1}
+.tbl .trw:hover .c1{color:var(--acc)!important}
+.w .cap b{color:var(--ink)!important}
+.w:hover .cap b{color:var(--acc)!important}
+.mate h4{color:var(--ink)!important}
+.gl .lab b{font-size:24px!important;color:#fff!important}
+.ilt span{font-size:20px!important;letter-spacing:0!important;color:var(--ink)!important;text-transform:none!important}
+/* ENUMERATIONS: italic numeral + sans word */
+.svc ol{counter-reset:n}
+.svc ol li{counter-increment:n;grid-template-columns:2.2em 7em 1fr!important;align-items:baseline}
+.svc ol li::before{content:counter(n);font-family:"Bod",serif;font-style:italic;font-weight:700;font-size:26px;line-height:.8;color:var(--acc)}
+.svc ol li b{font-family:"IT"!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;font-weight:600!important}
+/* SECTION NUMBERS stay small and quiet */
+.chap .cn{color:var(--acc)}
+/* client table: rhythm */
+.tbl .trw{padding:26px 0!important;align-items:baseline}
+.tbl .trw .c2{font-size:11.5px!important;letter-spacing:.11em!important}
+/* captions */
+.strip figcaption{font-size:11px!important}
+
+/* ===== v13b: studio as a magazine spread ===== */
+.ab .s{grid-column:4/10!important;font-size:19px!important;line-height:1.6!important;color:var(--ink)!important}
+.fnm{font-family:"Bod",serif;font-style:italic;font-weight:700;color:var(--acc);font-size:.8em;margin-left:2px}
+.team{grid-column:4/13!important;display:grid;grid-template-columns:1fr 1fr;gap:0!important;margin-top:var(--s4)!important;border-top:1.5px solid var(--acc)}
+.mate{background:none!important;padding:22px 32px 8px 0!important;display:flex!important;flex-direction:column;gap:10px!important;border:0}
+.mate+.mate{border-left:1.5px solid var(--line)!important;padding-left:32px!important}
+.mate .mono{color:var(--accD)}
+.mate h4{font-size:clamp(34px,3vw,52px)!important;margin-top:6px}
+.mate .rl{margin-top:0!important}
+.mate p{max-width:38ch;margin-top:6px!important}
+.fn{grid-column:4/10;margin-top:var(--s4);padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink2);max-width:60ch}
+.fn sup{font-family:"Bod",serif;font-style:italic;font-weight:700;color:var(--acc);font-size:15px;margin-right:4px}
+@media (max-width:1100px){.ab .s,.team,.fn{grid-column:1/-1!important}}
+@media (max-width:700px){.team{grid-template-columns:1fr}.mate+.mate{border-left:0!important;padding-left:0!important;border-top:1.5px solid var(--line)}}
+
+/* ===== v13c ===== */
+.gl .bar{background:#E4566E!important;color:#fff!important}
+.gl .bar.done{background:#FADDE8!important;color:#B3001B!important}
+.gl .bar.on{background:#fff!important;color:#B3001B!important}
+.ph{opacity:0;transition:opacity .4s}.gantt.in .ph{opacity:1}
+.fnm,.fn sup{font-family:"IT"!important;font-style:normal!important;font-weight:600!important;font-size:.72em!important}
+.case .tag{box-shadow:none!important;padding:0!important;font-size:11.5px!important;letter-spacing:.11em!important}
+.rnd,.w .im.bx img{filter:drop-shadow(0 26px 20px rgba(107,58,76,.26)) drop-shadow(0 3px 4px rgba(107,58,76,.2))}
 </style>
 </head>
 <body>
@@ -524,66 +763,80 @@ footer{position:relative;overflow:hidden;padding-bottom:0}
   <h1 class="h1"><span class="w"><span data-t="h1a">resolvemos</span></span> <span class="w"><span class="u"><span data-t="h1b">identidad</span><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3,14 C90,4 210,4 397,10"/></svg></span></span><br><span class="w"><span data-t="h1c">y</span></span> <span class="w"><span data-t="h1d">packaging...</span></span></h1>
  </div>
  <div class="g hb">
-  <p class="lead" data-t="lead">Somos the SIS, un estudio de dos diseñadoras gráficas de Argentina. Acá, las ideas se transforman en diseño: identidades, packaging y piezas digitales con sistema, para que tu marca gane los segundos en los que se decide una compra.</p>
+  <p class="lead" data-t="lead" data-h>Somos the SIS, un estudio de dos diseñadoras gráficas de Argentina. Acá, las ideas se transforman en diseño: <strong>identidades, packaging y piezas digitales con sistema</strong>, para que tu marca gane los segundos en los que se decide una compra.</p>
   <div class="act"><a class="btn b-ink" href="#brief"><span data-t="b1">Empezar un proyecto</span><span class="ar">→</span></a><a class="btn b-ln" href="#trabajos"><span data-t="b2">Ver trabajos</span><span class="ar">↓</span></a></div>
   <div class="spec" aria-hidden="true">
    <div class="sh mono"><span data-t="sp1">Fig. 01  Cafetera Surjet</span><span class="gray">Baza, 2025</span></div>
-   <div style="flex:1;min-height:300px"><video class="rnd" src="img/r_surjet.mp4" poster="img/r_surjet.webp" autoplay muted loop playsinline></video></div>
+   <div style="flex:1;min-height:300px;position:relative"><img class="rnd flo" src="img/a_surjet.webp" alt="Caja de la cafetera Surjet, render 3D"></div>
    <div class="mono gray" data-t="sp3">Render 3D de la caja armada</div>
   </div>
  </div>
  <div class="strip">
-  <figure class="s1"><video src="img/baza.mp4" poster="img/baza.webp" autoplay muted loop playsinline></video><figcaption class="mono" data-t="cap1">Baza, video de producto</figcaption></figure>
-  <figure class="s2"><img src="img/sw_box.webp" alt="Caja sandwichera Baza" style="object-fit:contain;padding:8%"><figcaption class="mono" data-t="cap2">Baza, caja armada</figcaption></figure>
-  <figure class="s3"><img src="img/magia-ef-mera-illustration.webp" alt="Magia Efímera, ilustración"><figcaption class="mono" data-t="cap3">Magia Efímera, ilustración de autor</figcaption></figure>
+  <figure class="s1 rv"><video src="img/baza.mp4" poster="img/baza.webp" autoplay muted loop playsinline></video><figcaption class="mono" data-t="cap1">Baza, video de producto</figcaption></figure>
+  <figure class="s2 rv"><img src="img/sw_box.webp" alt="Caja sandwichera Baza" style="object-fit:contain;padding:8%"><figcaption class="mono" data-t="cap2">Baza, caja armada</figcaption></figure>
+  <figure class="s3 rv"><img class="mul" src="img/magia-ef-mera-illustration.webp" alt="Magia Efímera, ilustración"><figcaption class="mono" data-t="cap3">Magia Efímera, ilustración de autor</figcaption></figure>
  </div>
  <div class="mq" aria-label="Clientes"><span class="lb mono" data-t="cl">Confiaron en nosotras</span><div class="tk" id="cls"></div></div>
 </section>
 
+
+<section class="intro" aria-label="El estudio en breve"><div class="g">
+ <div class="ib rv"><span class="mono" data-t="in1l">Quiénes somos</span><p class="ibq" data-t="in1q">dos diseñadoras gráficas</p><p data-t="in1p">Berenise dirige el estudio y Flor diseña a la par. Trabajamos desde Argentina para marcas de toda Latinoamérica.</p></div>
+ <div class="ib rv"><span class="mono" data-t="in2l">Qué hacemos</span><p class="ibq" data-t="in2q">identidad y cajas con sistema</p><p data-t="in2p">Nuestra especialidad es la identidad y el packaging, y diseñamos todo lo que los rodea: editorial, ilustración, motion y web.</p></div>
+ <div class="ib rv"><span class="mono" data-t="in3l">Cómo te acompañamos</span><p class="ibq" data-t="in3q">de tu historia a la calle</p><p data-t="in3p">Escuchamos tu historia, la ordenamos en un sistema y te acompañamos hasta que tu marca está en la góndola, en la web y en las redes.</p><a class="lnk" href="#brief"><span data-t="in3a">Contanos tu historia</span> <span aria-hidden="true">→</span></a></div>
+</div></section>
 <section class="sec" id="servicios">
- <div class="g sx rv"><div class="chap"><span class="cn">01</span><span class="cl"><i class="spk"></i><b data-t="s1n">Qué resolvemos</b></span></div><h2 class="h2" data-t="s1h">expertas en identidad y packaging...</h2><p class="sd" data-t="s1d">Son los dos lugares donde una marca se gana o se pierde: el signo que la gente recuerda y la caja que decide la compra. Todo lo demás que diseñamos parte de ahí y responde a las mismas reglas.</p></div>
+ <div class="g sx rv"><div class="chap"><span class="cn">01</span><span class="cl"><b data-t="s1n">Qué resolvemos</b></span></div><h2 class="h2" data-t="s1h">expertas en identidad y packaging</h2><p class="sd" data-t="s1d" data-h>Son los dos lugares donde una marca se gana o se pierde: <strong>el signo que la gente recuerda y la caja que decide la compra</strong>. Todo lo demás que diseñamos parte de ahí y responde a las mismas reglas.</p></div>
  <div class="g sv2">
   <article class="svc rv">
    <div class="tx">
-    <div><span class="tag mono" data-t="core">Especialidad</span><h3 data-t="sv1">Identidad</h3><p data-t="sv1p" style="margin-top:14px">Una identidad no es un logo: es un conjunto de reglas que le permite a la marca crecer sin desarmarse. Por eso la organizamos en tres capas.</p></div>
-    <ol><li><b>ADN</b><span data-t="l1">Lo que nunca cambia: signo, color, tipografía y voz.</span></li><li><b data-t="l2h">Categoría</b><span data-t="l2">Lo que se adapta para ordenar familias de producto.</span></li><li><b data-t="l3h">Campaña</b><span data-t="l3">Lo que varía en cada lanzamiento sin romper lo anterior.</span></li></ol>
+    <div><h3 data-t="sv1">Identidad</h3><p data-t="sv1p" style="margin-top:14px">Una identidad no es un logo: es un conjunto de reglas que le permite a la marca crecer sin desarmarse. Por eso la organizamos en tres capas.</p></div>
+    <ol><li><b>ADN</b><span data-t="l1">Lo que nunca cambia: signo, color, tipografía y voz.</span></li><li><b data-t="l2h">Categoría</b><span data-t="l2">Lo que se adapta para ordenar familias de producto.</span></li><li><b data-t="l3h">Campaña</b><span data-t="l3">Lo que varía en cada lanzamiento sin romper lo anterior.</span></li></ol><a class="lnk" data-go="iden" href="#trabajos"><span data-t="goi">Ver trabajos de identidad</span> <span aria-hidden="true">→</span></a>
    </div>
    <div class="im"><img class="ct" src="img/baza-logo.svg" alt="Logo Baza" loading="lazy" style="padding:22%"></div>
   </article>
   <article class="svc rv">
    <div class="tx">
-    <div><span class="tag mono" data-t="core">Especialidad</span><h3>Packaging</h3><p data-t="sv2p" style="margin-top:14px">En la góndola se compra lo que se entiende primero. Por eso cada caja sigue un orden de lectura fijo, y la diseñamos sobre las medidas reales de fábrica para que llegue impresa tal como se pensó.</p></div>
-    <ol><li><b data-t="o1h">1. Producto</b><span data-t="ol1">Se entiende qué es antes de leer.</span></li><li><b data-t="o2h">2. Nombre</b><span data-t="ol2">Le da identidad y ordena el catálogo.</span></li><li><b data-t="o3h">3. Beneficio</b><span data-t="ol3">Responde por qué elegirlo.</span></li><li><b data-t="o4h">4. Marca</b><span data-t="ol4">Firma al final, cuando ya hay interés.</span></li></ol>
+    <div><h3>Packaging</h3><p data-t="sv2p" style="margin-top:14px">En la góndola se compra lo que se entiende primero. Por eso cada caja sigue un orden de lectura fijo, y la diseñamos sobre las medidas reales de fábrica para que llegue impresa tal como se pensó.</p></div>
+    <ol><li><b data-t="o1h">Producto</b><span data-t="ol1">Se entiende qué es antes de leer.</span></li><li><b data-t="o2h">Nombre</b><span data-t="ol2">Le da identidad y ordena el catálogo.</span></li><li><b data-t="o3h">Beneficio</b><span data-t="ol3">Responde por qué elegirlo.</span></li><li><b data-t="o4h">Marca</b><span data-t="ol4">Firma al final, cuando ya hay interés.</span></li></ol><a class="lnk" data-go="pack" href="#trabajos"><span data-t="gop">Ver trabajos de packaging</span> <span aria-hidden="true">→</span></a>
    </div>
    <div class="im"><img src="img/ph_jarras.webp" alt="Packaging Baza" loading="lazy"></div>
   </article>
   <div class="rows">
-   <div class="row rv"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><circle cx="28" cy="28" r="22" fill="#FADDE8"/><path d="M28 10C29.6 23.4 32.6 26.4 46 28C32.6 29.6 29.6 32.6 28 46C26.4 32.6 23.4 29.6 10 28C23.4 26.4 26.4 23.4 28 10Z" fill="#CF0A2C"/><circle cx="42" cy="13" r="3" fill="#F5C6DA" stroke="#1E1A1C" stroke-width="1.2"/></svg><h4>Branding</h4><p data-t="r1">Cuando la marca sale del manual: fotografía, redes y piezas que sostienen una misma escena, para que cada contacto sume reconocimiento en lugar de dispersarlo.</p><span class="pv"><img src="img/ph_cafetera.webp" alt="" loading="lazy"></span></div>
-   <div class="row rv"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><path d="M7 15Q17.5 10.5 28 16Q38.5 10.5 49 15V42Q38.5 37.5 28 43Q17.5 37.5 7 42Z" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6" stroke-linejoin="round"/><path d="M28 16V43" stroke="#1E1A1C" stroke-width="1.6"/><path d="M12.5 21.5h10M12.5 26.5h10M12.5 31.5h6" stroke="#1E1A1C" stroke-width="1.6" stroke-linecap="round"/><rect x="33" y="20" width="11" height="13" rx="1.5" fill="#CF0A2C"/></svg><h4 data-t="r2h">Editorial e infografía</h4><p data-t="r2">Manuales, fichas y catálogos ordenados por jerarquía y grilla, porque un dato bien ubicado evita una consulta y un reclamo.</p><span class="pv"><img src="img/editorial-ilustracion-dise-adores-del-si.webp" alt="" loading="lazy"></span></div>
-   <div class="row rv"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><g transform="rotate(-38 28 28)"><rect x="11" y="23" width="29" height="10" rx="2" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6"/><path d="M40 23L48.5 28L40 33Z" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6" stroke-linejoin="round"/><path d="M45.4 26.2L48.5 28L45.4 29.8Z" fill="#1E1A1C"/><rect x="6.5" y="23" width="6" height="10" rx="1.8" fill="#CF0A2C" stroke="#1E1A1C" stroke-width="1.6"/></g><path d="M44 8C44.6 12.4 45.6 13.4 50 14C45.6 14.6 44.6 15.6 44 20C43.4 15.6 42.4 14.6 38 14C42.4 13.4 43.4 12.4 44 8Z" fill="#CF0A2C"/></svg><h4 data-t="r3h">Ilustración</h4><p data-t="r3">Íconos y personajes dibujados con las reglas de la marca. Llegan donde la foto no llega y vuelven propio lo que sería genérico.</p><span class="pv"><img src="img/magia-ef-mera-illustration.webp" alt="" loading="lazy"></span></div>
-   <div class="row rv"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><rect x="10" y="13" width="38" height="30" rx="5" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6"/><path d="M25 21L37 28L25 35Z" fill="#CF0A2C" stroke="#1E1A1C" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 20Q2.5 28 5 36M1.5 23Q.2 28 1.5 33" stroke="#1E1A1C" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="44" cy="44" r="5" fill="#F5C6DA" stroke="#1E1A1C" stroke-width="1.4"/></svg><h4>Motion graphics</h4><p data-t="r4">El movimiento guía la mirada. Lo usamos en banners, logos y videos para mostrar cómo funciona algo en menos tiempo del que lleva leerlo.</p><span class="pv"><img src="img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="" loading="lazy"></span></div>
-   <div class="row rv"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><rect x="6" y="10" width="42" height="32" rx="4" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6"/><path d="M6 18h42" stroke="#1E1A1C" stroke-width="1.6"/><circle cx="11" cy="14" r="1.4" fill="#1E1A1C"/><circle cx="15.5" cy="14" r="1.4" fill="#1E1A1C"/><rect x="11" y="23" width="15" height="13" rx="2" fill="#FADDE8"/><path d="M30 24h13M30 28.5h10M30 33h12" stroke="#1E1A1C" stroke-width="1.6" stroke-linecap="round"/><path d="M35 31L35 50L39.6 45.4L43.2 53L46.3 51.5L42.8 44L48.8 43.6Z" fill="#CF0A2C" stroke="#1E1A1C" stroke-width="1.3" stroke-linejoin="round"/></svg><h4>UX/UI &amp; web</h4><p data-t="r5">Tiendas y sitios que se recorren sin fricción: categorías claras, fichas comparables y un camino corto hasta la compra.</p><span class="pv"><img src="img/baza.webp" alt="" loading="lazy"></span></div>
+   <details class="acc rv"><summary class="row"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><circle cx="28" cy="28" r="22" fill="#FADDE8"/><path d="M28 10C29.6 23.4 32.6 26.4 46 28C32.6 29.6 29.6 32.6 28 46C26.4 32.6 23.4 29.6 10 28C23.4 26.4 26.4 23.4 28 10Z" fill="#CF0A2C"/><circle cx="42" cy="13" r="3" fill="#F5C6DA" stroke="#1E1A1C" stroke-width="1.2"/></svg><h4>Branding</h4><p data-t="r1">Cuando la marca sale del manual: fotografía, redes y piezas que sostienen una misma escena, para que cada contacto sume reconocimiento en lugar de dispersarlo.</p><span class="pm" aria-hidden="true"></span></summary><div class="accp"><p class="story" data-t="r1s">Para Baza armamos una escena fija, una casa latinoamericana con luz de ventana, y desde ahí resolvimos fotos, redes y piezas: cambia el producto, nunca el clima de la marca.</p><div class="ths"><a class="th" href="baza/#image"><img src="img/ph_cafetera.webp" alt="Baza" loading="lazy"><span>Baza</span></a><a class="th" href="baza/#image"><img src="img/ph_jarras.webp" alt="Baza" loading="lazy"><span>Baza</span></a><a class="th" href="baza/"><img src="img/baza.webp" alt="Baza" loading="lazy"><span>Baza</span></a></div><a class="lnk" href="baza/"><span data-t="r1g">Ver el caso Baza</span> <span aria-hidden="true">→</span></a></div></details>
+   <details class="acc rv"><summary class="row"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><path d="M7 15Q17.5 10.5 28 16Q38.5 10.5 49 15V42Q38.5 37.5 28 43Q17.5 37.5 7 42Z" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6" stroke-linejoin="round"/><path d="M28 16V43" stroke="#1E1A1C" stroke-width="1.6"/><path d="M12.5 21.5h10M12.5 26.5h10M12.5 31.5h6" stroke="#1E1A1C" stroke-width="1.6" stroke-linecap="round"/><rect x="33" y="20" width="11" height="13" rx="1.5" fill="#CF0A2C"/></svg><h4 data-t="r2h">Editorial e infografía</h4><p data-t="r2">Manuales, fichas y catálogos ordenados por jerarquía y grilla, porque un dato bien ubicado evita una consulta y un reclamo.</p><span class="pm" aria-hidden="true"></span></summary><div class="accp"><p class="story" data-t="r2s">Manuales de uso, fichas técnicas y manuales de marca: información densa ordenada con grilla, jerarquía y aire, para que el producto se entienda antes y después de la compra.</p><div class="ths"><a class="th" href="https://www.behance.net/gallery/171694711/Editorial-Ilustracion-Disenadores-del-siglo-xx" target="_blank" rel="noopener"><img src="img/editorial-ilustracion-dise-adores-del-si.webp" alt="Diseñadores del siglo XX" loading="lazy"><span>Diseñadores del siglo XX</span></a><a class="th" href="https://www.behance.net/gallery/211275673/Box-BuildManual-de-Marca-e-Identidad-Visual" target="_blank" rel="noopener"><img src="img/box-build.webp" alt="Box Build" loading="lazy"><span>Box Build</span></a><a class="th" href="https://www.behance.net/gallery/192227845/Proyecto-Final-de-Carrera" target="_blank" rel="noopener"><img src="img/proyecto-final-de-carrera.webp" alt="Señalética" loading="lazy"><span>Señalética</span></a></div><a class="lnk" data-go="edit" href="#trabajos"><span data-t="r2g">Ver trabajos editoriales</span> <span aria-hidden="true">→</span></a></div></details>
+   <details class="acc rv"><summary class="row"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><g transform="rotate(-38 28 28)"><rect x="11" y="23" width="29" height="10" rx="2" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6"/><path d="M40 23L48.5 28L40 33Z" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6" stroke-linejoin="round"/><path d="M45.4 26.2L48.5 28L45.4 29.8Z" fill="#1E1A1C"/><rect x="6.5" y="23" width="6" height="10" rx="1.8" fill="#CF0A2C" stroke="#1E1A1C" stroke-width="1.6"/></g><path d="M44 8C44.6 12.4 45.6 13.4 50 14C45.6 14.6 44.6 15.6 44 20C43.4 15.6 42.4 14.6 38 14C42.4 13.4 43.4 12.4 44 8Z" fill="#CF0A2C"/></svg><h4 data-t="r3h">Ilustración</h4><p data-t="r3">Íconos y personajes dibujados con las reglas de la marca. Llegan donde la foto no llega y vuelven propio lo que sería genérico.</p><span class="pm" aria-hidden="true"></span></summary><div class="accp"><p class="story" data-t="r3s">Ilustración de autor y recursos para marcas: personajes, patrones e íconos dibujados a mano, como los de esta misma web.</p><div class="ths"><a class="th" href="https://www.behance.net/gallery/173922353/Magia-Efimera-Illustration" target="_blank" rel="noopener"><img src="img/magia-ef-mera-illustration.webp" alt="Magia Efímera" loading="lazy"><span>Magia Efímera</span></a><a class="th" href="https://www.behance.net/gallery/218273029/San-valentin" target="_blank" rel="noopener"><img src="img/san-valentin.webp" alt="San Valentín" loading="lazy"><span>San Valentín</span></a><a class="th" href="https://www.behance.net/gallery/171152939/Bat-Digital-Illustration" target="_blank" rel="noopener"><img src="img/bat-digital-illustration.webp" alt="Bat" loading="lazy"><span>Bat</span></a><a class="th" href="https://www.behance.net/gallery/170790411/Hell-is-a-place" target="_blank" rel="noopener"><img src="img/hell-is-a-place.webp" alt="Hell is a place" loading="lazy"><span>Hell is a place</span></a></div><a class="lnk" href="#ilustracion"><span data-t="r3g">Ver ilustraciones</span> <span aria-hidden="true">→</span></a></div></details>
+   <details class="acc rv"><summary class="row"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><rect x="10" y="13" width="38" height="30" rx="5" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6"/><path d="M25 21L37 28L25 35Z" fill="#CF0A2C" stroke="#1E1A1C" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 20Q2.5 28 5 36M1.5 23Q.2 28 1.5 33" stroke="#1E1A1C" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="44" cy="44" r="5" fill="#F5C6DA" stroke="#1E1A1C" stroke-width="1.4"/></svg><h4>Motion graphics</h4><p data-t="r4">El movimiento guía la mirada. Lo usamos en banners, logos y videos para mostrar cómo funciona algo en menos tiempo del que lleva leerlo.</p><span class="pm" aria-hidden="true"></span></summary><div class="accp"><p class="story" data-t="r4s">El Ritual y Frame to Frame están dibujados fotograma por fotograma. Para marcas animamos banners, logos y presentaciones de producto que se entienden sin leer.</p><div class="ths"><a class="th" href="https://www.behance.net/gallery/251293779/El-Ritual-Ilustracion-Animacion-frame-by-frame" target="_blank" rel="noopener"><img src="img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="El Ritual" loading="lazy"><span>El Ritual</span></a><a class="th" href="https://www.behance.net/gallery/253563181/Frame-to-Frame" target="_blank" rel="noopener"><img src="img/frame-to-frame.webp" alt="Frame to Frame" loading="lazy"><span>Frame to Frame</span></a><a class="th" href="baza/"><img src="img/baza.webp" alt="Baza" loading="lazy"><span>Baza</span></a></div><a class="lnk" href="#ilustracion"><span data-t="r4g">Ver motion</span> <span aria-hidden="true">→</span></a></div></details>
+   <details class="acc rv"><summary class="row"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true" fill="none"><rect x="6" y="10" width="42" height="32" rx="4" fill="#FADDE8" stroke="#1E1A1C" stroke-width="1.6"/><path d="M6 18h42" stroke="#1E1A1C" stroke-width="1.6"/><circle cx="11" cy="14" r="1.4" fill="#1E1A1C"/><circle cx="15.5" cy="14" r="1.4" fill="#1E1A1C"/><rect x="11" y="23" width="15" height="13" rx="2" fill="#FADDE8"/><path d="M30 24h13M30 28.5h10M30 33h12" stroke="#1E1A1C" stroke-width="1.6" stroke-linecap="round"/><path d="M35 31L35 50L39.6 45.4L43.2 53L46.3 51.5L42.8 44L48.8 43.6Z" fill="#CF0A2C" stroke="#1E1A1C" stroke-width="1.3" stroke-linejoin="round"/></svg><h4>UX/UI &amp; web</h4><p data-t="r5">Tiendas y sitios que se recorren sin fricción: categorías claras, fichas comparables y un camino corto hasta la compra.</p><span class="pm" aria-hidden="true"></span></summary><div class="accp"><p class="story" data-t="r5s">Para Baza ordenamos más de 45 familias de producto en seis categorías, con fichas comparables y un camino corto hasta la compra. El caso completo también está armado como web.</p><div class="ths"><a class="th" href="baza/"><img src="img/baza.webp" alt="Caso Baza" loading="lazy"><span>Caso Baza</span></a></div><a class="lnk" href="baza/"><span data-t="r5g">Ver el caso Baza</span> <span aria-hidden="true">→</span></a></div></details>
   </div>
  </div>
 </section>
 
 
-<section class="ilb" aria-label="Ilustración">
+<section class="ilb" id="ilustracion" aria-label="Ilustración">
  <svg class="ilstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C53 40 60 47 96 50C60 53 53 60 50 96C47 60 40 53 4 50C40 47 47 40 50 4Z" fill="#CF0A2C"/></svg>
- <div class="g"><p class="ilq rv" data-t="ilq">además de diseñar, dibujamos...</p><p class="ils rv" data-t="ils">La ilustración es la parte de una marca que nadie puede copiar: no sale de un banco de imágenes ni de una plantilla. Por eso los íconos, personajes y escenas que usamos en cada proyecto los hacemos a mano.</p></div>
+ <div class="g"><p class="ilq rv" data-t="ilq">además de diseñar, dibujamos</p><p class="ils rv" data-t="ils">La ilustración es la parte de una marca que nadie puede copiar: no sale de un banco de imágenes ni de una plantilla. Por eso los íconos, personajes y escenas que usamos en cada proyecto los hacemos a mano.</p></div>
  <div class="ilt"><a href="https://www.behance.net/gallery/251293779/El-Ritual-Ilustracion-Animacion-frame-by-frame" target="_blank" rel="noopener" data-cur="ver"><img src="img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="El Ritual" loading="lazy"><span>El Ritual</span></a><a href="https://www.behance.net/gallery/173922353/Magia-Efimera-Illustration" target="_blank" rel="noopener" data-cur="ver"><img src="img/magia-ef-mera-illustration.webp" alt="Magia Efímera" loading="lazy"><span>Magia Efímera</span></a><a href="https://www.behance.net/gallery/218273029/San-valentin" target="_blank" rel="noopener" data-cur="ver"><img src="img/san-valentin.webp" alt="San Valentín" loading="lazy"><span>San Valentín</span></a><a href="https://www.behance.net/gallery/171152939/Bat-Digital-Illustration" target="_blank" rel="noopener" data-cur="ver"><img src="img/bat-digital-illustration.webp" alt="Bat" loading="lazy"><span>Bat</span></a><a href="https://www.behance.net/gallery/253563181/Frame-to-Frame" target="_blank" rel="noopener" data-cur="ver"><img src="img/frame-to-frame.webp" alt="Frame to Frame" loading="lazy"><span>Frame to Frame</span></a><a href="https://www.behance.net/gallery/170790411/Hell-is-a-place" target="_blank" rel="noopener" data-cur="ver"><img src="img/hell-is-a-place.webp" alt="Hell is a place" loading="lazy"><span>Hell is a place</span></a><a href="https://www.behance.net/gallery/171694711/Editorial-Ilustracion-Disenadores-del-siglo-xx" target="_blank" rel="noopener" data-cur="ver"><img src="img/editorial-ilustracion-dise-adores-del-si.webp" alt="Diseñadores del siglo XX" loading="lazy"><span>Diseñadores del siglo XX</span></a><a href="https://www.behance.net/gallery/142978841/Weed-ilustration" target="_blank" rel="noopener" data-cur="ver"><img src="img/weed-ilustration.webp" alt="What problem" loading="lazy"><span>What problem</span></a><a href="https://www.behance.net/gallery/251293779/El-Ritual-Ilustracion-Animacion-frame-by-frame" target="_blank" rel="noopener" data-cur="ver"><img src="img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="El Ritual" loading="lazy"><span>El Ritual</span></a><a href="https://www.behance.net/gallery/173922353/Magia-Efimera-Illustration" target="_blank" rel="noopener" data-cur="ver"><img src="img/magia-ef-mera-illustration.webp" alt="Magia Efímera" loading="lazy"><span>Magia Efímera</span></a><a href="https://www.behance.net/gallery/218273029/San-valentin" target="_blank" rel="noopener" data-cur="ver"><img src="img/san-valentin.webp" alt="San Valentín" loading="lazy"><span>San Valentín</span></a><a href="https://www.behance.net/gallery/171152939/Bat-Digital-Illustration" target="_blank" rel="noopener" data-cur="ver"><img src="img/bat-digital-illustration.webp" alt="Bat" loading="lazy"><span>Bat</span></a><a href="https://www.behance.net/gallery/253563181/Frame-to-Frame" target="_blank" rel="noopener" data-cur="ver"><img src="img/frame-to-frame.webp" alt="Frame to Frame" loading="lazy"><span>Frame to Frame</span></a><a href="https://www.behance.net/gallery/170790411/Hell-is-a-place" target="_blank" rel="noopener" data-cur="ver"><img src="img/hell-is-a-place.webp" alt="Hell is a place" loading="lazy"><span>Hell is a place</span></a><a href="https://www.behance.net/gallery/171694711/Editorial-Ilustracion-Disenadores-del-siglo-xx" target="_blank" rel="noopener" data-cur="ver"><img src="img/editorial-ilustracion-dise-adores-del-si.webp" alt="Diseñadores del siglo XX" loading="lazy"><span>Diseñadores del siglo XX</span></a><a href="https://www.behance.net/gallery/142978841/Weed-ilustration" target="_blank" rel="noopener" data-cur="ver"><img src="img/weed-ilustration.webp" alt="What problem" loading="lazy"><span>What problem</span></a></div>
 </section>
 <section class="band" id="proceso">
- <div class="g sx rv"><div class="chap"><span class="cn">02</span><span class="cl"><i class="spk"></i><b data-t="s2n">Cómo trabajamos</b></span></div><h2 class="h2" data-t="s2h">así trabajamos...</h2><p class="sd" data-t="s2d">Trabajamos a la vista: cada decisión se puede explicar. Y cuando un error se repite no emparchamos la pieza, corregimos el sistema.</p></div>
+ <div class="g sx rv"><div class="chap"><span class="cn">02</span><span class="cl"><b data-t="s2n">Cómo trabajamos</b></span></div><h2 class="h2" data-t="s2h">así trabajamos</h2><p class="sd" data-t="s2d">Trabajamos a la vista: cada decisión se puede explicar. Y cuando un error se repite no emparchamos la pieza, corregimos el sistema.</p></div>
  <div class="g kpi">
-  <div class="rv"><b>3</b><p data-t="k1">capas por sistema: ADN, categoría y campaña.</p></div>
-  <div class="rv"><b>45</b><p data-t="k2">familias de producto de Baza ordenadas en seis categorías.</p></div>
-  <div class="rv"><b>25<sup>+</sup></b><p data-t="k3">cajas diseñadas sobre medidas reales de fábrica.</p></div>
-  <div class="rv"><b>85<sup>/100</sup></b><p data-t="k4">puntaje mínimo que una imagen hecha con IA debe aprobar antes de publicarse.</p></div>
+  <div class="k k1 rv"><div class="kn"><b data-n="3">3</b><span class="mono" data-t="ku1">capas</span></div>
+   <svg class="kg" viewBox="0 0 200 70" aria-hidden="true"><g class="lay"><rect x="0" y="4" width="200" height="16" rx="8"/><rect x="0" y="27" width="150" height="16" rx="8"/><rect x="0" y="50" width="100" height="16" rx="8"/></g><g class="lt"><text x="10" y="16">ADN</text><text x="10" y="39" data-t="kl2">CATEGORÍA</text><text x="10" y="62" data-t="kl3">CAMPAÑA</text></g></svg>
+   <p data-t="k1">Lo que nunca cambia, lo que se adapta y lo que varía en cada lanzamiento.</p></div>
+  <div class="k k2 rv"><div class="kn"><b data-n="45">45</b><span class="mono" data-t="ku2">familias</span></div>
+   <svg class="kg dots" viewBox="0 0 200 70" aria-hidden="true"><circle cx="5" cy="8" r="3.4" style="--d:0ms"/><circle cx="14" cy="8" r="3.4" style="--d:18ms"/><circle cx="23" cy="8" r="3.4" style="--d:36ms"/><circle cx="5" cy="17" r="3.4" style="--d:54ms"/><circle cx="14" cy="17" r="3.4" style="--d:72ms"/><circle cx="23" cy="17" r="3.4" style="--d:90ms"/><circle cx="5" cy="26" r="3.4" style="--d:108ms"/><circle cx="14" cy="26" r="3.4" style="--d:126ms"/><circle cx="23" cy="26" r="3.4" style="--d:144ms"/><circle cx="38" cy="8" r="3.4" style="--d:162ms"/><circle cx="47" cy="8" r="3.4" style="--d:180ms"/><circle cx="56" cy="8" r="3.4" style="--d:198ms"/><circle cx="38" cy="17" r="3.4" style="--d:216ms"/><circle cx="47" cy="17" r="3.4" style="--d:234ms"/><circle cx="56" cy="17" r="3.4" style="--d:252ms"/><circle cx="38" cy="26" r="3.4" style="--d:270ms"/><circle cx="47" cy="26" r="3.4" style="--d:288ms"/><circle cx="71" cy="8" r="3.4" style="--d:306ms"/><circle cx="80" cy="8" r="3.4" style="--d:324ms"/><circle cx="89" cy="8" r="3.4" style="--d:342ms"/><circle cx="71" cy="17" r="3.4" style="--d:360ms"/><circle cx="80" cy="17" r="3.4" style="--d:378ms"/><circle cx="89" cy="17" r="3.4" style="--d:396ms"/><circle cx="71" cy="26" r="3.4" style="--d:414ms"/><circle cx="80" cy="26" r="3.4" style="--d:432ms"/><circle cx="104" cy="8" r="3.4" style="--d:450ms"/><circle cx="113" cy="8" r="3.4" style="--d:468ms"/><circle cx="122" cy="8" r="3.4" style="--d:486ms"/><circle cx="104" cy="17" r="3.4" style="--d:504ms"/><circle cx="113" cy="17" r="3.4" style="--d:522ms"/><circle cx="122" cy="17" r="3.4" style="--d:540ms"/><circle cx="104" cy="26" r="3.4" style="--d:558ms"/><circle cx="137" cy="8" r="3.4" style="--d:576ms"/><circle cx="146" cy="8" r="3.4" style="--d:594ms"/><circle cx="155" cy="8" r="3.4" style="--d:612ms"/><circle cx="137" cy="17" r="3.4" style="--d:630ms"/><circle cx="146" cy="17" r="3.4" style="--d:648ms"/><circle cx="155" cy="17" r="3.4" style="--d:666ms"/><circle cx="137" cy="26" r="3.4" style="--d:684ms"/><circle cx="170" cy="8" r="3.4" style="--d:702ms"/><circle cx="179" cy="8" r="3.4" style="--d:720ms"/><circle cx="188" cy="8" r="3.4" style="--d:738ms"/><circle cx="170" cy="17" r="3.4" style="--d:756ms"/><circle cx="179" cy="17" r="3.4" style="--d:774ms"/><circle cx="188" cy="17" r="3.4" style="--d:792ms"/></svg>
+   <p data-t="k2">familias de producto de Baza, ordenadas en seis categorías.</p></div>
+  <div class="k k3 rv"><div class="kn"><b data-n="25">25</b><sup>+</sup><span class="mono" data-t="ku3">cajas</span></div>
+   <svg class="kg boxes" viewBox="0 0 200 70" aria-hidden="true"><g style="--d:0ms"><path d="M0 14l6-4 6 4v10l-6 4-6-4z"/><path d="M0 14l6 4 6-4M6 18v10" class="e"/></g><g style="--d:35ms"><path d="M15 14l6-4 6 4v10l-6 4-6-4z"/><path d="M15 14l6 4 6-4M21 18v10" class="e"/></g><g style="--d:70ms"><path d="M30 14l6-4 6 4v10l-6 4-6-4z"/><path d="M30 14l6 4 6-4M36 18v10" class="e"/></g><g style="--d:105ms"><path d="M45 14l6-4 6 4v10l-6 4-6-4z"/><path d="M45 14l6 4 6-4M51 18v10" class="e"/></g><g style="--d:140ms"><path d="M60 14l6-4 6 4v10l-6 4-6-4z"/><path d="M60 14l6 4 6-4M66 18v10" class="e"/></g><g style="--d:175ms"><path d="M75 14l6-4 6 4v10l-6 4-6-4z"/><path d="M75 14l6 4 6-4M81 18v10" class="e"/></g><g style="--d:210ms"><path d="M90 14l6-4 6 4v10l-6 4-6-4z"/><path d="M90 14l6 4 6-4M96 18v10" class="e"/></g><g style="--d:245ms"><path d="M105 14l6-4 6 4v10l-6 4-6-4z"/><path d="M105 14l6 4 6-4M111 18v10" class="e"/></g><g style="--d:280ms"><path d="M120 14l6-4 6 4v10l-6 4-6-4z"/><path d="M120 14l6 4 6-4M126 18v10" class="e"/></g><g style="--d:315ms"><path d="M135 14l6-4 6 4v10l-6 4-6-4z"/><path d="M135 14l6 4 6-4M141 18v10" class="e"/></g><g style="--d:350ms"><path d="M150 14l6-4 6 4v10l-6 4-6-4z"/><path d="M150 14l6 4 6-4M156 18v10" class="e"/></g><g style="--d:385ms"><path d="M165 14l6-4 6 4v10l-6 4-6-4z"/><path d="M165 14l6 4 6-4M171 18v10" class="e"/></g><g style="--d:420ms"><path d="M180 14l6-4 6 4v10l-6 4-6-4z"/><path d="M180 14l6 4 6-4M186 18v10" class="e"/></g><g style="--d:455ms"><path d="M0 44l6-4 6 4v10l-6 4-6-4z"/><path d="M0 44l6 4 6-4M6 48v10" class="e"/></g><g style="--d:490ms"><path d="M15 44l6-4 6 4v10l-6 4-6-4z"/><path d="M15 44l6 4 6-4M21 48v10" class="e"/></g><g style="--d:525ms"><path d="M30 44l6-4 6 4v10l-6 4-6-4z"/><path d="M30 44l6 4 6-4M36 48v10" class="e"/></g><g style="--d:560ms"><path d="M45 44l6-4 6 4v10l-6 4-6-4z"/><path d="M45 44l6 4 6-4M51 48v10" class="e"/></g><g style="--d:595ms"><path d="M60 44l6-4 6 4v10l-6 4-6-4z"/><path d="M60 44l6 4 6-4M66 48v10" class="e"/></g><g style="--d:630ms"><path d="M75 44l6-4 6 4v10l-6 4-6-4z"/><path d="M75 44l6 4 6-4M81 48v10" class="e"/></g><g style="--d:665ms"><path d="M90 44l6-4 6 4v10l-6 4-6-4z"/><path d="M90 44l6 4 6-4M96 48v10" class="e"/></g><g style="--d:700ms"><path d="M105 44l6-4 6 4v10l-6 4-6-4z"/><path d="M105 44l6 4 6-4M111 48v10" class="e"/></g><g style="--d:735ms"><path d="M120 44l6-4 6 4v10l-6 4-6-4z"/><path d="M120 44l6 4 6-4M126 48v10" class="e"/></g><g style="--d:770ms"><path d="M135 44l6-4 6 4v10l-6 4-6-4z"/><path d="M135 44l6 4 6-4M141 48v10" class="e"/></g><g style="--d:805ms"><path d="M150 44l6-4 6 4v10l-6 4-6-4z"/><path d="M150 44l6 4 6-4M156 48v10" class="e"/></g><g style="--d:840ms"><path d="M165 44l6-4 6 4v10l-6 4-6-4z"/><path d="M165 44l6 4 6-4M171 48v10" class="e"/></g></svg>
+   <p data-t="k3">cajas diseñadas sobre medidas reales de fábrica.</p></div>
+  <div class="k k4 rv"><div class="kn"><b data-n="85">85</b><sup>/100</sup></div>
+   <svg class="kg ring" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="28" class="rb"/><circle cx="35" cy="35" r="28" class="rf" pathLength="100"/></svg>
+   <p data-t="k4">puntaje mínimo que una imagen hecha con IA debe aprobar antes de publicarse.</p></div>
  </div>
  <div class="g gantt" id="gantt">
-  <div class="hd mono"><span data-t="gh">Fig. 02 — Un proyecto de identidad, paso a paso</span><span class="gray" data-t="gw">Semanas</span></div>
-  <div class="gt">
+  <div class="hd mono"><span data-t="gh">Fig. 02 — Un proyecto de identidad, paso a paso</span><span class="gw2"><span data-t="gw">Semana</span> <b id="wkn">01</b></span></div>
+  <div class="gt"><span class="ph" aria-hidden="true"></span>
    <span></span><div class="wk mono gray"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
    <div class="gl"><div class="lab"><span class="mono gray">01</span><b data-t="p1">Escuchamos</b></div><div class="tr2"><span class="bar" style="left:0;width:16.66%;background:var(--lila)" data-t="p1b">Qué necesita tu marca y qué es «terminado» para vos</span></div></div>
    <div class="gl"><div class="lab"><span class="mono gray">02</span><b data-t="p2">Proponemos</b></div><div class="tr2"><span class="bar" style="left:8.33%;width:25%;background:var(--lima)" data-t="p2b">Pocas direcciones, bien pensadas, con su porqué</span></div></div>
@@ -596,36 +849,27 @@ footer{position:relative;overflow:hidden;padding-bottom:0}
 </section>
 
 <section class="sec" id="trabajos">
- <div class="g sx rv"><div class="chap"><span class="cn">03</span><span class="cl"><i class="spk"></i><b data-t="s3n">Trabajos</b></span></div><h2 class="h2" data-t="s3h">trabajos elegidos...</h2><p class="sd" data-t="s3d">Mostramos trabajos terminados y en uso. Los filtros separan disciplinas, pero en un proyecto van juntas: la caja hereda la identidad y la foto hereda la caja.</p></div>
+ <div class="g sx rv"><div class="chap"><span class="cn">03</span><span class="cl"><b data-t="s3n">Trabajos</b></span></div><h2 class="h2" data-t="s3h">trabajos elegidos</h2><p class="sd" data-t="s3d">Mostramos trabajos terminados y en uso. Los filtros separan disciplinas, pero en un proyecto van juntas: la caja hereda la identidad y la foto hereda la caja.</p></div>
  <div class="g"><div class="flt" role="group" aria-label="Filtro">
   <button type="button" aria-pressed="true" data-f="all"><span data-t="fa">Todo</span><sup id="ca"></sup></button>
   <button type="button" aria-pressed="false" data-f="iden"><span data-t="fi">Identidad</span></button>
   <button type="button" aria-pressed="false" data-f="pack">Packaging</button>
   <button type="button" aria-pressed="false" data-f="edit"><span data-t="fe">Editorial</span></button>
-  <button type="button" aria-pressed="false" data-f="ilus"><span data-t="fil">Ilustración y motion</span></button>
  </div></div>
  <div class="g wk2" id="works">
-  <a class="w c7 rv" data-c="pack" href="baza/#packaging"><div class="im bx" style="aspect-ratio:994/744"><img class="rnd" src="img/r_surjet.webp" alt="Caja surjet armada" loading="lazy"></div><div class="cap"><b data-t="w1">Cafetera Surjet</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w1y">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</span></div></a>
-  <a class="w c5 rv" data-c="iden pack" href="baza/#naming"><div class="im" style="aspect-ratio:733/820"><img src="img/pk_yoba.webp" alt="Yoba" loading="lazy"></div><div class="cap"><b data-t="w2">Yoba</b><span class="meta2 mono"><span data-t="lb_iden">Identidad</span> · 2025</span><span class="why" data-t="w2y">Submarca con nombre propio para ordenar la línea de yogurteras dentro de Baza.</span></div></a>
-  <a class="w c4 rv" data-c="iden" href="https://www.behance.net/gallery/211275673/Box-BuildManual-de-Marca-e-Identidad-Visual" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:630/492"><img src="img/box-build.webp" alt="Box Build" loading="lazy"></div><div class="cap"><b data-t="w3">Box Build</b><span class="meta2 mono"><span data-t="lb_iden">Identidad</span> · 2024</span><span class="why" data-t="w3y">Manual de marca para que el equipo aplique la identidad sin depender del estudio.</span></div></a>
-  <a class="w c4 rv" data-c="pack" href="baza/#packaging"><div class="im" style="aspect-ratio:944/1003"><img class="ct" src="img/sw_box.webp" alt="Caja sandwichera" loading="lazy"></div><div class="cap"><b data-t="w4">Sandwichera 6 en 1</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w4y">Las seis funciones se resumen en una sola franja de datos al pie del frente.</span></div></a>
-  <a class="w c4 rv" data-c="iden edit" href="https://www.behance.net/gallery/192227845/Proyecto-Final-de-Carrera" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/proyecto-final-de-carrera.webp" alt="Señalética" loading="lazy"></div><div class="cap"><b data-t="w5">Señalética hospitalaria</b><span class="meta2 mono"><span data-t="lb_iden">Identidad</span> · FAU</span><span class="why" data-t="w5y">Sistema de orientación pensado para leerse a distancia y con apuro.</span></div></a>
-  <a class="w c8 rv" data-c="pack" href="baza/#image"><div class="im" style="aspect-ratio:1400/1400"><img src="img/ph_cafetera.webp" alt="Dirección de arte Baza" loading="lazy"></div><div class="cap"><b data-t="w6">Dirección de arte Baza</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w6y">Una casa latinoamericana como escena fija: cambia el producto, no el clima de marca.</span></div></a>
-  <a class="w c4 rv" data-c="edit" href="https://www.behance.net/gallery/171694711/Editorial-Ilustracion-Disenadores-del-siglo-xx" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/editorial-ilustracion-dise-adores-del-si.webp" alt="Diseñadores del siglo XX" loading="lazy"></div><div class="cap"><b data-t="w7">Diseñadores del siglo XX</b><span class="meta2 mono"><span data-t="lb_edit">Editorial</span> · 2023</span><span class="why" data-t="w7y">Editorial ilustrado sobre referentes del diseño gráfico.</span></div></a>
-  <a class="w c6 rv" data-c="pack" href="baza/#packaging"><div class="im bx" style="aspect-ratio:966/724"><img class="rnd" src="img/r_jarra.webp" alt="Caja jarra armada" loading="lazy"></div><div class="cap"><b data-t="w8">Jarra eléctrica</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w8y">La capacidad, el dato más consultado, va en un sello que se lee desde lejos.</span></div></a>
-  <a class="w c6 rv" data-c="pack" href="baza/#packaging"><div class="im bx" style="aspect-ratio:809/607"><img class="rnd" src="img/r_yoba.webp" alt="Caja yoba armada" loading="lazy"></div><div class="cap"><b data-t="w9">Yogurtera Yoba</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w9y">Cuatro datos clave al pie del frente: frascos, consumo, timer y temperatura.</span></div></a>
-  <a class="w c4 rv" data-c="ilus" href="https://www.behance.net/gallery/251293779/El-Ritual-Ilustracion-Animacion-frame-by-frame" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="El Ritual" loading="lazy"></div><div class="cap"><b>El Ritual</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2026</span><span class="why" data-t="fbf">Animación cuadro a cuadro.</span></div></a>
-  <a class="w c4 rv" data-c="ilus" href="https://www.behance.net/gallery/253563181/Frame-to-Frame" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/frame-to-frame.webp" alt="Frame to Frame" loading="lazy"></div><div class="cap"><b>Frame to Frame</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2026</span><span class="why" data-t="fbf">Animación cuadro a cuadro.</span></div></a>
-  <a class="w c4 rv" data-c="ilus" href="https://www.behance.net/gallery/173922353/Magia-Efimera-Illustration" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/magia-ef-mera-illustration.webp" alt="Magia Efímera" loading="lazy"></div><div class="cap"><b data-t="w12">Magia Efímera</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2023</span><span class="why" data-t="ilu">Ilustración de autor.</span></div></a>
-  <a class="w c3 rv" data-c="ilus" href="https://www.behance.net/gallery/218273029/San-valentin" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/san-valentin.webp" alt="San Valentín" loading="lazy"></div><div class="cap"><b data-t="w13">San Valentín</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2025</span><span class="why" data-t="ilu">Ilustración de autor.</span></div></a>
-  <a class="w c3 rv" data-c="ilus" href="https://www.behance.net/gallery/171152939/Bat-Digital-Illustration" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/bat-digital-illustration.webp" alt="Bat" loading="lazy"></div><div class="cap"><b>Bat</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2023</span><span class="why" data-t="ilu">Ilustración de autor.</span></div></a>
-  <a class="w c3 rv" data-c="ilus" href="https://www.behance.net/gallery/170790411/Hell-is-a-place" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/hell-is-a-place.webp" alt="Hell is a place" loading="lazy"></div><div class="cap"><b>Hell is a place</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2023</span><span class="why" data-t="ilu">Ilustración de autor.</span></div></a>
-  <a class="w c3 rv" data-c="ilus" href="https://www.behance.net/gallery/142978841/Weed-ilustration" target="_blank" rel="noopener"><div class="im" style="aspect-ratio:808/632"><img src="img/weed-ilustration.webp" alt="What problem" loading="lazy"></div><div class="cap"><b>What problem</b><span class="meta2 mono"><span data-t="lb_ilus">Ilustración</span> · 2022</span><span class="why" data-t="ilu">Ilustración de autor.</span></div></a>
+  <a class="w c3 rv" data-c="pack" href="baza/#packaging"><div class="im bx fr"><img class="rnd" src="img/a_surjet.webp" alt="Caja surjet armada" loading="lazy"></div><div class="cap"><b data-t="w1">Cafetera Surjet</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w1y">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</span></div></a>
+  <a class="w c3 rv" data-c="pack" href="baza/#packaging"><div class="im bx fr"><img class="rnd" src="img/a_jarra.webp" alt="Caja jarra armada" loading="lazy"></div><div class="cap"><b data-t="w8">Jarra eléctrica</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w8y">La capacidad, el dato más consultado, va en un sello que se lee desde lejos.</span></div></a>
+  <a class="w c3 rv" data-c="pack" href="baza/#packaging"><div class="im bx fr"><img class="rnd" src="img/a_yoba.webp" alt="Caja yoba armada" loading="lazy"></div><div class="cap"><b data-t="w9">Yogurtera Yoba</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w9y">Cuatro datos clave al pie del frente: frascos, consumo, timer y temperatura.</span></div></a>
+  <a class="w c3 rv" data-c="pack" href="baza/#packaging"><div class="im fr"><img class="ct" src="img/sw_box.webp" alt="Caja sandwichera" loading="lazy"></div><div class="cap"><b data-t="w4">Sandwichera 6 en 1</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w4y">Las seis funciones se resumen en una sola franja de datos al pie del frente.</span></div></a>
+  <a class="w c3 rv" data-c="iden" href="https://www.behance.net/gallery/211275673/Box-BuildManual-de-Marca-e-Identidad-Visual" target="_blank" rel="noopener"><div class="im fr"><img src="img/box-build.webp" alt="Box Build" loading="lazy"></div><div class="cap"><b data-t="w3">Box Build</b><span class="meta2 mono"><span data-t="lb_iden">Identidad</span> · 2024</span><span class="why" data-t="w3y">Manual de marca para que el equipo aplique la identidad sin depender del estudio.</span></div></a>
+  <a class="w c3 rv" data-c="iden edit" href="https://www.behance.net/gallery/192227845/Proyecto-Final-de-Carrera" target="_blank" rel="noopener"><div class="im fr"><img src="img/proyecto-final-de-carrera.webp" alt="Señalética" loading="lazy"></div><div class="cap"><b data-t="w5">Señalética hospitalaria</b><span class="meta2 mono"><span data-t="lb_iden">Identidad</span> · FAU</span><span class="why" data-t="w5y">Sistema de orientación pensado para leerse a distancia y con apuro.</span></div></a>
+  <a class="w c3 rv" data-c="pack" href="baza/#image"><div class="im fr"><img src="img/ph_cafetera.webp" alt="Dirección de arte Baza" loading="lazy"></div><div class="cap"><b data-t="w6">Dirección de arte Baza</b><span class="meta2 mono"><span data-t="lb_pack">Packaging</span> · 2025</span><span class="why" data-t="w6y">Una casa latinoamericana como escena fija: cambia el producto, no el clima de marca.</span></div></a>
+  <a class="w c3 rv" data-c="edit" href="https://www.behance.net/gallery/171694711/Editorial-Ilustracion-Disenadores-del-siglo-xx" target="_blank" rel="noopener"><div class="im fr"><img src="img/editorial-ilustracion-dise-adores-del-si.webp" alt="Diseñadores del siglo XX" loading="lazy"></div><div class="cap"><b data-t="w7">Diseñadores del siglo XX</b><span class="meta2 mono"><span data-t="lb_edit">Editorial</span> · 2023</span><span class="why" data-t="w7y">Editorial ilustrado sobre referentes del diseño gráfico.</span></div></a>
  </div>
 </section>
 
 <section class="sec" id="clientes">
- <div class="g sx rv"><div class="chap"><span class="cn">04</span><span class="cl"><i class="spk"></i><b data-t="s4n">Clientes</b></span></div><h2 class="h2" data-t="s4h">confiaron en nosotras...</h2><p class="sd" data-t="s4d">Y casi siempre terminan siendo amigos: un sistema no se entrega y se olvida, se cuida mientras la marca crece. Por eso preferimos relaciones largas a piezas sueltas.</p></div>
+ <div class="g sx rv"><div class="chap"><span class="cn">04</span><span class="cl"><b data-t="s4n">Clientes</b></span></div><h2 class="h2" data-t="s4h">confiaron en nosotras</h2><p class="sd" data-t="s4d">Y casi siempre terminan siendo amigos: un sistema no se entrega y se olvida, se cuida mientras la marca crece. Por eso preferimos relaciones largas a piezas sueltas.</p></div>
  <div class="g"><div class="tbl">
   <div class="th mono gray"><span class="c1" data-t="th1">Cliente</span><span class="c2" data-t="th2">Rubro</span><span class="c3" data-t="th3">Qué resolvemos</span><span class="c4" data-t="th4">Desde</span></div>
   <a class="trw rv" href="baza/"><span class="c1">Baza</span><span class="c2 mono gray" data-t="cb2">Electrodomésticos</span><span class="c3" data-t="cb3">Más de 45 familias de producto sin un orden común. Un sistema de tres capas y un catálogo en seis categorías.</span><span class="c4 mono" data-t="cb4">2024 · Ver caso</span></a>
@@ -635,6 +879,7 @@ footer{position:relative;overflow:hidden;padding-bottom:0}
   <div class="trw rv"><span class="c1">La Apoteca</span><span class="c2 mono gray" data-t="ca2">Casa cultural</span><span class="c3" data-t="ca3">Manual de marca y plantillas para comunicar la agenda semanal del espacio.</span><span class="c4 mono">—</span></div>
   <a class="trw rv" href="https://www.behance.net/gallery/211275673/Box-BuildManual-de-Marca-e-Identidad-Visual" target="_blank" rel="noopener"><span class="c1">Box Build</span><span class="c2 mono gray">—</span><span class="c3" data-t="cx3">Manual de marca e identidad visual.</span><span class="c4 mono">2023</span></a>
  </div></div>
+ <div class="g cta2 rv"><p data-t="cta2q">¿tu marca puede ser la próxima?</p><a class="btn b-ink" href="#brief"><span data-t="cta2a">Charlemos</span><span class="ar">→</span></a></div>
  <div class="g mt"><div class="case rv">
   <div class="med"><video src="img/baza.mp4" poster="img/baza.webp" autoplay muted loop playsinline></video></div>
   <div class="tx">
@@ -647,18 +892,19 @@ footer{position:relative;overflow:hidden;padding-bottom:0}
 
 <section class="sec ab" id="estudio">
  <div class="g sx2">
-  <div class="chap rv"><span class="cn">05</span><span class="cl"><i class="spk"></i><b data-t="s5n">Estudio</b></span></div>
-  <p class="q rv" data-t="aq">dos diseñadoras gráficas, una misma forma de mirar...</p>
-  <p class="s rv" data-t="as">the SIS lo dirige Berenise Ramirez, diseñadora gráfica e ilustradora, y lo hacemos junto a Florencia Short, diseñadora gráfica. Diseñamos sistemas y no piezas sueltas, porque una marca que se entiende se elige dos veces: la primera y la siguiente. Usamos la IA como herramienta y no como atajo, y cada decisión tiene fundamento en Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec.</p>
+  <div class="chap rv"><span class="cn">05</span><span class="cl"><b data-t="s5n">Estudio</b></span></div>
+  <p class="q rv" data-t="aq">dos diseñadoras gráficas, una misma forma de mirar</p>
+  <p class="s rv" data-t="as" data-h>the SIS lo dirige Berenise Ramirez y lo hacemos junto a Florencia Short. Diseñamos sistemas y no piezas sueltas, porque <strong>una marca que se entiende se elige dos veces: la primera y la siguiente</strong>. Usamos la IA como herramienta y no como atajo, y cada decisión tiene un fundamento.<sup class="fnm">1</sup></p>
   <div class="team">
-   <article class="mate rv"><div class="mono2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C62 3 70 14 81 19C92 24 97 36 97 50C97 64 90 74 80 82C70 90 62 97 50 97C37 97 28 89 19 81C10 73 3 63 3 50C3 37 9 27 18 19C28 11 38 3 50 3Z" fill="#6B3A4C"/></svg><b>B</b></div><div><h4>Berenise Ramirez</h4><span class="rl" data-t="t1r">Fundadora y directora creativa</span><p data-t="t1p">Diseñadora gráfica e ilustradora. Define la dirección de cada proyecto, dibuja lo que la marca necesita y arma los sistemas que lo sostienen.</p></div></article>
-   <article class="mate rv"><div class="mono2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C53 34 66 47 96 50C66 53 53 66 50 96C47 66 34 53 4 50C34 47 47 34 50 4Z" fill="#CF0A2C"/></svg><b>F</b></div><div><h4>Florencia Short</h4><span class="rl" data-t="t2r">Diseñadora gráfica</span><p data-t="t2p">Diseña junto a Berenise en cada proyecto, del brief a la entrega final.</p></div></article>
+   <article class="mate rv"><span class="mono">01</span><h4>Berenise Ramirez</h4><span class="rl" data-t="t1r">Fundadora y directora creativa</span><p data-t="t1p">Diseñadora gráfica e ilustradora. Define la dirección de cada proyecto, dibuja lo que la marca necesita y arma los sistemas que lo sostienen.</p></article>
+   <article class="mate rv"><span class="mono">02</span><h4>Florencia Short</h4><span class="rl" data-t="t2r">Diseñadora gráfica</span><p data-t="t2p">Diseña junto a Berenise en cada proyecto, del brief a la entrega final.</p></article>
   </div>
+  <p class="fn rv"><sup>1</sup> <span data-t="fn1">Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec: los autores con los que pensamos cada decisión.</span></p>
  </div>
 </section>
 
 <section class="brief" id="brief">
- <div class="g sx rv"><div class="chap"><span class="cn">06</span><span class="cl"><i class="spk"></i><b data-t="s6n">Empecemos</b></span></div><h2 class="h2" data-t="s6h">contactanos!</h2><p class="sd" data-t="s6d">¿Qué podemos hacer por vos? Te respondemos en 48 horas. Si todavía no tenés nombre, logo ni una idea clara, también está bien: escuchar es el primer paso.</p></div>
+ <div class="g sx rv"><div class="chap"><span class="cn">06</span><span class="cl"><b data-t="s6n">Empecemos</b></span></div><h2 class="h2" data-t="s6h">contactanos!</h2><p class="sd" data-t="s6d" data-h>Contanos tu historia: qué hace tu marca, para quién y hasta dónde querés llegar. <strong>Te respondemos en 48 horas</strong> con preguntas, ideas y una propuesta a medida.</p></div>
  <div class="g">
   <div class="bl rv"><p data-t="bp">Tres pasos cortos para llegar a la primera charla sabiendo qué necesitás.</p>
    <div class="ln"><a href="mailto:thesis.studiodg@gmail.com"><span>thesis.studiodg@gmail.com</span><span>↗</span></a><a href="https://www.linkedin.com/in/bereniseramirez1" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a><a href="https://www.behance.net/bereniseramirez" target="_blank" rel="noopener"><span>Behance</span><span>↗</span></a></div></div>
@@ -683,8 +929,7 @@ footer{position:relative;overflow:hidden;padding-bottom:0}
     <h4 data-t="h43">Tiempos y detalles</h4>
     <span class="fl" data-t="fq4">¿Para cuándo lo necesitás?</span>
     <div class="op"><label><input type="radio" name="Plazo" value="Lo antes posible"><span data-t="t1">Lo antes posible</span></label><label><input type="radio" name="Plazo" value="1 mes"><span data-t="t2">En 1 mes</span></label><label><input type="radio" name="Plazo" value="1 a 3 meses"><span data-t="t3">1 a 3 meses</span></label><label><input type="radio" name="Plazo" value="Más de 3 meses"><span data-t="t4">Más de 3 meses</span></label><label><input type="radio" name="Plazo" value="Sin apuro"><span data-t="t5">Sin apuro</span></label></div>
-    <span class="fl" data-t="fq5">¿Tenés un presupuesto pensado?</span>
-    <div class="op"><label><input type="radio" name="Presupuesto" value="Todavía no"><span data-t="p1x">Todavía no</span></label><label><input type="radio" name="Presupuesto" value="Sí, lo charlamos"><span data-t="p2x">Sí, lo charlamos</span></label></div>
+    <span class="fl" data-t="fq5">¿Cuánto pensás invertir?</span><div class="mon" role="group" aria-label="Moneda"><button type="button" data-m="ARS" aria-pressed="true">$ ARS</button><button type="button" data-m="USD" aria-pressed="false">US$ USD</button></div><input type="hidden" name="Moneda" id="f-mon" value="ARS"><div class="op" id="rng"></div><p class="hint" data-t="fq5h">Es una referencia para armarte una propuesta a medida. Lo charlamos.</p>
     <label class="fl" for="f-m" data-t="fm">Contanos del proyecto</label><textarea id="f-m" name="Proyecto" data-ph="php"></textarea>
     <label class="fl" for="f-h" data-t="fh2">¿Cómo nos conociste? (opcional)</label><input type="text" id="f-h" name="Cómo nos conoció">
     <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -769,6 +1014,11 @@ bk:["← Atrás","← Back"],bn:["Siguiente","Next"],send:["Enviar proyecto","Se
 cap3:["Magia Efímera, ilustración de autor", "Ephemeral Magic, personal illustration"],ilq:["Además de diseñar, dibujamos.", "Besides designing, we draw."],ils:["La ilustración es la parte de una marca que nadie puede copiar: no sale de un banco de imágenes ni de una plantilla. Por eso los íconos, personajes y escenas que usamos en cada proyecto los hacemos a mano.", "Illustration is the part of a brand no one can copy: it doesn’t come from a stock library or a template. That’s why we draw the icons, characters and scenes we use in every project by hand."],t1r:["Diseño gráfico e ilustración", "Graphic design & illustration"],t1p:["Dibuja lo que la marca necesita y arma los sistemas que lo sostienen, del signo a la caja.", "Draws what the brand needs and builds the systems that hold it, from mark to box."],t2r:["Diseño gráfico", "Graphic design"],t2p:["Trabaja a la par en cada proyecto, del brief a la entrega final.", "Works side by side on every project, from brief to final delivery."],aq:["Somos the SIS: dos diseñadoras, Berenise y Flor. Diseñamos sistemas y no piezas sueltas, porque una marca que se entiende se elige dos veces: la primera y la siguiente.", "We are the SIS: two designers, Berenise and Flor. We design systems, not loose pieces, because a brand that makes sense gets chosen twice: the first time and the next."],palh:["Sistema de color the SIS", "the SIS colour system"],pals:["Cada color tiene una sola función", "Every colour has one job"],c1:["Tinta", "Ink"],c1r:["Texto y logo", "Text and logo"],c2:["Papel", "Paper"],c2r:["Fondo y aire", "Ground and space"],c3:["Cobalto", "Cobalt"],c3r:["Lo que se toca", "What you can tap"],c4:["Lila", "Lilac"],c4r:["Ilustración", "Illustration"],c5:["Lima", "Lime"],c5r:["Datos y señales", "Data and signals"],curv:["Ver", "View"],
 h1a:["resolvemos", "we solve"],h1b:["identidad", "identity"],h1c:["y", "&"],h1d:["packaging...", "packaging..."],lead:["Somos the SIS, un estudio de diseño gráfico de Argentina. Acá, las ideas se transforman en diseño: identidades, packaging y piezas digitales con sistema, para que tu marca gane los segundos en los que se decide una compra.", "We are the SIS, a graphic design studio from Argentina. Here, ideas turn into design: identities, packaging and digital pieces built as a system, so your brand wins the seconds in which a purchase is decided."],s1h:["expertas en identidad y packaging...", "experts in identity and packaging..."],s2h:["así trabajamos...", "this is how we work..."],s3h:["trabajos elegidos...", "selected work..."],s4h:["confiaron en nosotras...", "they trusted us..."],s4d:["Y casi siempre terminan siendo amigos: un sistema no se entrega y se olvida, se cuida mientras la marca crece. Por eso preferimos relaciones largas a piezas sueltas.", "And they almost always end up as friends: a system isn’t handed over and forgotten, it’s looked after while the brand grows. That’s why we prefer long relationships to one-off pieces."],s6h:["contactanos!", "contact us!"],s6d:["¿Qué podemos hacer por vos? Te respondemos en 48 horas. Si todavía no tenés nombre, logo ni una idea clara, también está bien: escuchar es el primer paso.", "What can we do for you? We reply within 48 hours. No name, no logo, no clear idea yet? That’s fine: listening is the first step."],ilq:["además de diseñar, dibujamos...", "besides designing, we draw..."],cl:["Confiaron en nosotras", "They trusted us"],aq:["dos socias, una misma forma de mirar...", "two partners, one way of seeing..."],as:["Somos Berenise y Flor. Diseñamos sistemas y no piezas sueltas, porque una marca que se entiende se elige dos veces: la primera y la siguiente. Usamos la IA como herramienta y no como atajo, y cada decisión tiene fundamento en Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec.", "We are Berenise and Flor. We design systems, not loose pieces, because a brand that makes sense gets chosen twice: the first time and the next. We use AI as a tool, not a shortcut, and every decision is grounded in Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk and Krasovec."],bigq:["acá, las ideas se transforman en diseño.", "here, ideas turn into design."],p1:["Escuchamos", "We listen"],p1b:["Qué necesita tu marca y qué es «terminado» para vos", "What your brand needs and what “done” means to you"],p2:["Proponemos", "We propose"],p2b:["Pocas direcciones, bien pensadas, con su porqué", "Few directions, well thought, each with its why"],p3:["Diseñamos", "We design"],p3b:["Logo, sistema y piezas, en los canales que uses", "Logo, system and pieces, in the channels you use"],p4:["Ajustamos", "We adjust"],p4b:["Solo lo que falló. Si se repite, ajustamos el sistema", "Only what failed. If it repeats, we adjust the system"],p5:["Entregamos", "We deliver"],p5b:["Archivos ordenados y un manual para que la marca siga sola", "Tidy files and a manual so the brand carries on alone"],gh:["Fig. 02  Así trabajamos, semana a semana", "Fig. 02  How we work, week by week"],palh:["Sistema de color the SIS", "the SIS colour system"],pals:["Cada color tiene una sola función", "Every colour has one job"],c1:["Rosa", "Pink"],c1r:["Fondo con grano de papel", "Ground, with paper grain"],c2:["Rosa claro", "Light pink"],c2r:["Tarjetas y halo del logo", "Cards and logo halo"],c3:["Rojo", "Red"],c3r:["Firma, frases y bloques", "Signature, phrases, blocks"],c4:["Rojo profundo", "Deep red"],c4r:["Texto chico y links", "Small text and links"],c5:["Ciruela", "Plum"],c5r:["Bajadas y metadata", "Leads and metadata"],c6:["Tinta", "Ink"],c6r:["Texto largo", "Long text"],c7:["Azul", "Blue"],c7r:["Solo piezas especiales", "Special pieces only"],
 lb_pack:["Packaging", "Packaging"],lb_iden:["Identidad", "Identity"],lb_edit:["Editorial", "Editorial"],lb_ilus:["Ilustración", "Illustration"],aq:["dos diseñadoras gráficas, una misma forma de mirar...", "two graphic designers, one way of seeing..."],as:["the SIS lo dirige Berenise Ramirez, diseñadora gráfica e ilustradora, y lo hacemos junto a Florencia Short, diseñadora gráfica. Diseñamos sistemas y no piezas sueltas, porque una marca que se entiende se elige dos veces: la primera y la siguiente. Usamos la IA como herramienta y no como atajo, y cada decisión tiene fundamento en Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec.", "the SIS is led by Berenise Ramirez, graphic designer and illustrator, and made together with Florencia Short, graphic designer. We design systems, not loose pieces, because a brand that makes sense gets chosen twice: the first time and the next. We use AI as a tool, not a shortcut, and every decision is grounded in Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk and Krasovec."],t1r:["Fundadora y directora creativa", "Founder & creative director"],t1p:["Diseñadora gráfica e ilustradora. Define la dirección de cada proyecto, dibuja lo que la marca necesita y arma los sistemas que lo sostienen.", "Graphic designer and illustrator. Sets the direction of every project, draws what the brand needs and builds the systems that hold it."],t2r:["Diseñadora gráfica", "Graphic designer"],t2p:["Diseña junto a Berenise en cada proyecto, del brief a la entrega final.", "Designs alongside Berenise on every project, from brief to final delivery."],lead:["Somos the SIS, un estudio de dos diseñadoras gráficas de Argentina. Acá, las ideas se transforman en diseño: identidades, packaging y piezas digitales con sistema, para que tu marca gane los segundos en los que se decide una compra.", "We are the SIS, a studio of two graphic designers from Argentina. Here, ideas turn into design: identities, packaging and digital pieces built as a system, so your brand wins the seconds in which a purchase is decided."],
+in1l:["Quiénes somos", "Who we are"],in1q:["dos diseñadoras gráficas...", "two graphic designers..."],in1p:["Berenise dirige el estudio y Flor diseña a la par. Trabajamos desde Argentina para marcas de toda Latinoamérica.", "Berenise leads the studio and Flor designs alongside her. We work from Argentina for brands all over Latin America."],in2l:["Qué hacemos", "What we do"],in2q:["identidades y cajas con sistema...", "identities and boxes, as a system..."],in2p:["Nuestra especialidad es la identidad y el packaging, y diseñamos todo lo que los rodea: editorial, ilustración, motion y web.", "Our speciality is identity and packaging, and we design everything around them: editorial, illustration, motion and web."],in3l:["Cómo te acompañamos", "How we walk with you"],in3q:["de tu historia a la calle...", "from your story to the street..."],in3p:["Escuchamos tu historia, la ordenamos en un sistema y te acompañamos hasta que tu marca está en la góndola, en la web y en las redes.", "We listen to your story, shape it into a system and stay with you until your brand is on the shelf, on the web and on social."],in3a:["Contanos tu historia", "Tell us your story"],r1s:["Para Baza armamos una escena fija, una casa latinoamericana con luz de ventana, y desde ahí resolvimos fotos, redes y piezas: cambia el producto, nunca el clima de la marca.", "For Baza we built a fixed scene, a Latin American home in window light, and solved photos, social and pieces from there: the product changes, the brand mood never does."],r1g:["Ver el caso Baza", "See the Baza case"],r2s:["Manuales de uso, fichas técnicas y manuales de marca: información densa ordenada con grilla, jerarquía y aire, para que el producto se entienda antes y después de la compra.", "User manuals, spec sheets and brand guidelines: dense information ordered with grid, hierarchy and space, so the product makes sense before and after purchase."],r2g:["Ver trabajos editoriales", "See editorial work"],r3s:["Ilustración de autor y recursos para marcas: personajes, patrones e íconos dibujados a mano, como los de esta misma web.", "Personal illustration and assets for brands: characters, patterns and icons drawn by hand, like the ones on this very site."],r3g:["Ver ilustraciones", "See illustration"],r4s:["El Ritual y Frame to Frame están dibujados fotograma por fotograma. Para marcas animamos banners, logos y presentaciones de producto que se entienden sin leer.", "El Ritual and Frame to Frame were drawn frame by frame. For brands we animate banners, logos and product presentations you understand without reading."],r4g:["Ver motion", "See motion"],r5s:["Para Baza ordenamos más de 45 familias de producto en seis categorías, con fichas comparables y un camino corto hasta la compra. El caso completo también está armado como web.", "For Baza we organised over 45 product families into six categories, with comparable product pages and a short path to purchase. The full case is built as a website too."],r5g:["Ver el caso Baza", "See the Baza case"],goi:["Ver trabajos de identidad", "See identity work"],gop:["Ver trabajos de packaging", "See packaging work"],sp3:["Render 3D, caja armada", "3D render, finished box"],b1:["Charlemos tu proyecto", "Let’s talk about your project"],s6d:["Contanos tu historia: qué hace tu marca, para quién y hasta dónde querés llegar. Te respondemos en 48 horas con preguntas, ideas y una propuesta a medida.", "Tell us your story: what your brand does, who it’s for and how far you want to go. We reply within 48 hours with questions, ideas and a tailored proposal."],cta2q:["¿tu marca puede ser la próxima?", "could your brand be next?"],cta2a:["Charlemos", "Let’s talk"],fq5:["¿Cuánto pensás invertir?", "How much are you planning to invest?"],fq5h:["Es una referencia para armarte una propuesta a medida. Lo charlamos.", "It’s just a reference so we can tailor a proposal. We’ll talk it through."],fm:["Contanos tu historia", "Tell us your story"],php:["Qué hace tu marca, para quién es, qué te gustaría lograr…", "What your brand does, who it’s for, what you’d like to achieve…"],
+ku1:["capas", "layers"],ku2:["familias", "families"],ku3:["cajas", "boxes"],kl2:["CATEGORÍA", "CATEGORY"],kl3:["CAMPAÑA", "CAMPAIGN"],k1:["Lo que nunca cambia, lo que se adapta y lo que varía en cada lanzamiento.", "What never changes, what adapts and what varies with each launch."],k2:["familias de producto de Baza, ordenadas en seis categorías.", "Baza product families, organised into six categories."],gw:["Semana", "Week"],
+s1h:["expertas en identidad y packaging", "experts in identity and packaging"],s2h:["así trabajamos", "how we work"],s3h:["trabajos elegidos", "selected work"],s4h:["confiaron en nosotras", "they trusted us"],aq:["dos diseñadoras gráficas, una misma forma de mirar", "two graphic designers, one way of seeing"],ilq:["además de diseñar, dibujamos", "besides designing, we draw"],in1q:["dos diseñadoras gráficas", "two graphic designers"],in2q:["identidad y cajas con sistema", "identity and boxes, as a system"],in3q:["de tu historia a la calle", "from your story to the street"],cta2q:["¿tu marca puede ser la próxima?", "could your brand be next?"],
+o1h:["Producto", "Product"],o2h:["Nombre", "Name"],o3h:["Beneficio", "Benefit"],o4h:["Marca", "Brand"],l2h:["Categoría", "Category"],l3h:["Campaña", "Campaign"],lead:["Somos the SIS, un estudio de dos diseñadoras gráficas de Argentina. Acá, las ideas se transforman en diseño: <strong>identidades, packaging y piezas digitales con sistema</strong>, para que tu marca gane los segundos en los que se decide una compra.", "We are the SIS, a studio of two graphic designers from Argentina. Here, ideas turn into design: <strong>identities, packaging and digital pieces built as a system</strong>, so your brand wins the seconds in which a purchase is decided."],s1d:["Son los dos lugares donde una marca se gana o se pierde: <strong>el signo que la gente recuerda y la caja que decide la compra</strong>. Todo lo demás que diseñamos parte de ahí y responde a las mismas reglas.", "They are the two places where a brand is won or lost: <strong>the mark people remember and the box that decides the purchase</strong>. Everything else we design starts there and follows the same rules."],s6d:["Contanos tu historia: qué hace tu marca, para quién y hasta dónde querés llegar. <strong>Te respondemos en 48 horas</strong> con preguntas, ideas y una propuesta a medida.", "Tell us your story: what your brand does, who it’s for and how far you want to go. <strong>We reply within 48 hours</strong> with questions, ideas and a tailored proposal."],
+as:["the SIS lo dirige Berenise Ramirez y lo hacemos junto a Florencia Short. Diseñamos sistemas y no piezas sueltas, porque <strong>una marca que se entiende se elige dos veces: la primera y la siguiente</strong>. Usamos la IA como herramienta y no como atajo, y cada decisión tiene un fundamento.<sup class=\"fnm\">1</sup>", "the SIS is led by Berenise Ramirez and made together with Florencia Short. We design systems, not loose pieces, because <strong>a brand that makes sense gets chosen twice: the first time and the next</strong>. We use AI as a tool, not a shortcut, and every decision has a reason behind it.<sup class=\"fnm\">1</sup>"],fn1:["Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec: los autores con los que pensamos cada decisión.", "Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk and Krasovec: the authors we think every decision with."],
 };
 const CL=["Baza","Baza eco","MDI Latam","La Apoteca","Powercase","Simeglo","Box Build"];
 const TL=["Illustrator","Photoshop","InDesign","Figma","After Effects","Premiere","Blender","Clip Studio","Procreate","Tienda Nube"];
@@ -778,7 +1028,7 @@ function upd(){f.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',+s.d
 function setLang(l){L=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(!v)return;const s=v[l==='es'?0:1];if(e.hasAttribute('data-h'))e.innerHTML=s;else e.textContent=s});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=tr(e.dataset.ph));
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));upd();
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));upd();if(typeof drawRng==='function')drawRng();
  try{localStorage.setItem('br-lang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 document.getElementById('cls').innerHTML=[...CL,...CL,...CL,...CL].map(t=>`<span>${t}</span>`).join('');
@@ -803,9 +1053,32 @@ nx.onclick=async()=>{if(!valid())return;if(step<3){step++;upd();return}
  catch(err){msg.innerHTML=(es?'Algo salió mal. Escribinos a ':'Something went wrong. Write to ')+'<a href="mailto:berennise.ramirez@gmail.com"><u>berennise.ramirez@gmail.com</u></a>';nx.disabled=false;upd()}};
 
 (function(){const c=document.querySelector('.cur');if(!c||matchMedia('(pointer:coarse)').matches)return;let x=0,y=0,cx=0,cy=0;
-addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.classList.add('on')});
+addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.classList.add('on');c.classList.toggle('big',!!(e.target.closest&&e.target.closest('.w,.ilt a,.case,a.trw,.th')))});document.addEventListener('mouseleave',()=>c.classList.remove('on'));
 (function f(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.left=cx+'px';c.style.top=cy+'px';requestAnimationFrame(f)})();
-document.querySelectorAll('.w,.ilt a,.case,a.trw').forEach(el=>{el.addEventListener('mouseenter',()=>c.classList.add('big'));el.addEventListener('mouseleave',()=>c.classList.remove('big'))});})();
+})();
+
+const RNG={ARS:{es:['Hasta $500.000','$500.000 a $1.500.000','$1.500.000 a $3.000.000','Más de $3.000.000','Todavía no lo sé'],en:['Up to $500,000','$500,000 to $1,500,000','$1,500,000 to $3,000,000','Over $3,000,000','Not sure yet']},
+USD:{es:['Hasta US$500','US$500 a US$1.500','US$1.500 a US$3.000','Más de US$3.000','Todavía no lo sé'],en:['Up to US$500','US$500 to US$1,500','US$1,500 to US$3,000','Over US$3,000','Not sure yet']}};
+let MON='ARS',monTouched=false;
+function drawRng(){const box=document.getElementById('rng');if(!box)return;const cur=box.querySelector('input:checked');const idx=cur?+cur.dataset.i:-1;
+ box.innerHTML=RNG[MON][L].map((t,i)=>`<label><input type="radio" name="Presupuesto" data-i="${i}" value="${RNG[MON].es[i]}"${i===idx?' checked':''}><span>${t}</span></label>`).join('');
+ document.querySelectorAll('.mon button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===MON));const h=document.getElementById('f-mon');if(h)h.value=MON}
+document.querySelectorAll('.mon button').forEach(b=>b.onclick=()=>{MON=b.dataset.m;monTouched=true;drawRng()});
+(function(){const c=document.getElementById('f-c');if(c)c.addEventListener('change',()=>{if(monTouched)return;MON=c.value==='Argentina'||c.value===''?'ARS':'USD';drawRng()})})();
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{const k=a.dataset.go;const b=document.querySelector('.flt button[data-f="'+k+'"]');if(b){b.click()}}));
+document.querySelectorAll('details.acc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details.acc').forEach(o=>{if(o!==d)o.open=false})}));
+
+(function(){const ks=document.querySelectorAll('.k b[data-n]');const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now(),D=1400;
+ (function f(t){const k=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ks.forEach(k=>{k.textContent='0';io2.observe(k)})})();
+(function(){const gt=document.querySelector('.gt'),ph=gt&&gt.querySelector('.ph'),wk=gt&&gt.querySelector('.wk'),num=document.getElementById('wkn');if(!ph||!wk)return;
+ const bars=[...gt.querySelectorAll('.bar')];let t0=null,run=false;
+ new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!t0)t0=performance.now()}).observe(gt);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){ph.style.display='none';return}
+ (function f(t){requestAnimationFrame(f);if(!run||innerWidth<700)return;const g=gt.getBoundingClientRect(),w=wk.getBoundingClientRect();
+  const P=9000,k=((t-t0)%P)/P,x=w.left-g.left+w.width*Math.min(1,k*1.08);ph.style.transform='translateX('+x+'px)';
+  num.textContent=String(Math.min(6,Math.floor(Math.min(1,k*1.08)*6)+1)).padStart(2,'0');
+  bars.forEach(b=>{const r=b.getBoundingClientRect(),bx=r.left-g.left,on=x>=bx&&x<=bx+r.width+2,done=x>bx+r.width;b.classList.toggle('on',on);b.classList.toggle('done',done)})})(performance.now())})();
 let sv=null;try{sv=localStorage.getItem('br-lang')}catch(e){}
 setLang(sv||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en'));
 </script>
