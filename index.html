@@ -728,9 +728,9 @@ strong{font-weight:600;color:var(--ink)}
 .mate h4{font-size:clamp(34px,3vw,52px)!important;margin-top:6px}
 .mate .rl{margin-top:0!important}
 .mate p{max-width:38ch;margin-top:6px!important}
-.fn{grid-column:4/10;margin-top:var(--s4);padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink2);max-width:60ch}
-.fn sup{font-family:"Bod",serif;font-style:italic;font-weight:700;color:var(--acc);font-size:15px;margin-right:4px}
-@media (max-width:1100px){.ab .s,.team,.fn{grid-column:1/-1!important}}
+.fnote{grid-column:4/10;margin-top:var(--s4);padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink2);max-width:60ch}
+.fnote sup{font-family:"Bod",serif;font-style:italic;font-weight:700;color:var(--acc);font-size:15px;margin-right:4px}
+@media (max-width:1100px){.ab .s,.team,.fnote{grid-column:1/-1!important}}
 @media (max-width:700px){.team{grid-template-columns:1fr}.mate+.mate{border-left:0!important;padding-left:0!important;border-top:1.5px solid var(--line)}}
 
 /* ===== v13c ===== */
@@ -738,9 +738,89 @@ strong{font-weight:600;color:var(--ink)}
 .gl .bar.done{background:#FADDE8!important;color:#B3001B!important}
 .gl .bar.on{background:#fff!important;color:#B3001B!important}
 .ph{opacity:0;transition:opacity .4s}.gantt.in .ph{opacity:1}
-.fnm,.fn sup{font-family:"IT"!important;font-style:normal!important;font-weight:600!important;font-size:.72em!important}
+.fnm,.fnote sup{font-family:"IT"!important;font-style:normal!important;font-weight:600!important;font-size:.72em!important}
 .case .tag{box-shadow:none!important;padding:0!important;font-size:11.5px!important;letter-spacing:.11em!important}
 .rnd,.w .im.bx img{filter:drop-shadow(0 26px 20px rgba(107,58,76,.26)) drop-shadow(0 3px 4px rgba(107,58,76,.2))}
+
+/* ===== v14: names in Instrument Serif ===== */
+/* Instrument Serif is the companion of Instrument Sans: same x-height, same proportions.
+   The red Cormorant italic stays the studio's voice (headlines); names are set upright,
+   regular weight, in ink — they inform, they don't shout. */
+@font-face{font-family:"ISf";src:url(fonts/iserif.woff2) format("woff2");font-weight:400;font-display:swap}
+.row h4,.tbl .trw .c1,.mate h4,.w .cap b,.ilt span,.cnl li b{font-family:"ISf",serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.012em!important;text-transform:none!important;color:var(--ink)!important}
+.row h4{font-size:clamp(30px,2.6vw,42px)!important;line-height:1!important}
+.tbl .trw .c1{font-size:clamp(30px,2.6vw,42px)!important;line-height:1!important}
+.mate h4{font-size:clamp(40px,3.6vw,60px)!important;line-height:.95!important}
+.row:hover h4,details[open] .row h4,.tbl .trw:hover .c1,.w:hover .cap b{color:var(--acc)!important}
+.ilt span{font-size:22px!important}
+.gl .lab b{font-family:"ISf",serif!important;font-style:normal!important;font-weight:400!important;font-size:26px!important}
+
+/* work captions: numbered like plates in a book */
+:has(> .w){counter-reset:pl}
+.w{counter-increment:pl}
+.w .cap{display:grid!important;grid-template-columns:auto 1fr!important;column-gap:14px!important;row-gap:10px!important;border-top:1px solid var(--ink)!important;padding-top:12px!important;margin-top:18px!important}
+.w .cap::before{content:counter(pl,decimal-leading-zero);grid-column:1;grid-row:1;font:600 11.5px/1.3 "IT";letter-spacing:.11em;color:var(--ink)}
+.w .cap .meta2{grid-column:2!important;grid-row:1;justify-self:end!important;order:0!important;color:var(--accD)!important}
+.w .cap b{grid-column:1/-1!important;grid-row:2;font-size:clamp(28px,2.2vw,34px)!important;line-height:1!important;margin-top:4px}
+.w .cap .why{grid-column:1/-1!important;grid-row:3;font-size:14.5px!important;line-height:1.5!important;color:var(--ink2)!important;max-width:30ch}
+
+/* clients: how many, animated */
+.cnum{align-items:end;margin:0 0 clamp(40px,5vw,72px)}
+.cnum .n{grid-column:1/6;display:flex;align-items:flex-end;gap:20px}
+.cnum .big{font:700 italic clamp(140px,15vw,240px)/.74 "Bod",serif;color:var(--acc);font-feature-settings:"lnum";letter-spacing:-.04em}
+.cnum .n .lab{font:600 11.5px/1.5 "IT";letter-spacing:.11em;text-transform:uppercase;color:var(--ink);padding-bottom:8px;max-width:14ch}
+.cnl{grid-column:6/13;list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;align-self:end;padding-bottom:4px}
+.cnl li{display:flex;align-items:baseline;gap:8px;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease,ease),transform .7s cubic-bezier(.22,.8,.24,1);transition-delay:calc(var(--i)*110ms + 300ms)}
+.cnl li:not(:last-child)::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);margin:0 18px;align-self:center}
+.cnl li b{font-size:clamp(26px,2.4vw,38px)!important;line-height:1.15}
+.cnl li sup{font:600 10px "IT";letter-spacing:.08em;color:var(--accD)}
+.cnum.in .cnl li{opacity:1;transform:none}
+@media (max-width:1100px){.cnum .n,.cnl{grid-column:1/-1}.cnl{margin-top:28px}}
+
+/* studio: keep one column of reading below 1100px */
+@media (max-width:1100px){.ab .chap,.ab .q,.ab .s,.ab .team,.ab .fnote,.sx2>*{grid-column:1/-1!important}.ab .q{margin-top:12px}}
+
+/* ===== v14b: the brief form, with more of the palette ===== */
+#bf{background:var(--rc,#FADDE8)!important;position:relative}
+#bf .stp span{color:rgba(107,58,76,.55)!important;border-top:3px solid rgba(107,58,76,.2)!important}
+#bf .stp span.on{color:#6B3A4C!important;border-top-color:#6B3A4C!important}
+#bf .stp span.done{color:#5A6EAC!important;border-top-color:#5A6EAC!important}
+#bf h4{color:#6B3A4C!important}
+#bf .fl{color:#6B3A4C!important}
+#bf input:not([type=radio]):not([type=checkbox]),#bf select,#bf textarea{border-bottom:1px solid rgba(107,58,76,.45)!important;transition:border-color .3s,box-shadow .3s}
+#bf input:focus,#bf select:focus,#bf textarea:focus{border-bottom-color:#5A6EAC!important;box-shadow:0 1px 0 #5A6EAC!important;outline:0}
+#bf .op input:checked+span{background:#6B3A4C!important;border-color:#6B3A4C!important;color:#fff!important}
+#bf .op span{border-color:rgba(107,58,76,.5)!important;color:#6B3A4C!important}
+#bf .mon button[aria-pressed=true]{background:#6B3A4C!important;color:#fff!important}
+#bf .fn{display:flex!important;align-items:center;justify-content:space-between;gap:16px;margin-top:32px;border:0!important;padding:0!important;font-size:inherit!important;max-width:none!important}
+#bf .fn>span{flex:1}
+#bf .msg{color:#B3001B!important;font-size:15px!important}
+.qz{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:14px;padding:22px 26px;background:#6B3A4C;color:#FADDE8;text-decoration:none;transition:background .4s}
+.qz:hover{background:#5A6EAC}
+.qz b{font:400 clamp(24px,2vw,30px)/1.1 "ISf",serif;color:#fff;display:block;margin-top:4px}
+.qz .ar{font-size:22px;transition:transform .4s cubic-bezier(.22,.8,.24,1)}.qz:hover .ar{transform:translateX(6px)}
+
+/* ===== v14c: numbers as an editorial infographic, not dashboard tiles ===== */
+.kpi{gap:0!important;margin-top:clamp(40px,4vw,64px)!important;border-top:1px solid rgba(255,255,255,.55)!important}
+.kpi>.k{background:none!important;color:#fff!important;min-height:0!important;padding:22px clamp(18px,2vw,32px) 8px!important;gap:22px!important;border-left:1px solid rgba(255,255,255,.28)!important}
+.kpi>.k:first-child{border-left:0!important;padding-left:0!important}
+.kpi>.k{counter-increment:kp}.kpi{counter-reset:kp}
+.kpi>.k::before{content:counter(kp,decimal-leading-zero);font:600 11.5px/1 "IT";letter-spacing:.11em;color:rgba(255,255,255,.7)}
+.kn{align-items:flex-end!important;gap:10px!important}
+.kn b,.k1 .kn b,.k3 .kn b{color:#fff!important;font-size:clamp(76px,7vw,128px)!important;letter-spacing:-.03em!important}
+.kn sup{color:#FADDE8!important;font-size:clamp(24px,2vw,34px)!important}
+.kn .mono{color:#FADDE8!important;opacity:1!important;padding-bottom:10px}
+.k p{opacity:1!important;color:#FADDE8!important;font-size:15px!important;max-width:26ch;margin-top:4px!important}
+.kg{max-width:200px;height:64px!important}
+.lay rect{fill:none!important;stroke:#fff;stroke-width:1}
+.lay rect:nth-child(1){fill:#fff!important}.lay rect:nth-child(2){fill:rgba(255,255,255,.55)!important;stroke:none}.lay rect:nth-child(3){fill:rgba(255,255,255,.22)!important;stroke:none}
+.lt text{fill:#CF0A2C!important}.lt text:nth-child(2),.lt text:nth-child(3){fill:#fff!important}
+.dots circle{fill:#fff!important}
+.boxes path{fill:none!important;stroke:#fff!important;stroke-width:.9!important}
+.ring{max-width:64px!important}.ring circle{stroke-width:3!important}.ring .rb{stroke:rgba(255,255,255,.25)!important}.ring .rf{stroke:#fff!important;stroke-linecap:butt!important}
+@media (max-width:1100px){.kpi>.k{grid-column:span 6!important;border-left:0!important;padding-left:0!important;border-bottom:1px solid rgba(255,255,255,.28)!important;padding-bottom:28px!important}.kpi>.k:nth-child(even){border-left:1px solid rgba(255,255,255,.28)!important;padding-left:clamp(18px,2vw,32px)!important}}
+@media (max-width:700px){.kpi>.k,.kpi>.k:nth-child(even){grid-column:1/-1!important;border-left:0!important;padding-left:0!important}}
+.cnl{gap:8px 34px!important}.cnl li::after{display:none!important}
 </style>
 </head>
 <body>
@@ -870,6 +950,7 @@ strong{font-weight:600;color:var(--ink)}
 
 <section class="sec" id="clientes">
  <div class="g sx rv"><div class="chap"><span class="cn">04</span><span class="cl"><b data-t="s4n">Clientes</b></span></div><h2 class="h2" data-t="s4h">confiaron en nosotras</h2><p class="sd" data-t="s4d">Y casi siempre terminan siendo amigos: un sistema no se entrega y se olvida, se cuida mientras la marca crece. Por eso preferimos relaciones largas a piezas sueltas.</p></div>
+ <div class="g cnum" id="cnum"><div class="n"><span class="big" data-to="7">0</span><span class="lab" data-t="cnt1">marcas confiaron en nosotras</span></div><ul class="cnl"><li style="--i:0"><sup>01</sup><b>Baza</b></li><li style="--i:1"><sup>02</sup><b>Baza eco</b></li><li style="--i:2"><sup>03</sup><b>Powercase</b></li><li style="--i:3"><sup>04</sup><b>MDI Latam</b></li><li style="--i:4"><sup>05</sup><b>La Apoteca</b></li><li style="--i:5"><sup>06</sup><b>Simeglo</b></li><li style="--i:6"><sup>07</sup><b>Box Build</b></li></ul></div>
  <div class="g"><div class="tbl">
   <div class="th mono gray"><span class="c1" data-t="th1">Cliente</span><span class="c2" data-t="th2">Rubro</span><span class="c3" data-t="th3">Qué resolvemos</span><span class="c4" data-t="th4">Desde</span></div>
   <a class="trw rv" href="baza/"><span class="c1">Baza</span><span class="c2 mono gray" data-t="cb2">Electrodomésticos</span><span class="c3" data-t="cb3">Más de 45 familias de producto sin un orden común. Un sistema de tres capas y un catálogo en seis categorías.</span><span class="c4 mono" data-t="cb4">2024 · Ver caso</span></a>
@@ -896,7 +977,7 @@ strong{font-weight:600;color:var(--ink)}
   <p class="q rv" data-t="aq">dos diseñadoras gráficas, una misma forma de mirar</p>
   <p class="s rv" data-t="as" data-h>the SIS lo dirige Berenise Ramirez y lo hacemos junto a Florencia Short. Diseñamos sistemas y no piezas sueltas, porque <strong>una marca que se entiende se elige dos veces: la primera y la siguiente</strong>. Usamos la IA como herramienta y no como atajo, y cada decisión tiene un fundamento.<sup class="fnm">1</sup></p>
   <div class="team">
-   <article class="mate rv"><span class="mono">01</span><h4>Berenise Ramirez</h4><span class="rl" data-t="t1r">Fundadora y directora creativa</span><p data-t="t1p">Diseñadora gráfica e ilustradora. Define la dirección de cada proyecto, dibuja lo que la marca necesita y arma los sistemas que lo sostienen.</p></article>
+   <article class="mate rv"><span class="mono">01</span><h4>Berenise Ramirez</h4><span class="rl" data-t="t1r">Directora creativa</span><p data-t="t1p">Diseñadora gráfica e ilustradora. Define la dirección de cada proyecto, dibuja lo que la marca necesita y arma los sistemas que lo sostienen.</p></article>
    <article class="mate rv"><span class="mono">02</span><h4>Florencia Short</h4><span class="rl" data-t="t2r">Diseñadora gráfica</span><p data-t="t2p">Diseña junto a Berenise en cada proyecto, del brief a la entrega final.</p></article>
   </div>
   <p class="fn rv"><sup>1</sup> <span data-t="fn1">Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec: los autores con los que pensamos cada decisión.</span></p>
@@ -936,6 +1017,7 @@ strong{font-weight:600;color:var(--ink)}
    </div>
    <div class="fn"><button type="button" class="bk" hidden data-t="bk">← Atrás</button><span></span><button type="button" class="btn b-ink nx"><span data-t="bn">Siguiente</span><span class="ar">→</span></button></div>
    <p class="msg" aria-live="polite"></p>
+  <a class="qz" href="hola/"><span><span class="mono" data-t="qz1">¿Tenés tres minutos más?</span><b data-t="qz2">Respondé el cuestionario y conozcámonos</b></span><span class="ar">→</span></a>
   </form>
  </div>
 </section>
@@ -1019,6 +1101,14 @@ ku1:["capas", "layers"],ku2:["familias", "families"],ku3:["cajas", "boxes"],kl2:
 s1h:["expertas en identidad y packaging", "experts in identity and packaging"],s2h:["así trabajamos", "how we work"],s3h:["trabajos elegidos", "selected work"],s4h:["confiaron en nosotras", "they trusted us"],aq:["dos diseñadoras gráficas, una misma forma de mirar", "two graphic designers, one way of seeing"],ilq:["además de diseñar, dibujamos", "besides designing, we draw"],in1q:["dos diseñadoras gráficas", "two graphic designers"],in2q:["identidad y cajas con sistema", "identity and boxes, as a system"],in3q:["de tu historia a la calle", "from your story to the street"],cta2q:["¿tu marca puede ser la próxima?", "could your brand be next?"],
 o1h:["Producto", "Product"],o2h:["Nombre", "Name"],o3h:["Beneficio", "Benefit"],o4h:["Marca", "Brand"],l2h:["Categoría", "Category"],l3h:["Campaña", "Campaign"],lead:["Somos the SIS, un estudio de dos diseñadoras gráficas de Argentina. Acá, las ideas se transforman en diseño: <strong>identidades, packaging y piezas digitales con sistema</strong>, para que tu marca gane los segundos en los que se decide una compra.", "We are the SIS, a studio of two graphic designers from Argentina. Here, ideas turn into design: <strong>identities, packaging and digital pieces built as a system</strong>, so your brand wins the seconds in which a purchase is decided."],s1d:["Son los dos lugares donde una marca se gana o se pierde: <strong>el signo que la gente recuerda y la caja que decide la compra</strong>. Todo lo demás que diseñamos parte de ahí y responde a las mismas reglas.", "They are the two places where a brand is won or lost: <strong>the mark people remember and the box that decides the purchase</strong>. Everything else we design starts there and follows the same rules."],s6d:["Contanos tu historia: qué hace tu marca, para quién y hasta dónde querés llegar. <strong>Te respondemos en 48 horas</strong> con preguntas, ideas y una propuesta a medida.", "Tell us your story: what your brand does, who it’s for and how far you want to go. <strong>We reply within 48 hours</strong> with questions, ideas and a tailored proposal."],
 as:["the SIS lo dirige Berenise Ramirez y lo hacemos junto a Florencia Short. Diseñamos sistemas y no piezas sueltas, porque <strong>una marca que se entiende se elige dos veces: la primera y la siguiente</strong>. Usamos la IA como herramienta y no como atajo, y cada decisión tiene un fundamento.<sup class=\"fnm\">1</sup>", "the SIS is led by Berenise Ramirez and made together with Florencia Short. We design systems, not loose pieces, because <strong>a brand that makes sense gets chosen twice: the first time and the next</strong>. We use AI as a tool, not a shortcut, and every decision has a reason behind it.<sup class=\"fnm\">1</sup>"],fn1:["Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk y Krasovec: los autores con los que pensamos cada decisión.", "Frascara, Chaves, Müller-Brockmann, Lupton, Gerstner, Wong, Klimchuk and Krasovec: the authors we think every decision with."],
+cnt1:["marcas confiaron en nosotras","brands have trusted us"],
+t1r:["Directora creativa","Creative director"],
+t1p:["Diseñadora gráfica e ilustradora. Fundó the SIS, define la dirección de cada proyecto y cuida que cada decisión tenga un porqué.","Graphic designer and illustrator. She founded the SIS, sets the direction of every project and makes sure each decision has a reason."],
+t2r:["Diseñadora gráfica","Graphic designer"],
+t2p:["Le gusta ilustrar y experimentar. Es buena creando marcas y los sistemas que las hacen crecer sin perder coherencia.","She loves to illustrate and experiment, and she is good at building brands and the systems that let them grow without losing coherence."],
+as:["the SIS somos Berenise Ramirez y Florencia Short. Diseñamos sistemas y no piezas sueltas, porque <strong>una marca que se entiende se elige dos veces: la primera y la siguiente</strong>. Usamos la IA como herramienta y no como atajo, y cada decisión tiene un fundamento.<sup class=\"fnm\">1</sup>","the SIS is Berenise Ramirez and Florencia Short. We design systems, not loose pieces, because <strong>a brand that makes sense gets chosen twice: the first time and the next</strong>. We use AI as a tool, not a shortcut, and every decision has a reason behind it.<sup class=\"fnm\">1</sup>"],
+qz1:["¿Tenés tres minutos más?","Got three more minutes?"],
+qz2:["Respondé el cuestionario y conozcámonos","Answer the questionnaire and let’s get to know each other"]
 };
 const CL=["Baza","Baza eco","MDI Latam","La Apoteca","Powercase","Simeglo","Box Build"];
 const TL=["Illustrator","Photoshop","InDesign","Figma","After Effects","Premiere","Blender","Clip Studio","Procreate","Tienda Nube"];
@@ -1081,6 +1171,11 @@ document.querySelectorAll('details.acc').forEach(d=>d.addEventListener('toggle',
   bars.forEach(b=>{const r=b.getBoundingClientRect(),bx=r.left-g.left,on=x>=bx&&x<=bx+r.width+2,done=x>bx+r.width;b.classList.toggle('on',on);b.classList.toggle('done',done)})})(performance.now())})();
 let sv=null;try{sv=localStorage.getItem('br-lang')}catch(e){}
 setLang(sv||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en'));
+</script>
+<script>
+(()=>{const el=document.getElementById('cnum');if(!el)return;const b=el.querySelector('.big'),to=+b.dataset.to;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();el.classList.add('in');
+const t0=performance.now(),d=1400;(function f(n){const k=Math.min((n-t0)/d,1),v=Math.round((1-Math.pow(1-k,3))*to);b.textContent=String(v).padStart(2,'0');if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.35});io.observe(el)})();
 </script>
 </body>
 </html>
