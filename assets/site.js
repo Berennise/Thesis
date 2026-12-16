@@ -62,6 +62,8 @@ t2p:["Le gusta ilustrar y experimentar. Es buena creando marcas y los sistemas q
 as:["the SIS somos Berenise Ramirez y Florencia Short. Diseñamos sistemas y no piezas sueltas, porque <strong>una marca que se entiende se elige dos veces: la primera y la siguiente</strong>. Usamos la IA como herramienta y no como atajo, y cada decisión tiene un fundamento.<sup class=\"fnm\">1</sup>","the SIS is Berenise Ramirez and Florencia Short. We design systems, not loose pieces, because <strong>a brand that makes sense gets chosen twice: the first time and the next</strong>. We use AI as a tool, not a shortcut, and every decision has a reason behind it.<sup class=\"fnm\">1</sup>"],
 qz1:["¿Tenés tres minutos más?","Got three more minutes?"],
 qz2:["Respondé el cuestionario y conozcámonos","Answer the questionnaire and let’s get to know each other"],
+sp1:["Fig. 01  Línea de cocina Baza","Fig. 01  Baza kitchen line"],
+sp3:["Render 3D de las cajas armadas","3D render of the finished boxes"],
 nI:["Inicio", "Home"],
 nT:["Trabajos", "Work"],
 nE:["Estudio", "Studio"],
