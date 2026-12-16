@@ -950,3 +950,50 @@ html.min .cur{filter:grayscale(1) brightness(.3)}
 /* tiles: one recipe — tile colour + cream + one accent, flat with grain, generous margin */
 .kt svg{width:50%!important}
 .kt::after{opacity:.6!important}
+
+/* ===================== v22 · editorial system (refs: Fahrenheit, Luno, Pescato) =====================
+   paper: cream · voice: heavy Playfair in red, huge and tight · notes: Plex Mono caps, small, same red
+   colour lives in blocks (rosa, rojo) and in the 3D/illustrations — never as decoration lines */
+@font-face{font-family:"PF7";src:url(../fonts/playfair700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PF7";src:url(../fonts/playfair700i.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"PM";src:url(../fonts/plexmono.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#F4EEE6;--card:#F5C6DA;--cream2:#EDE4D9}
+html,body{background:#F4EEE6!important}
+body::before{opacity:.22!important}
+.top{background:rgba(244,238,230,.9)!important;border-bottom:0!important;box-shadow:none!important}
+/* display voice */
+.h1,.h2,.big,.ab .q,.cnum .big{font-family:"PF7",serif!important;font-weight:700!important;color:#CF0A2C!important;letter-spacing:-.035em!important}
+.h1{font-size:clamp(64px,10.4vw,188px)!important;line-height:.86!important}
+.h2{font-size:clamp(46px,6.2vw,112px)!important;line-height:.9!important;max-width:14ch}
+.ab .q{font-size:clamp(46px,6.2vw,112px)!important;line-height:.9!important;grid-column:1/-1!important;max-width:15ch}
+.big{font-size:clamp(60px,9.6vw,176px)!important;line-height:.86!important}
+.h1 .u,.h1 svg{display:none!important}
+/* notes: mono caps, quiet, same red */
+.mono,.chap .cl,.chap .cl b,.lab,.w .cap .meta2,.mate .rl,.nav a,.ib>.mono,.flt button,.btn,.lnk,.hero .meta>div,.sisfig figcaption,.fb{font-family:"PM",ui-monospace,monospace!important;font-weight:500!important;letter-spacing:.02em!important;text-transform:uppercase!important}
+.mono,.chap .cl,.chap .cl b,.lab,.w .cap .meta2,.mate .rl,.sisfig figcaption{font-size:11.5px!important;color:#CF0A2C!important}
+.nav a{font-size:12px!important;color:#1E1A1C!important}
+.btn{font-size:12px!important;letter-spacing:.04em!important;border-radius:999px!important}
+/* no ornamental rules: sections breathe with space, not lines */
+.sec,.intro,.ab,.sx,.team,.mate,.tbl .trw,.tbl .th,.acc .row,.w .cap,.ib,.cnum,footer .fb,.sx2{border-top-color:transparent!important;border-bottom-color:transparent!important;border-left-color:transparent!important}
+.sec{border-top:0!important}
+.w .cap{border-top:0!important;padding-top:4px!important}
+.team{border:0!important;gap:clamp(24px,3vw,48px)!important}
+.mate{border:0!important;background:#F5C6DA!important;padding:clamp(24px,2.6vw,40px)!important}
+.mate:nth-child(2){background:#CF0A2C!important}.mate:nth-child(2) h4,.mate:nth-child(2) p,.mate:nth-child(2) .rl{color:#F5C6DA!important}
+.cf,.corner,.fr::before,.fr::after,.spec .cfr,[class*="corner"]{display:none!important}
+/* hero figure: no frame, no captions — the render speaks */
+.hero .spec .mono,.hero figcaption,.hero .spec>span{display:none!important}
+.hero .spec,.hero figure{border:0!important;box-shadow:none!important;background:none!important}
+/* reading text */
+.sd,.ab .s,.ib p:not(.ibq),.k p,.story,.why{color:#1E1A1C!important}
+.sd,.ab .s{font-size:clamp(17px,1.3vw,20px)!important;line-height:1.55!important;max-width:52ch}
+.ab .s{grid-column:1/8!important}
+.ibq{font-family:"PF7",serif!important;font-weight:700!important;color:#CF0A2C!important;letter-spacing:-.02em!important;font-size:clamp(28px,2.4vw,40px)!important;line-height:1!important}
+/* cards & image fields in rosa, products on rosa */
+.im.fr,.w .im,.svc,.svc .im,.case .tx,.intro .ib{background:#F5C6DA!important}
+.intro .ib{background:none!important}
+.mq{background:#CF0A2C!important;color:#F5C6DA!important;border:0!important}
+.mq *{color:#F5C6DA!important;border-color:transparent!important}
+.fnote{color:#6B3A4C!important;font-size:12.5px!important}
+.chap{margin-bottom:18px!important}
+.sx{row-gap:22px!important}
