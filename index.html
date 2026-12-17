@@ -472,6 +472,50 @@ footer .big span{display:block;white-space:nowrap}
 .lb-txt .ix-lab{font:600 10.5px/1 "IS"!important;letter-spacing:.14em!important;text-align:left!important;margin:0 0 12px!important}
 .lb-txt .ix-foto p:last-child{font-size:14.5px!important;text-align:left!important}
 .ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.7}
+
+/* tira under the hero: what we do, always moving, always clickable */
+.tira{position:relative;z-index:4;background:var(--red);overflow:hidden;border-block:1px solid rgba(0,0,0,.06)}
+.tira-in{display:flex;width:max-content;align-items:center;animation:tira 42s linear infinite}
+.tira:hover .tira-in,.tira:focus-within .tira-in{animation-play-state:paused}
+.tira a,.tira-dup a{font:italic 400 clamp(20px,1.7vw,26px)/1 "PF";color:#FBEFDD;text-decoration:none;padding:17px 0 18px;transition:color .3s}
+.tira a:hover,.tira a:focus-visible{color:#F7A9C6;outline:none}
+.tira span[aria-hidden]{color:#F7A9C6;font-size:14px;padding:0 clamp(18px,2vw,30px)}
+.tira-dup{display:flex;align-items:center}
+@keyframes tira{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tira-in{animation:none}}
+/* clients: the green band runs edge to edge */
+body{overflow-x:clip}
+.clients .wave{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;transform:none!important;box-sizing:border-box}
+.more{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* eyebrows live in a calm flat capsule, so they belong to the title */
+.shead .caps,.wave .caps{display:inline-block!important;padding:8px 15px 7px!important;border-radius:99px!important;background:#E2E6C8!important;color:#4F5D2A!important;font-size:11px!important;letter-spacing:.15em!important}
+.stamps-band .shead .caps{background:rgba(251,239,221,.16)!important;color:#FBEFDD!important}
+.wave .caps{background:#FBF5EA!important;color:var(--red)!important}
+
+/* titles like the rest of the site: red, with the pink italic voice */
+.ix-t{font-weight:700!important;color:var(--red)!important;letter-spacing:-.01em}
+.ix-t i{font-weight:400;color:#E0679A!important}
+.ix-row.on .ix-t,.ix-row>:hover .ix-t,.ix-row>:focus-visible .ix-t{opacity:1}
+.ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.55}
+.ix-t{transition:opacity .3s}
+.lb-txt h3,.win-txt h3{color:var(--red)!important;font-weight:700!important}
+.lb-txt h3 i,.win-txt h3 i{color:#E0679A!important;font-weight:400}
+/* palette + photo notes */
+.ix-lab{font:600 10.5px/1 "IS";letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.ix-pal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px}
+.ix-pal li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.ix-pal li i{grid-row:1/3;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(94,26,36,.15)}
+.ix-pal li b{font:600 13px/1.2 "IS";color:var(--burgundy)}
+.ix-pal li span{font:400 11.5px/1.3 "IS";color:#9A6B72}
+.ix-foto{margin-top:22px}.ix-foto p:last-child{font-size:14px;line-height:1.5;color:var(--burgundy);margin:0;max-width:52ch}
+.ix-vx{margin-top:26px}
+.lb-txt .ix-x{margin-top:34px}
+.lb-txt .ix-pal ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lb{overflow:auto}
+.ix-frame{background:#F3F3F3!important}
+.ix-more img{background:#F3F3F3!important}
+@media(max-width:900px){.ix-x{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -509,11 +553,13 @@ footer .big span{display:block;white-space:nowrap}
  </section>
 
 
+<div class="tira" role="navigation" aria-label="Lo que hacemos"><div class="tira-in"><a href="trabajos/?f=id">identidad</a><span aria-hidden="true">✦</span><a href="trabajos/?f=pack">packaging</a><span aria-hidden="true">✦</span><a href="trabajos/?f=ed">editorial</a><span aria-hidden="true">✦</span><a href="trabajos/#todos">señalética</a><span aria-hidden="true">✦</span><a href="trabajos/?f=il">ilustración</a><span aria-hidden="true">✦</span><a href="trabajos/">redes</a><span aria-hidden="true">✦</span><a href="trabajos/">web y Google</a><span aria-hidden="true">✦</span><a href="trabajos/#caso">un caso completo</a><span aria-hidden="true">✦</span><span class="tira-dup" aria-hidden="true"><a tabindex="-1" href="trabajos/?f=id">identidad</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/?f=pack">packaging</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/?f=ed">editorial</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/#todos">señalética</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/?f=il">ilustración</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/">redes</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/">web y Google</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/#caso">un caso completo</a><span aria-hidden="true">✦</span></span></div></div>
+
 <!-- IDEAS: a still lamp, a moving light that uncovers things -->
 <section class="lamp-s paper" id="ideas" aria-label="Donde empiezan las ideas">
  <div class="ls-top"><span class="ls-l">Donde empiezan<br>las ideas</span><nav class="ls-r"><span>Escuchamos</span><span>Dibujamos</span><span>Diseñamos</span><span>Entregamos</span></nav></div>
  <div class="ls-txt"><p class="ls-h disp">acá empiezan <i>las ideas.</i></p></div>
- <div class="ls-note"><p>Toda marca empieza a oscuras: una intuición, una charla, algo que todavía no tiene forma. Nuestro trabajo es encender la luz justa para que se vea.</p><span class="ls-sig">the SIS</span></div>
+ <div class="ls-note"><p>Pasá, que en el estudio la luz siempre está encendida. Traé tu idea como venga: la dibujamos, la probamos sobre la mesa y la hacemos crecer con vos, hasta que tu marca encuentre su lugar.</p><span class="ls-sig">the SIS</span></div>
  <svg class="ls-art" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A" stop-opacity="1"/><stop offset=".5" stop-color="#F6A23B" stop-opacity=".75"/><stop offset=".92" stop-color="#F0642D" stop-opacity="0"/></linearGradient>
@@ -586,7 +632,7 @@ footer .big span{display:block;white-space:nowrap}
 <li class="ix-row" data-c="il" data-img="img/bat-digital-illustration.webp" data-alt=""><button type="button"><span class="ix-t">Murciélago <i>dulce</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/bat-digital-illustration.webp" alt="" loading="lazy"><p class="ix-w">Personaje entre frutillas, dibujado para merch y redes.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#B13921"></i><b>Ladrillo</b><span>#B13921</span></li><li><i style="background:#DD9C8B"></i><b>Rosa piel</b><span>#DD9C8B</span></li><li><i style="background:#DCB3A3"></i><b>Rosa claro</b><span>#DCB3A3</span></li><li><i style="background:#3B3F2A"></i><b>Verde noche</b><span>#3B3F2A</span></li></ul></div></div></div></li>
  </ol>
 </div>
- <div class="more"><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
+ <div class="more"><a class="pill" href="trabajos/#caso">Ver un caso completo <span>→</span></a><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
 </section>
 
 <!-- CLIENTS -->
