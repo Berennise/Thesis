@@ -97,23 +97,20 @@ header nav a:hover::after{transform:none}
 @media(max-width:900px){.photo{transform:rotate(2deg);margin:0 0 20px}}
 
 /* ---------- ideas: the lamp ---------- */
-.lamp-s{position:relative;height:min(100vh,940px);min-height:640px;padding:0;overflow:hidden;background:#E7D3BC}
+.lamp-s{position:relative;height:min(100vh,920px);min-height:620px;padding:0;overflow:hidden;background:#EFE2CF}
 .ls-art{position:absolute;inset:0;width:100%;height:100%}
-.ls-swing{transform-origin:500px -10px;transform:rotate(var(--a,0deg));transition:transform .12s linear}
-.ls-txt{position:absolute;left:var(--pad);top:clamp(50px,7vw,110px);max-width:min(440px,38vw);z-index:2;color:var(--burgundy)}
-.ls-h{font-size:clamp(40px,4.4vw,74px);line-height:.95;color:var(--burgundy)}
-.ls-h i{font-family:"PF";font-style:italic;font-weight:400;color:var(--red)}
-.ls-rule{display:block;width:120px;height:1.5px;background:currentColor;opacity:.45;margin:26px 0}
-.ls-p{font-size:15.5px;line-height:1.55;max-width:30ch}
-.ls-k{color:var(--burgundy)}
-@media(hover:none){.ls-hint{display:none}}
-.ls-ring{position:absolute;right:var(--pad);top:clamp(40px,5vw,80px);width:clamp(110px,10vw,150px);z-index:2;animation:spin 40s linear infinite}
-.ls-ring text{font:600 8.2px "IS";letter-spacing:.1em;text-transform:uppercase;fill:var(--burgundy)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ls-tag{position:absolute;left:var(--pad);bottom:clamp(40px,5vw,70px);z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;gap:14px;padding:18px 10px;border:1.5px solid var(--cream);outline:1.5px solid var(--cream);outline-offset:4px;color:var(--cream);border-radius:999px}
-.ls-logo{position:absolute;right:var(--pad);bottom:clamp(30px,4vw,56px);height:clamp(54px,5vw,76px);z-index:2;filter:brightness(0) invert(96%) sepia(8%) saturate(400%) hue-rotate(330deg)}
-@media(max-width:900px){.lamp-s{height:760px}.ls-txt{max-width:none;right:var(--pad)}.ls-ring,.ls-tag{display:none}.ls-art{top:40%;height:60%}}
-
+.ls-sil{opacity:.55}
+.ls-top{position:absolute;left:var(--pad);right:var(--pad);top:clamp(26px,3vw,44px);z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:1.2px solid rgba(119,5,35,.55);color:var(--burgundy)}
+.ls-l{font:500 13px/1.25 "IS"}
+.ls-r{display:flex;gap:clamp(18px,3vw,48px);font:500 14px "IS"}
+.ls-txt{position:absolute;left:var(--pad);top:clamp(96px,9vw,140px);z-index:2}
+.ls-h{font-size:clamp(48px,6vw,104px);line-height:.9;color:var(--red)}
+.ls-h i{font-family:"PF";font-style:italic;font-weight:400;color:#E0679A}
+.ls-note{position:absolute;left:var(--pad);bottom:clamp(34px,4vw,60px);z-index:3;width:clamp(200px,17vw,250px);color:var(--cream)}
+.ls-bar{display:block;width:64px;height:9px;background:var(--cream);margin-bottom:12px}
+.ls-note p{font:400 12.5px/1.32 "IS";text-align:justify;hyphens:auto}
+.ls-sig{display:block;margin-top:10px;font:italic 400 26px/1 "PF"}
+@media(max-width:900px){.lamp-s{height:700px}.ls-r{display:none}.ls-txt{right:var(--pad)}.ls-note{display:none}.ls-top{border-bottom-color:transparent}}
 /* ---------- section scaffolding ---------- */
 section{position:relative;padding:clamp(70px,9vw,150px) var(--pad)}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-bottom:clamp(36px,4vw,64px);align-items:end}
@@ -341,35 +338,39 @@ footer{background:var(--red)!important}
  </section>
 
 
-<!-- IDEAS: a lamp that follows you -->
+<!-- IDEAS: a still lamp, a moving light that uncovers things -->
 <section class="lamp-s paper" id="ideas" aria-label="Donde empiezan las ideas">
- <div class="ls-txt">
-  <p class="ls-h disp">acá empiezan <i>las ideas.</i></p>
-  <span class="ls-rule"></span>
-  <p class="ls-p">Antes del logo, de la caja o de la página, hay una conversación y una luz que se prende. <span class="ls-hint">Mové el cursor: la lámpara te sigue.</span></p>
-  <span class="ls-rule"></span>
-  <span class="caps ls-k">Identidad · Packaging<br>— 2027</span>
- </div>
- <svg class="ls-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#circ" textLength="272" lengthAdjust="spacing">ideas con luz propia · the SIS · </textPath></text></svg>
- <div class="ls-tag caps" aria-hidden="true"><span>Argentina</span><span>·</span><span>Estudio de diseño</span></div>
+ <div class="ls-top"><span class="ls-l">Donde empiezan<br>las ideas</span><nav class="ls-r"><span>Escuchamos</span><span>Dibujamos</span><span>Diseñamos</span><span>Entregamos</span></nav></div>
+ <div class="ls-txt"><p class="ls-h disp">acá empiezan <i>las ideas.</i></p></div>
+ <div class="ls-note"><span class="ls-bar"></span><p>Antes del logo, de la caja o de la página hay una conversación, y una luz que se prende. Mové el cursor y encendé lo que hay sobre la mesa.</p><span class="ls-sig">the SIS</span></div>
  <svg class="ls-art" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
-   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B93B" stop-opacity="1"/><stop offset=".5" stop-color="#F28A2E" stop-opacity=".7"/><stop offset="1" stop-color="#F0642D" stop-opacity="0"/></linearGradient>
-   <filter id="spray" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="SourceGraphic" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.8"/></feComponentTransfer></filter>
-   <radialGradient id="bulb" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#FFE7A6"/><stop offset="1" stop-color="#F6B93B"/></radialGradient>
+   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A" stop-opacity="1"/><stop offset=".5" stop-color="#F6A23B" stop-opacity=".75"/><stop offset="1" stop-color="#F0642D" stop-opacity="0"/></linearGradient>
+   <filter id="spray" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="SourceGraphic" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
+   <clipPath id="beamclip"><path class="ls-rot" d="M610 252 L750 252 L1060 720 L300 720 Z"/></clipPath>
   </defs>
-  <path d="M0 390 L1000 250 L1000 625 L0 625Z" fill="#E9579A"/>
-  <g class="ls-swing">
-   <path d="M500 -10 C470 50 545 80 512 130 C492 160 488 175 500 190" fill="none" stroke="#3B0A16" stroke-width="1.8"/>
-   <path d="M372 318 L150 640 L850 640 L628 318 Z" fill="url(#beam)" filter="url(#spray)"/>
-   <path d="M488 190 h24 v20 h-24z" fill="#FBF6EA" stroke="#3B0A16" stroke-width="1.8"/>
-   <path d="M500 210 C430 210 378 250 370 318 Q500 340 630 318 C622 250 570 210 500 210Z" fill="#F4E9DA" stroke="#3B0A16" stroke-width="1.8"/>
-   <path d="M370 318 Q500 296 630 318" fill="none" stroke="#3B0A16" stroke-width="1.4" opacity=".55"/>
-   <circle cx="500" cy="334" r="40" fill="url(#bulb)" stroke="#3B0A16" stroke-width="1.8"/>
-   <path d="M370 318 Q500 344 630 318" fill="none" stroke="#3B0A16" stroke-width="1.8"/>
-  </g>
+  <rect width="1000" height="625" fill="#EFE2CF"/>
+  <path d="M0 330 L1000 290 L1000 625 L0 625Z" fill="#CF0A2C"/>
+  <g class="ls-sil">
+  <g transform="translate(150 470) rotate(-28)"><rect x="-10" y="-70" width="20" height="120" rx="3" fill="#B10722"/><path d="M-10 50 L10 50 L0 76Z" fill="#B10722"/><path d="M-3.5 66 L3.5 66 L0 76Z" fill="#B10722"/><rect x="-10" y="-84" width="20" height="16" rx="3" fill="#B10722"/></g>
+  <g transform="translate(330 445)"><path d="M-70 -10 L0 18 L0 96 L-70 66Z" fill="#B10722"/><path d="M70 -10 L0 18 L0 96 L70 66Z" fill="#B10722"/><path d="M-70 -10 L0 -38 L70 -10 L0 18Z" fill="#B10722"/><path d="M-70 -10 L-98 -40 L-28 -66 L0 -38Z" fill="#B10722"/><path d="M70 -10 L98 -40 L28 -66 L0 -38Z" fill="#B10722"/></g>
+  <g transform="translate(560 470)"><path d="M0 -92C8 -26 26 -8 92 0 26 8 8 26 0 92 -8 26 -26 8 -92 0 -26 -8 -8 -26 0 -92Z" fill="#B10722"/><path d="M60 -70C63 -52 68 -47 86 -44 68 -41 63 -36 60 -18 57 -36 52 -41 34 -44 52 -47 57 -52 60 -70Z" fill="#B10722"/></g>
+  <text x="815" y="560" text-anchor="middle" transform="rotate(-6 815 560)" font-family="PF" font-style="italic" font-weight="400" font-size="96" fill="#B10722">ideas</text>
+  <g transform="translate(905 400)"><circle r="34" fill="#B10722"/><circle r="12" fill="#B10722"/></g></g>
+  <path class="ls-rot" d="M610 252 L750 252 L1060 720 L300 720 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
+  <g clip-path="url(#beamclip)">
+  <g transform="translate(150 470) rotate(-28)"><rect x="-10" y="-70" width="20" height="120" rx="3" fill="#F6B93B"/><path d="M-10 50 L10 50 L0 76Z" fill="#FBEFDD"/><path d="M-3.5 66 L3.5 66 L0 76Z" fill="#3B0A16"/><rect x="-10" y="-84" width="20" height="16" rx="3" fill="#F3A6C2"/></g>
+  <g transform="translate(330 445)"><path d="M-70 -10 L0 18 L0 96 L-70 66Z" fill="#F3A6C2"/><path d="M70 -10 L0 18 L0 96 L70 66Z" fill="#F7C9DA"/><path d="M-70 -10 L0 -38 L70 -10 L0 18Z" fill="#FBEFDD"/><path d="M-70 -10 L-98 -40 L-28 -66 L0 -38Z" fill="#E0679A"/><path d="M70 -10 L98 -40 L28 -66 L0 -38Z" fill="#F3A6C2"/></g>
+  <g transform="translate(560 470)"><path d="M0 -92C8 -26 26 -8 92 0 26 8 8 26 0 92 -8 26 -26 8 -92 0 -26 -8 -8 -26 0 -92Z" fill="#FBEFDD"/><path d="M60 -70C63 -52 68 -47 86 -44 68 -41 63 -36 60 -18 57 -36 52 -41 34 -44 52 -47 57 -52 60 -70Z" fill="#F6B93B"/></g>
+  <text x="815" y="560" text-anchor="middle" transform="rotate(-6 815 560)" font-family="PF" font-style="italic" font-weight="400" font-size="96" fill="#FBEFDD">ideas</text>
+  <g transform="translate(905 400)"><circle r="34" fill="#F3A6C2"/><circle r="12" fill="#F6B93B"/></g></g>
+  <rect x="677" y="64" width="6" height="76" fill="#3B0A16"/><circle cx="680" cy="64" r="5" fill="#3B0A16"/>
+  <path d="M662 132 h36 v22 h-36z" fill="#3B0A16"/>
+  <path d="M650 150 L710 150 L790 252 L570 252 Z" fill="#F6B93B"/>
+  <path d="M650 150 L680 150 L640 252 L570 252 Z" fill="#E9A42E"/>
+  <ellipse cx="680" cy="252" rx="110" ry="13" fill="#E0552D"/>
+  <circle cx="680" cy="258" r="20" fill="#FFF3CC"/>
  </svg>
- <img class="ls-logo" src="img/logo-burdeos.svg" alt="">
 </section>
 
 <!-- SERVICES -->
@@ -480,11 +481,13 @@ footer{background:var(--red)!important}
 
 <script>
 
-(()=>{const sec=document.getElementById('ideas');if(!sec)return;const sw=sec.querySelector('.ls-swing');let target=0,cur=0,active=false,t0=performance.now();
-sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height;active=true;target=Math.max(-26,Math.min(26,-x*52*(0.7+y*.5)))});
+(()=>{const sec=document.getElementById('ideas');if(!sec)return;const svg=sec.querySelector('.ls-art');const rots=sec.querySelectorAll('.ls-rot');let target=0,cur=0,active=false,t0=performance.now();
+function pivot(){const r=svg.getBoundingClientRect();const sc=Math.max(r.width/1000,r.height/625);const ox=r.left+(r.width-1000*sc)/2,oy=r.top+(r.height-625*sc)/2;return[ox+680*sc,oy+252*sc]}
+sec.addEventListener('pointermove',e=>{const[px,py]=pivot();const dx=e.clientX-px,dy=Math.max(40,e.clientY-py);active=true;target=Math.max(-48,Math.min(48,-Math.atan2(dx,dy)*180/Math.PI))});
 sec.addEventListener('pointerleave',()=>active=false);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function loop(now){const idle=active?0:Math.sin((now-t0)/1400)*6;cur+=((active?target:idle)-cur)*.08;sw.style.setProperty('--a',cur.toFixed(2)+'deg');if(!reduce)requestAnimationFrame(loop)})(t0);})();
+(function loop(now){const idle=Math.sin((now-t0)/1600)*30;cur+=((active?target:idle)-cur)*.08;const t='rotate('+cur.toFixed(2)+' 680 252)';rots.forEach(r=>r.setAttribute('transform',t));if(!reduce)requestAnimationFrame(loop)})(t0);})();
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%6)*90+'ms';io.observe(el)});
 </script>
