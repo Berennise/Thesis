@@ -387,6 +387,13 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 .wave .caps{display:block;margin-bottom:46px!important}
 .wave p{margin-top:44px!important}
 .win-txt .caps{margin-bottom:14px!important}
+
+/* big phrase: each voice on its own line, never a lone word, with air between */
+footer .big{line-height:.96!important}
+footer .big i{display:block;margin-top:.1em;white-space:nowrap}
+h2,h3{text-wrap:balance}
+footer .big span{display:block;white-space:nowrap}
+@media(max-width:700px){footer .big{font-size:9.4vw!important}}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
@@ -506,7 +513,7 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 </main>
 
 <footer class="paper">
- <p class="big">acá, las ideas<br>se transforman <i>en diseño.</i></p>
+ <p class="big"><span>acá, las ideas</span><span>se transforman</span><i>en diseño.</i></p>
  <div class="row"><img src="../img/thesis-logo.svg" alt="the SIS"><span class="caps">Desde Argentina, para toda Latinoamérica</span><a class="caps" href="mailto:thesis.studiodg@gmail.com">thesis.studiodg@gmail.com</a><span class="caps">© 2026</span></div>
 </footer>
 

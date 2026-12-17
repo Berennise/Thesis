@@ -368,6 +368,13 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 .works .m1 .ph{aspect-ratio:1/1!important}
 @media(max-width:760px){.works .mount{width:100%!important}}
 .stamp .val{display:none}
+
+/* big phrase: each voice on its own line, never a lone word, with air between */
+footer .big{line-height:.96!important}
+footer .big i{display:block;margin-top:.1em;white-space:nowrap}
+h2,h3{text-wrap:balance}
+footer .big span{display:block;white-space:nowrap}
+@media(max-width:700px){footer .big{font-size:9.4vw!important}}
 </style>
 </head>
 <body>
@@ -482,7 +489,7 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 <!-- CLIENTS -->
 <section class="clients">
  <div class="wave paper sheet deal" style="--r:-1.5deg"><span class="caps">Confiaron en nosotras</span>
-  <ul><li><a href="https://www.bazalatam.com/" target="_blank" rel="noopener">Baza <span class="ar">↗</span></a></li><li><a href="https://www.bazalatam.com/" target="_blank" rel="noopener">Baza eco <span class="ar">↗</span></a></li><li>Powercase</li><li>MDI Latam</li><li>La Apoteca</li><li>Simeglo</li><li>Box Build</li><li>Hom</li></ul>
+  <ul><li><a href="https://www.bazalatam.com/" target="_blank" rel="noopener">Baza <span class="ar">↗</span></a></li><li><a href="https://www.bazalatam.com/" target="_blank" rel="noopener">Baza eco <span class="ar">↗</span></a></li><li><a href="https://powercasegroup.com/" target="_blank" rel="noopener">Powercase <span class="ar">↗</span></a></li><li><a href="https://mdilatam.com/" target="_blank" rel="noopener">MDI Latam <span class="ar">↗</span></a></li><li>La Apoteca</li><li>Simeglo</li><li>Box Build</li><li>Hom</li></ul>
   <p>La mayoría vuelve para el proyecto siguiente. Un sistema no se entrega y se olvida: lo cuidamos mientras la marca crece, y esa confianza es lo que hace que sigamos trabajando juntos.</p></div>
 </section>
 
@@ -543,7 +550,7 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 </main>
 
 <footer class="paper">
- <p class="big">acá, las ideas<br>se transforman <i>en diseño.</i></p>
+ <p class="big"><span>acá, las ideas</span><span>se transforman</span><i>en diseño.</i></p>
  <div class="row"><img src="img/thesis-logo.svg" alt="the SIS"><span class="caps">Desde Argentina, para toda Latinoamérica</span><a class="caps" href="mailto:thesis.studiodg@gmail.com">thesis.studiodg@gmail.com</a><span class="caps">© 2026</span></div>
 </footer>
 

@@ -140,9 +140,55 @@ h2{font-size:clamp(32px,4vw,52px)!important}
 #magic.txt .sisd{animation:jump 1.2s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes jump{0%{transform:translateY(40px) scale(.85);opacity:0}100%{transform:none;opacity:1}}
 @media(max-width:720px){.sisq{position:static;display:block;width:220px;margin:0 0 10px}}
+h1,h2{text-wrap:balance}
+.lead,.hint{text-wrap:pretty}
+.cf{display:none!important}
+.q h1,.q h2{margin-bottom:0!important}
+.q h1+.lead{margin-top:40px!important}
+.q h2+.hint{margin-top:22px!important}
+.lead,.hint{color:#5E1A24!important}
+
+/* ===== carta y sobre ===== */
+:root{--rosa:#F3EBDD;--tinta:#5E1A24;--ci:#7A3A47}
+body{background:#F3EBDD}
+main{display:block;min-height:100vh;padding:120px clamp(16px,4vw,56px) 80px}
+footer{position:static}
+.env{position:relative;max-width:900px;margin:0 auto}
+.letter{position:relative;z-index:2;width:90%;max-width:none;margin:0 auto calc(var(--tuck)*-1);--tuck:clamp(70px,8vw,100px);background:#FBF5EA;border-radius:min(300px,40vw) min(300px,40vw) 10px 10px/150px 150px 10px 10px;padding:clamp(96px,10vw,130px) clamp(22px,6vw,72px) calc(var(--tuck) + 60px);box-shadow:0 1px 0 rgba(94,26,36,.08),0 30px 50px -40px rgba(94,26,36,.5);transform-origin:50% 100%;transition:transform 1s var(--ease)}
+.letter>*{transition:opacity .4s}
+.box{position:relative;height:clamp(190px,26vw,280px)}
+.box>*{position:absolute}
+.eback{inset:0;background:#B3001B;border-radius:10px;z-index:1}
+.flap{left:0;right:0;top:0;height:62%;z-index:0;background:#F7C9D8;background-image:radial-gradient(#CF0A2C 1.2px,transparent 1.6px);background-size:18px 18px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:perspective(1400px) rotateX(180deg);transition:transform .8s var(--ease)}
+.front{inset:0;z-index:3;background:#CF0A2C;border-radius:0 0 10px 10px;clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center;padding:0 16px 22px}
+.addr{color:#F7C9D8;font-size:10.5px!important;text-align:center}
+.seal{z-index:5;left:50%;top:60%;width:clamp(70px,8vw,96px);aspect-ratio:1;transform:translate(-50%,-50%) scale(0) rotate(-40deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.seal svg{width:100%;height:100%;display:block}
+.done2{text-align:center;margin-top:46px;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease);pointer-events:none}
+.done2 .lab{color:var(--rojo);margin-bottom:18px}
+.done2 h2{color:var(--rojo);font-size:clamp(54px,8vw,104px)!important;margin:0!important}
+.done2 p#thx{max-width:42ch;margin:28px auto 34px;color:var(--tinta);text-wrap:pretty}
+/* secuencia */
+.env.s1 .letter>*{opacity:0}
+.env.s1 .letter{transform:var(--fold);pointer-events:none}
+.env.s2 .flap{z-index:4;transform:perspective(1400px) rotateX(0deg)}
+.env.s3 .seal{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}
+.env.s4 .done2{opacity:1;transform:none;pointer-events:auto}
+.env.s1~*{}
+@media(max-width:720px){.letter{width:100%;border-radius:200px 200px 10px 10px/110px 110px 10px 10px}.addr{font-size:9px!important}.seal{top:50%;width:58px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .25  0 0 0 0 .05  0 0 0 0 .08  0 0 0 1.6 -.75" result="s"/><feComposite in="s" in2="SourceGraphic" operator="in" result="sg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sg"/></feMerge></filter>
+ <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE3D57"/><stop offset="1" stop-color="#B8082A"/></linearGradient>
+ <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0EB"/><stop offset="1" stop-color="#F3A2C1"/></linearGradient>
+ <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7834F"/><stop offset="1" stop-color="#D8441C"/></linearGradient>
+ <linearGradient id="gButter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE6A8"/><stop offset="1" stop-color="#EDBE52"/></linearGradient>
+ <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9BE5C"/><stop offset="1" stop-color="#5F7F2E"/></linearGradient>
+ <linearGradient id="gBurg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A0B33"/><stop offset="1" stop-color="#5E031B"/></linearGradient>
+ <linearGradient id="gFuch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EF4F8E"/><stop offset="1" stop-color="#C3125A"/></linearGradient>
+</defs></svg>
 <div class="bar"><i id="prog"></i></div>
 <header>
  <a href="../" aria-label="the SIS, volver a la web"><img src="../img/thesis-logo-rojo.svg" alt="the SIS"></a>
@@ -150,15 +196,15 @@ h2{font-size:clamp(32px,4vw,52px)!important}
 </header>
 
 <main>
-<form class="stage" id="f" novalidate autocomplete="on">
+<div class="env" id="env">
+<form class="stage letter" id="f" novalidate autocomplete="on">
  <span class="cf a"></span><span class="cf b"></span>
 
  <!-- 0 intro -->
  <section class="q on" data-i="0">
   <div class="num"><span class="lab">Antes de la primera charla</span></div>
-  <h1>conozcámonos un poco</h1>
+  <h1>conozcámonos <span style="white-space:nowrap">un poco</span></h1>
   <p class="lead">Son <strong>nueve preguntas cortas</strong>, no hay respuestas incorrectas y te lleva unos tres minutos. Así llegamos a la charla sabiendo quién sos y qué necesita tu marca.</p>
-  <img class="sisq" src="../img/hermanas.webp" alt="Berenise y Flor como dos personajes 3D saludando">
   <div class="nav"><button type="button" class="btn" data-next>Empecemos <i>→</i></button><span class="key">o tocá <kbd>Enter</kbd></span></div>
  </section>
 
@@ -289,19 +335,13 @@ h2{font-size:clamp(32px,4vw,52px)!important}
 
  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 </form>
+<div class="box" aria-hidden="true"><div class="eback"></div><div class="flap"></div><div class="front"><span class="lab addr">thesis.studiodg@gmail.com · Argentina, para toda Latinoamérica</span></div><span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#grain)"><path d="M50 6c7 0 9 6 15 8s12-2 16 3 1 11 4 16 9 7 9 13-6 9-8 15 2 12-3 16-11 1-16 4-7 9-14 9-9-6-15-8-12 2-16-3-1-11-4-16-9-7-9-13 6-9 8-15-2-12 3-16 11-1 16-4 8-9 14-9z" fill="url(#gFuch)"/><path d="M50 30c1.4 12 6 16.6 20 20-14 3.4-18.6 8-20 20-1.4-12-6-16.6-20-20 14-3.4 18.6-8 20-20z" fill="#FAD2E1"/></g></svg></span></div>
+<div class="done2" aria-live="polite"><p class="lab">Ya va en camino</p><h2>¡enviado!</h2><p id="thx">Gracias por contarnos de tu marca. Te escribimos en 48 horas.</p><a class="btn" href="../">Volver a la web <i>→</i></a></div>
+</div>
 </main>
 
 <footer><span class="lab">the SIS · Estudio de diseño</span><a class="lab" href="mailto:thesis.studiodg@gmail.com">thesis.studiodg@gmail.com</a></footer>
 
-<div id="magic" aria-live="polite">
- <canvas id="sky"></canvas>
- <div class="done">
-  <img class="sisd" src="../img/hermanas.webp" alt="">
-  <h2>¡enviado!</h2>
-  <p id="thx">Gracias por contarnos de tu marca. Te escribimos en 48 horas.</p>
-  <a class="btn" href="../">Volver a la web <i>→</i></a>
- </div>
-</div>
 
 <script>
 const ENDPOINT="https://formsubmit.co/ajax/berennise.ramirez@gmail.com";
@@ -361,34 +401,20 @@ async function send(){
   const body=encodeURIComponent(Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n'));
   err.innerHTML='No pudimos enviarlo. Probá de nuevo o <a href="mailto:thesis.studiodg@gmail.com?subject=Cuestionario%20the%20SIS&body='+body+'">mandalo por mail</a>, ya va con tus respuestas.'}}
 
-/* ✦ magia: una estrella que crece, se abre en destellos y deja el cielo estrellado */
+/* la carta se pliega, entra al sobre y el sobre se cierra */
 function magic(nombre){
  const n=(nombre||'').trim().split(' ')[0];
  if(n)document.getElementById('thx').textContent='Gracias, '+n+'. Ya tenemos tu historia: te escribimos en 48 horas con preguntas e ideas.';
- const M=document.getElementById('magic'),c=document.getElementById('sky'),x=c.getContext('2d');M.classList.add('on');prog.style.width='100%';
- const dpr=Math.min(devicePixelRatio||1,2);let W,H;function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
- const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const C=['#CF0A2C','#B3001B','#6B3A4C','#FADDE8','#5A6EAC'];
- function star(px,py,R,r,pts,rot,col,a){x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(rot);x.beginPath();for(let i=0;i<pts*2;i++){const rr=i%2?r:R,an=i*Math.PI/pts;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}x.closePath();x.fillStyle=col;x.fill();x.restore()}
- function spark(px,py,s,rot,col,a){x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(rot);x.beginPath();x.moveTo(0,-s);x.quadraticCurveTo(0,0,s,0);x.quadraticCurveTo(0,0,0,s);x.quadraticCurveTo(0,0,-s,0);x.quadraticCurveTo(0,0,0,-s);x.fillStyle=col;x.fill();x.restore()}
- const P=[];for(let i=0;i<70;i++){const an=Math.random()*Math.PI*2,sp=.35+Math.random()*.65;P.push({an,sp,s:3+Math.random()*9,col:C[i%C.length===3?0:i%C.length],rot:Math.random()*6,vr:(Math.random()-.5)*.08,d:Math.random()*.25})}
- const ease=t=>1-Math.pow(1-t,3),back=t=>{const s=1.7;t=t-1;return t*t*((s+1)*t+s)+1};
- const t0=performance.now();let shown=false;
- function frame(now){const t=(now-t0)/1000;x.clearRect(0,0,W,H);const cx=W/2,cy=H/2,base=Math.min(W,H);
-  // 1. la estrella crece girando (0 a 1.1 s)
-  const g=Math.min(t/1.1,1),grow=back(g);
-  // 2. se abre (1.1 a 2.2 s): destellos hacia afuera y la estrella se achica hasta quedar como sello
-  const o=Math.max(0,Math.min((t-1.1)/1.2,1)),oe=ease(o);
-  const R=base*.2*grow*(1-.75*oe);
-  star(cx,cy-(base*.3)*oe,R,R*.82,16,t*.5,'#CF0A2C',1-oe);
-  star(cx,cy-(base*.3)*oe,R*.38,R*.1,4,t*.5+.4,'#FADDE8',g*(1-oe));
-  if(t>1.05)for(const p of P){const k=Math.max(0,Math.min((o-p.d)/(1-p.d),1)),ke=ease(k),dist=ke*base*.75*p.sp;
-   const px=cx+Math.cos(p.an)*dist,py=cy-(base*.3)*oe+Math.sin(p.an)*dist*.8;p.rot+=p.vr;
-   const tw=t>2.3?.55+.45*Math.sin(t*2.2+p.an*7):1;
-   spark(px,py,p.s*(0.4+ke*.6),p.rot,p.col,Math.min(k*3,1)*tw*(p.col==='#FADDE8'?1:.9))}
-  if(!shown&&t>1.9){shown=true;M.classList.add('txt')}
-  if(t<14)requestAnimationFrame(frame)}
- if(reduce){M.classList.add('txt');star(innerWidth/2,innerHeight/2-120,28,23,16,0,'#CF0A2C',1)}else requestAnimationFrame(frame)}
+ prog.style.width='100%';
+ const env=document.getElementById('env'),L=f,box=env.querySelector('.box');
+ const bh=box.offsetHeight,lh=L.offsetHeight,tuck=parseFloat(getComputedStyle(L).marginBottom)*-1;
+ const sc=(bh*.62)/lh;
+ L.style.setProperty('--fold',`translateY(${bh-tuck-bh*.1}px) scale(.9,${sc})`);
+ env.classList.add('s1');
+ setTimeout(()=>env.classList.add('s2'),900);
+ setTimeout(()=>env.classList.add('s3'),1600);
+ setTimeout(()=>{env.classList.add('s4');box.scrollIntoView({behavior:'smooth',block:'center'})},2100);
+}
 
 show(0);nav.hidden=true;
 </script>
