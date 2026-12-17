@@ -280,7 +280,7 @@ footer{background:var(--red)!important}
 .shead .caps{grid-column:1/-1!important;grid-row:1!important;justify-self:stretch!important;display:flex!important;justify-content:space-between;align-items:center;border:0!important;border-bottom:1.2px solid currentColor!important;border-radius:0!important;background:none!important;padding:0 0 12px!important;margin:0 0 clamp(28px,3vw,44px)!important;font-size:11px!important;letter-spacing:.16em!important;color:var(--burgundy)!important}
 .shead .caps::after{content:"the SIS · 2027";font-weight:500;letter-spacing:.12em;opacity:.7}
 .shead h2{grid-column:1/8!important;grid-row:2!important;font-size:clamp(34px,3.7vw,62px)!important;line-height:.98!important;letter-spacing:-.015em!important;max-width:16ch;text-wrap:balance}
-.shead p{grid-column:9/12!important;grid-row:2!important;align-self:end;font-size:13.5px!important;line-height:1.42!important;text-align:justify;hyphens:auto;max-width:34ch;position:relative;padding-top:18px}
+.shead p{grid-column:9/12!important;grid-row:2!important;align-self:end;font-size:13.5px!important;line-height:1.42!important;text-align:justify;hyphens:manual;max-width:34ch;position:relative;padding-top:18px}
 .shead p::before{content:"";position:absolute;left:0;top:0;width:56px;height:7px;background:currentColor;opacity:.85}
 .stamps-band .shead .caps{color:var(--cream)!important}
 @media(max-width:900px){.shead h2{grid-column:1/-1!important}.shead p{grid-column:1/-1!important;grid-row:3!important;margin-top:20px;max-width:none}}
@@ -294,6 +294,14 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 /* no decorative dashes */
 .arch .rule,.ls-bar,.ls-rule,.shead p::before{display:none!important}
 .shead p{border-top:0!important;padding-top:0!important}
+
+/* ===== section heads, web-native: label, title, lead — one column, clear hierarchy ===== */
+.shead{display:block!important;max-width:760px;margin-bottom:clamp(36px,4vw,60px)!important}
+.shead .caps{display:inline-block!important;border:0!important;padding:0!important;margin:0 0 14px!important;background:none!important;font-size:12px!important;letter-spacing:.14em!important;color:var(--red)!important}
+.shead .caps::after{content:none!important}
+.shead h2{font-weight:700!important;font-size:clamp(32px,3.3vw,54px)!important;line-height:1.04!important;letter-spacing:-.012em!important;max-width:22ch;margin:0!important}
+.shead p{max-width:52ch!important;margin:18px 0 0!important;padding:0!important;border:0!important;font-size:clamp(16px,1.15vw,18px)!important;line-height:1.55!important;text-align:left!important;color:var(--burgundy);justify-self:start!important;width:auto!important}
+.stamps-band .shead .caps{color:var(--peony)!important}.stamps-band .shead p{color:var(--cream)}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
