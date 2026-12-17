@@ -95,6 +95,25 @@ header nav a:hover::after{transform:none}
 .photo img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .stripes{transform:rotate(-4deg) translate(-3vw,-2vw)!important}
 @media(max-width:900px){.photo{transform:rotate(2deg);margin:0 0 20px}}
+
+/* ---------- ideas: the lamp ---------- */
+.lamp-s{position:relative;height:min(100vh,940px);min-height:640px;padding:0;overflow:hidden;background:#E7D3BC}
+.ls-art{position:absolute;inset:0;width:100%;height:100%}
+.ls-swing{transform-origin:500px -10px;transform:rotate(var(--a,0deg));transition:transform .12s linear}
+.ls-txt{position:absolute;left:var(--pad);top:clamp(50px,7vw,110px);max-width:min(440px,38vw);z-index:2;color:var(--burgundy)}
+.ls-h{font-size:clamp(40px,4.4vw,74px);line-height:.95;color:var(--burgundy)}
+.ls-h i{font-family:"PF";font-style:italic;font-weight:400;color:var(--red)}
+.ls-rule{display:block;width:120px;height:1.5px;background:currentColor;opacity:.45;margin:26px 0}
+.ls-p{font-size:15.5px;line-height:1.55;max-width:30ch}
+.ls-k{color:var(--burgundy)}
+@media(hover:none){.ls-hint{display:none}}
+.ls-ring{position:absolute;right:var(--pad);top:clamp(40px,5vw,80px);width:clamp(110px,10vw,150px);z-index:2;animation:spin 40s linear infinite}
+.ls-ring text{font:600 8.2px "IS";letter-spacing:.1em;text-transform:uppercase;fill:var(--burgundy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ls-tag{position:absolute;left:var(--pad);bottom:clamp(40px,5vw,70px);z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;gap:14px;padding:18px 10px;border:1.5px solid var(--cream);outline:1.5px solid var(--cream);outline-offset:4px;color:var(--cream);border-radius:999px}
+.ls-logo{position:absolute;right:var(--pad);bottom:clamp(30px,4vw,56px);height:clamp(54px,5vw,76px);z-index:2;filter:brightness(0) invert(96%) sepia(8%) saturate(400%) hue-rotate(330deg)}
+@media(max-width:900px){.lamp-s{height:760px}.ls-txt{max-width:none;right:var(--pad)}.ls-ring,.ls-tag{display:none}.ls-art{top:40%;height:60%}}
+
 /* ---------- section scaffolding ---------- */
 section{position:relative;padding:clamp(70px,9vw,150px) var(--pad)}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-bottom:clamp(36px,4vw,64px);align-items:end}
@@ -250,6 +269,20 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
  footer .sis{position:relative;top:auto;right:auto;margin:-140px 0 20px auto}
 }
 @media(max-width:560px){.stamps,.steps{grid-template-columns:1fr}}
+
+/* section category: a thin outlined pill, top right */
+.shead .caps{grid-column:9/13!important;grid-row:1;justify-self:end;align-self:start;margin:0 0 22px!important;padding:11px 22px;border:1.5px solid #EFA3BF;border-radius:999px;color:var(--burgundy)!important;background:rgba(250,210,225,.25)}
+.shead h2{grid-row:2}.shead p{grid-row:2}
+.stamps-band .shead .caps{border-color:var(--peony);color:var(--cream)!important;background:transparent}
+.cta-band .shead .caps{border-color:var(--peony)}
+@media(max-width:900px){.shead .caps{grid-column:1/-1!important;justify-self:start}.shead p{grid-row:3}}
+
+/* captions: one voice for the name, category in a thin pill */
+.mount figcaption{align-items:center!important;padding:16px 4px 4px!important}
+.mount figcaption b{font-family:"PF"!important;font-weight:700!important;font-size:clamp(19px,1.5vw,24px)!important;color:var(--burgundy)!important;letter-spacing:-.005em}
+.mount figcaption b i{font-style:normal!important;font-weight:700!important;color:inherit!important}
+.mount figcaption .caps{color:var(--burgundy)!important;border:1.2px solid rgba(119,5,35,.35);border-radius:999px;padding:7px 12px 6px;font-size:10px!important;letter-spacing:.14em}
+.m6 figcaption b,.m6 figcaption .caps{color:var(--cream)!important}.m6 figcaption .caps{border-color:rgba(251,246,234,.45)}
 </style>
 </head>
 <body>
@@ -285,6 +318,38 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
  </div>
  
  </section>
+
+
+<!-- IDEAS: a lamp that follows you -->
+<section class="lamp-s paper" id="ideas" aria-label="Donde empiezan las ideas">
+ <div class="ls-txt">
+  <p class="ls-h disp">acá empiezan <i>las ideas.</i></p>
+  <span class="ls-rule"></span>
+  <p class="ls-p">Antes del logo, de la caja o de la página, hay una conversación y una luz que se prende. <span class="ls-hint">Mové el cursor: la lámpara te sigue.</span></p>
+  <span class="ls-rule"></span>
+  <span class="caps ls-k">Identidad · Packaging<br>— 2027</span>
+ </div>
+ <svg class="ls-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#circ" textLength="272" lengthAdjust="spacing">ideas con luz propia · the SIS · </textPath></text></svg>
+ <div class="ls-tag caps" aria-hidden="true"><span>Argentina</span><span>·</span><span>Estudio de diseño</span></div>
+ <svg class="ls-art" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B93B" stop-opacity="1"/><stop offset=".5" stop-color="#F28A2E" stop-opacity=".7"/><stop offset="1" stop-color="#F0642D" stop-opacity="0"/></linearGradient>
+   <filter id="spray" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="SourceGraphic" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.8"/></feComponentTransfer></filter>
+   <radialGradient id="bulb" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#FFE7A6"/><stop offset="1" stop-color="#F6B93B"/></radialGradient>
+  </defs>
+  <path d="M0 390 L1000 250 L1000 625 L0 625Z" fill="#E9579A"/>
+  <g class="ls-swing">
+   <path d="M500 -10 C470 50 545 80 512 130 C492 160 488 175 500 190" fill="none" stroke="#3B0A16" stroke-width="1.8"/>
+   <path d="M372 318 L150 640 L850 640 L628 318 Z" fill="url(#beam)" filter="url(#spray)"/>
+   <path d="M488 190 h24 v20 h-24z" fill="#FBF6EA" stroke="#3B0A16" stroke-width="1.8"/>
+   <path d="M500 210 C430 210 378 250 370 318 Q500 340 630 318 C622 250 570 210 500 210Z" fill="#F4E9DA" stroke="#3B0A16" stroke-width="1.8"/>
+   <path d="M370 318 Q500 296 630 318" fill="none" stroke="#3B0A16" stroke-width="1.4" opacity=".55"/>
+   <circle cx="500" cy="334" r="40" fill="url(#bulb)" stroke="#3B0A16" stroke-width="1.8"/>
+   <path d="M370 318 Q500 344 630 318" fill="none" stroke="#3B0A16" stroke-width="1.8"/>
+  </g>
+ </svg>
+ <img class="ls-logo" src="img/logo-burdeos.svg" alt="">
+</section>
 
 <!-- SERVICES -->
 <section class="stamps-band paper" id="servicios">
@@ -387,6 +452,12 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
 </footer>
 
 <script>
+
+(()=>{const sec=document.getElementById('ideas');if(!sec)return;const sw=sec.querySelector('.ls-swing');let target=0,cur=0,active=false,t0=performance.now();
+sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height;active=true;target=Math.max(-26,Math.min(26,-x*52*(0.7+y*.5)))});
+sec.addEventListener('pointerleave',()=>active=false);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(now){const idle=active?0:Math.sin((now-t0)/1400)*6;cur+=((active?target:idle)-cur)*.08;sw.style.setProperty('--a',cur.toFixed(2)+'deg');if(!reduce)requestAnimationFrame(loop)})(t0);})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%6)*90+'ms';io.observe(el)});
 </script>

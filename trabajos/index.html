@@ -245,6 +245,20 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
  footer .sis{position:relative;top:auto;right:auto;margin:-140px 0 20px auto}
 }
 @media(max-width:560px){.stamps,.steps{grid-template-columns:1fr}}
+
+/* section category: a thin outlined pill, top right */
+.shead .caps{grid-column:9/13!important;grid-row:1;justify-self:end;align-self:start;margin:0 0 22px!important;padding:11px 22px;border:1.5px solid #EFA3BF;border-radius:999px;color:var(--burgundy)!important;background:rgba(250,210,225,.25)}
+.shead h2{grid-row:2}.shead p{grid-row:2}
+.stamps-band .shead .caps{border-color:var(--peony);color:var(--cream)!important;background:transparent}
+.cta-band .shead .caps{border-color:var(--peony)}
+@media(max-width:900px){.shead .caps{grid-column:1/-1!important;justify-self:start}.shead p{grid-row:3}}
+
+/* captions: one voice for the name, category in a thin pill */
+.mount figcaption{align-items:center!important;padding:16px 4px 4px!important}
+.mount figcaption b{font-family:"PF"!important;font-weight:700!important;font-size:clamp(19px,1.5vw,24px)!important;color:var(--burgundy)!important;letter-spacing:-.005em}
+.mount figcaption b i{font-style:normal!important;font-weight:700!important;color:inherit!important}
+.mount figcaption .caps{color:var(--burgundy)!important;border:1.2px solid rgba(119,5,35,.35);border-radius:999px;padding:7px 12px 6px;font-size:10px!important;letter-spacing:.14em}
+.m6 figcaption b,.m6 figcaption .caps{color:var(--cream)!important}.m6 figcaption .caps{border-color:rgba(251,246,234,.45)}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
