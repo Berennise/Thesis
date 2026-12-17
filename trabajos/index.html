@@ -396,6 +396,47 @@ footer .big span{display:block;white-space:nowrap}
 @media(max-width:700px){footer .big{font-size:9.4vw!important}}
 .grid .ph.full img{object-fit:contain!important}
 .ph.prod{background:#8A9A63!important}
+
+/* ===== works index: names first, the image answers ===== */
+.ix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,96px);align-items:start}
+.ix-view{position:sticky;top:96px}
+.ix-frame{position:relative;aspect-ratio:5/4;background:#E9DCC7;overflow:hidden}
+.ix-frame img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;display:block;opacity:0;transform:scale(.985);transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.ix-frame img.on{opacity:1;transform:none}
+.ix-vw{margin:18px 0 0;max-width:46ch;font-size:14.5px;line-height:1.5;color:var(--burgundy);min-height:3em}
+.ix-list{list-style:none;margin:0;padding:0;border-top:1.2px solid rgba(94,26,36,.28)}
+.ix-row{border-bottom:1.2px solid rgba(94,26,36,.28)}
+.ix-row.hide{display:none}
+.ix-row>button,.ix-row>a{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0 16px;text-decoration:none}
+.ix-t{font:400 clamp(22px,2.2vw,34px)/1.08 "PF";color:var(--burgundy);transition:color .3s,transform .5s var(--ease)}
+.ix-t i{color:var(--red)}
+.ix-k{font:400 13px/1.2 "IS";color:#9A6B72;white-space:nowrap;text-align:right}
+.ix-row.on .ix-t,.ix-row>:hover .ix-t,.ix-row>:focus-visible .ix-t{color:var(--red)}
+.ix-row>:focus-visible{outline:2px solid var(--burgundy);outline-offset:4px}
+.ix-more{display:none}
+.ix-ext .ix-k span{margin-left:4px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:#F3EBDD;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.9fr);gap:clamp(28px,4vw,72px);padding:clamp(70px,8vh,100px) clamp(24px,5vw,80px) clamp(40px,6vh,70px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.lb.on{opacity:1;pointer-events:auto}
+.lb-img{display:grid;place-items:center;min-height:0}
+.lb-img img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;display:block}
+.lb-txt{align-self:start;padding-top:2vh}
+.lb-txt .caps{display:block;color:var(--red);font-size:11.5px!important;letter-spacing:.14em;margin:0 0 18px}
+.lb-txt h3{font:400 clamp(30px,3vw,48px)/1.05 "PF";color:var(--burgundy);margin:0 0 26px}
+.lb-txt h3 i{color:var(--red)}
+.lb-txt p{font-size:16px;line-height:1.55;color:var(--burgundy);text-align:justify;text-align-last:left;max-width:40ch;margin:0}
+.lb-nav{display:flex;gap:10px;margin-top:40px}
+.lb button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1.2px solid var(--burgundy);display:grid;place-items:center;font:400 18px/1 "IS";color:var(--burgundy);transition:background .3s,color .3s}
+.lb button:hover,.lb button:focus-visible{background:var(--burgundy);color:#FBF5EA}
+.lb .lb-x{position:absolute;top:24px;right:clamp(24px,5vw,80px)}
+@media(max-width:900px){
+ .ix{grid-template-columns:1fr}.ix-view{display:none}
+ .ix-row.open .ix-more{display:block;padding:4px 0 22px}
+ .ix-more img{width:100%;height:auto;display:block;background:#E9DCC7}
+ .ix-w{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--burgundy)}
+ .ix-row>button,.ix-row>a{flex-direction:column;align-items:flex-start;gap:6px}
+ .ix-k{white-space:normal;text-align:left}
+}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
@@ -496,28 +537,32 @@ footer .big span{display:block;white-space:nowrap}
 
 </section>
 <section id="todos">
- <div class="shead"><span class="caps">Todos los trabajos</span><h2 class="disp">trabajo <i>terminado y en uso</i></h2><p>Cada pieza se muestra entera, en su formato. Elegí una categoría para filtrar.</p></div>
+ <div class="shead"><span class="caps">Todos los trabajos</span><h2 class="disp">trabajo <i>terminado y en uso</i></h2><p>Pasá por cada nombre para ver la pieza; tocalo para verla grande.</p></div>
  <div class="flt" role="group" aria-label="Filtrar trabajos"><button class="on" data-f="all">Todo</button><button data-f="pack">Packaging</button><button data-f="id">Identidad</button><button data-f="ed">Editorial</button><button data-f="il">Ilustración y motion</button></div>
- <div class="grid"><figure class="mount sheet paper deal w" data-c="id"><div class="ph full" style="--ar:3/2"><img src="../img/baza_id.webp" alt="Isotipo y logotipo de Baza junto a una foto de producto" loading="lazy"></div><figcaption><b>Identidad <i>Baza</i></b><span class="caps">Baza · Identidad</span></figcaption><p class="why">Una B que se lee como un recipiente: sola funciona de ícono, junto al nombre firma cada producto.</p></figure>
-<figure class="mount sheet paper deal w" data-c="id"><div class="ph full" style="--ar:3/2"><img src="../img/baza_id2.webp" alt="Logotipo de Baza en negro y mostaza junto a la cafetera en una cocina" loading="lazy"></div><figcaption><b>Baza <i>en casa</i></b><span class="caps">Baza · Identidad</span></figcaption><p class="why">Pocos colores, mucha cocina: la marca se apoya en la foto y no compite con el producto.</p></figure>
-<figure class="mount sheet paper deal w" data-c="ed"><div class="ph full" style="--ar:1177/1800"><img src="../img/rec_sw.webp" alt="" loading="lazy"></div><figcaption><b>Recetario <i>Sandwichera 6 en 1</i></b><span class="caps">Baza · Editorial</span></figcaption><p class="why">Una tapa ilustrada que abre el apetito y recetas pensadas para leer con las manos ocupadas.</p></figure>
-<figure class="mount sheet paper deal w" data-c="id"><div class="ph full" style="--ar:1800/1013"><img src="../img/apoteca.webp" alt="" loading="lazy"></div><figcaption><b>Apoteca <i>Casa Cultural</i></b><span class="caps">Identidad</span></figcaption><p class="why">Un frasco de botica como emblema, con rojo, rosa y una tipografía con oficio.</p></figure>
-<figure class="mount sheet paper deal w" data-c="ed"><div class="ph full" style="--ar:1800/1013"><img src="../img/catalogo.webp" alt="" loading="lazy"></div><figcaption><b>Catálogo <i>Baza 2026</i></b><span class="caps">Baza · Editorial</span></figcaption><p class="why">Cada producto en una doble página: foto de uso, detalle y datos, siempre en el mismo orden.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il"><div class="ph full" style="--ar:1501/1800"><img src="../img/eilik.webp" alt="" loading="lazy"></div><figcaption><b>Manual <i>Eilik</i></b><span class="caps">Baza · Ilustración</span></figcaption><p class="why">Un manual dibujado, donde cada función se explica con el robot en acción.</p></figure>
-<figure class="mount sheet paper deal w" data-c="id"><div class="ph full" style="--ar:1800/1273"><img src="../img/mdi.webp" alt="" loading="lazy"></div><figcaption><b>MDI <i>Latam</i></b><span class="caps">Identidad</span></figcaption><p class="why">Una marca técnica con un manual a su altura: grilla, pictogramas y una voz de laboratorio.</p></figure>
-<figure class="mount sheet paper deal w" data-c="ed"><div class="ph full" style="--ar:1273/1800"><img src="../img/frozy.webp" alt="" loading="lazy"></div><figcaption><b>Recetario <i>Frozy Touch</i></b><span class="caps">Baza · Editorial</span></figcaption><p class="why">Helados, frozen y smoothies con tiempos y medidas a la vista.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il"><div class="ph full" style="--ar:1600/1577"><img src="../img/pochis.webp" alt="" loading="lazy"></div><figcaption><b>Trama cebra <i>Las Pochis</i></b><span class="caps">Ilustración · Textil</span></figcaption><p class="why">Una trama dibujada a mano para estampar cinco metros de tela sin que se note la unión.</p></figure>
-<figure class="mount sheet paper deal w" data-c="pack" style="background:var(--peony);--r:-1.2deg"><div class="ph full" style="--ar:1/1"><img src="../img/ph_cafetera.webp" alt="" loading="lazy"></div><figcaption><b>Cafetera <i>Surjet</i></b><span class="caps">Baza · Packaging</span></figcaption><p class="why">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</p></figure>
-<figure class="mount sheet paper deal w" data-c="pack" style="background:var(--pistachio);--r:1.4deg"><div class="ph full" style="--ar:1/1"><img src="../img/ph_jarras.webp" alt="" loading="lazy"></div><figcaption><b>Jarras <i>Baza</i></b><span class="caps">Baza · Packaging</span></figcaption><p class="why">La capacidad, el dato más consultado, va en un sello que se lee de lejos.</p></figure>
-<figure class="mount sheet paper deal w" data-c="pack" style="background:var(--cream);--r:1deg"><div class="ph prod" style="--ar:4/5"><img src="../img/sw_box.webp" alt="" loading="lazy"></div><figcaption><b>Sandwichera <i>6 en 1</i></b><span class="caps">Baza · Packaging</span></figcaption><p class="why">Seis funciones resumidas en una sola franja de datos.</p></figure>
-<figure class="mount sheet paper deal w" data-c="id" style="background:var(--peony);--r:-1.4deg"><div class="ph full" style="--ar:808/632"><img src="../img/baza.webp" alt="" loading="lazy"></div><figcaption><b>Dirección de arte <i>Baza</i></b><span class="caps">Baza · Identidad</span></figcaption><p class="why">Un hogar latinoamericano como escena fija: cambia el producto, no el clima de la marca.</p></figure>
-<figure class="mount sheet paper deal w" data-c="id" style="background:var(--pistachio);--r:0.8deg"><div class="ph full" style="--ar:808/632"><img src="../img/box-build.webp" alt="" loading="lazy"></div><figcaption><b>Box <i>Build</i></b><span class="caps">Identidad</span></figcaption><p class="why">Manual de marca para que el equipo aplique la identidad sin depender del estudio.</p></figure>
-<figure class="mount sheet paper deal w" data-c="ed" style="background:var(--butter);--r:-1.2deg"><div class="ph full" style="--ar:808/632"><img src="../img/proyecto-final-de-carrera.webp" alt="" loading="lazy"></div><figcaption><b>Señalética <i>hospitalaria</i></b><span class="caps">Editorial · Info</span></figcaption><p class="why">Un sistema de orientación pensado para leerse de lejos y con apuro.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il" style="background:var(--cream);--r:1.4deg"><div class="ph full" style="--ar:808/632"><img src="../img/san-valentin.webp" alt="" loading="lazy"></div><figcaption><b>Flores <i>de San Valentín</i></b><span class="caps">Ilustración</span></figcaption><p class="why">Composición simétrica con textura, para campaña y estampa.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il" style="background:var(--peony);--r:-0.8deg"><div class="ph full" style="--ar:808/632"><img src="../img/bat-digital-illustration.webp" alt="" loading="lazy"></div><figcaption><b>Murciélago <i>dulce</i></b><span class="caps">Ilustración</span></figcaption><p class="why">Personaje entre frutillas, dibujado para merch y redes.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il" style="background:var(--pistachio);--r:1deg"><div class="ph full" style="--ar:808/632"><img src="../img/hell-is-a-place.webp" alt="" loading="lazy"></div><figcaption><b>Hell is <i>a place</i></b><span class="caps">Ilustración</span></figcaption><p class="why">Gato con fuego y rayos, en paleta reducida y grano.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il" style="background:var(--butter);--r:-1.4deg"><div class="ph full" style="--ar:808/632"><img src="../img/weed-ilustration.webp" alt="" loading="lazy"></div><figcaption><b>What <i>problem</i></b><span class="caps">Ilustración · Editorial</span></figcaption><p class="why">Serie de viñetas ilustradas con tipografía dibujada.</p></figure>
-<figure class="mount sheet paper deal w" data-c="il" style="background:var(--cream);--r:0.8deg"><div class="ph full" style="--ar:808/632"><img src="../img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="" loading="lazy"></div><figcaption><b>El <i>ritual</i></b><span class="caps">Motion</span></figcaption><p class="why">Animación cuadro a cuadro, con luz y atmósfera.</p></figure>
+ <div class="ix">
+ <div class="ix-view" aria-hidden="true"><div class="ix-frame"><img alt=""></div><p class="ix-vw"></p></div>
+ <ol class="ix-list">
+<li class="ix-row" data-c="id" data-img="../img/baza_id.webp" data-alt="Isotipo y logotipo de Baza junto a una foto de producto"><button type="button"><span class="ix-t">Identidad <i>Baza</i></span><span class="ix-k">Baza · Identidad</span></button><div class="ix-more"><img src="../img/baza_id.webp" alt="Isotipo y logotipo de Baza junto a una foto de producto" loading="lazy"><p class="ix-w">Una B que se lee como un recipiente: sola funciona de ícono, junto al nombre firma cada producto.</p></div></li>
+<li class="ix-row" data-c="id" data-img="../img/baza_id2.webp" data-alt="Logotipo de Baza en negro y mostaza junto a la cafetera en una cocina"><button type="button"><span class="ix-t">Baza <i>en casa</i></span><span class="ix-k">Baza · Identidad</span></button><div class="ix-more"><img src="../img/baza_id2.webp" alt="Logotipo de Baza en negro y mostaza junto a la cafetera en una cocina" loading="lazy"><p class="ix-w">Pocos colores, mucha cocina: la marca se apoya en la foto y no compite con el producto.</p></div></li>
+<li class="ix-row" data-c="ed" data-img="../img/rec_sw.webp" data-alt=""><button type="button"><span class="ix-t">Recetario <i>Sandwichera 6 en 1</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="../img/rec_sw.webp" alt="" loading="lazy"><p class="ix-w">Una tapa ilustrada que abre el apetito y recetas pensadas para leer con las manos ocupadas.</p></div></li>
+<li class="ix-row" data-c="id" data-img="../img/apoteca.webp" data-alt=""><button type="button"><span class="ix-t">Apoteca <i>Casa Cultural</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="../img/apoteca.webp" alt="" loading="lazy"><p class="ix-w">Un frasco de botica como emblema, con rojo, rosa y una tipografía con oficio.</p></div></li>
+<li class="ix-row" data-c="ed" data-img="../img/catalogo.webp" data-alt=""><button type="button"><span class="ix-t">Catálogo <i>Baza 2026</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="../img/catalogo.webp" alt="" loading="lazy"><p class="ix-w">Cada producto en una doble página: foto de uso, detalle y datos, siempre en el mismo orden.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/eilik.webp" data-alt=""><button type="button"><span class="ix-t">Manual <i>Eilik</i></span><span class="ix-k">Baza · Ilustración</span></button><div class="ix-more"><img src="../img/eilik.webp" alt="" loading="lazy"><p class="ix-w">Un manual dibujado, donde cada función se explica con el robot en acción.</p></div></li>
+<li class="ix-row" data-c="id" data-img="../img/mdi.webp" data-alt=""><button type="button"><span class="ix-t">MDI <i>Latam</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="../img/mdi.webp" alt="" loading="lazy"><p class="ix-w">Una marca técnica con un manual a su altura: grilla, pictogramas y una voz de laboratorio.</p></div></li>
+<li class="ix-row" data-c="ed" data-img="../img/frozy.webp" data-alt=""><button type="button"><span class="ix-t">Recetario <i>Frozy Touch</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="../img/frozy.webp" alt="" loading="lazy"><p class="ix-w">Helados, frozen y smoothies con tiempos y medidas a la vista.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/pochis.webp" data-alt=""><button type="button"><span class="ix-t">Trama cebra <i>Las Pochis</i></span><span class="ix-k">Ilustración · Textil</span></button><div class="ix-more"><img src="../img/pochis.webp" alt="" loading="lazy"><p class="ix-w">Una trama dibujada a mano para estampar cinco metros de tela sin que se note la unión.</p></div></li>
+<li class="ix-row" data-c="pack" data-img="../img/ph_cafetera.webp" data-alt=""><button type="button"><span class="ix-t">Cafetera <i>Surjet</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="../img/ph_cafetera.webp" alt="" loading="lazy"><p class="ix-w">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</p></div></li>
+<li class="ix-row" data-c="pack" data-img="../img/ph_jarras.webp" data-alt=""><button type="button"><span class="ix-t">Jarras <i>Baza</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="../img/ph_jarras.webp" alt="" loading="lazy"><p class="ix-w">La capacidad, el dato más consultado, va en un sello que se lee de lejos.</p></div></li>
+<li class="ix-row" data-c="pack" data-img="../img/sw_box.webp" data-alt=""><button type="button"><span class="ix-t">Sandwichera <i>6 en 1</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="../img/sw_box.webp" alt="" loading="lazy"><p class="ix-w">Seis funciones resumidas en una sola franja de datos.</p></div></li>
+<li class="ix-row" data-c="id" data-img="../img/baza.webp" data-alt=""><button type="button"><span class="ix-t">Dirección de arte <i>Baza</i></span><span class="ix-k">Baza · Identidad</span></button><div class="ix-more"><img src="../img/baza.webp" alt="" loading="lazy"><p class="ix-w">Un hogar latinoamericano como escena fija: cambia el producto, no el clima de la marca.</p></div></li>
+<li class="ix-row ix-ext" data-c="id"><a href="https://www.behance.net/bereniseramirez" target="_blank" rel="noopener"><span class="ix-t">Box <i>Build</i></span><span class="ix-k">Identidad · Behance <span aria-hidden="true">↗</span></span></a></li>
+<li class="ix-row" data-c="ed" data-img="../img/proyecto-final-de-carrera.webp" data-alt=""><button type="button"><span class="ix-t">Señalética <i>hospitalaria</i></span><span class="ix-k">Editorial · Info</span></button><div class="ix-more"><img src="../img/proyecto-final-de-carrera.webp" alt="" loading="lazy"><p class="ix-w">Un sistema de orientación pensado para leerse de lejos y con apuro.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/san-valentin.webp" data-alt=""><button type="button"><span class="ix-t">Flores <i>de San Valentín</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="../img/san-valentin.webp" alt="" loading="lazy"><p class="ix-w">Composición simétrica con textura, para campaña y estampa.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/bat-digital-illustration.webp" data-alt=""><button type="button"><span class="ix-t">Murciélago <i>dulce</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="../img/bat-digital-illustration.webp" alt="" loading="lazy"><p class="ix-w">Personaje entre frutillas, dibujado para merch y redes.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/hell-is-a-place.webp" data-alt=""><button type="button"><span class="ix-t">Hell is <i>a place</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="../img/hell-is-a-place.webp" alt="" loading="lazy"><p class="ix-w">Gato con fuego y rayos, en paleta reducida y grano.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/weed-ilustration.webp" data-alt=""><button type="button"><span class="ix-t">What <i>problem</i></span><span class="ix-k">Ilustración · Editorial</span></button><div class="ix-more"><img src="../img/weed-ilustration.webp" alt="" loading="lazy"><p class="ix-w">Serie de viñetas ilustradas con tipografía dibujada.</p></div></li>
+<li class="ix-row" data-c="il" data-img="../img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" data-alt=""><button type="button"><span class="ix-t">El <i>ritual</i></span><span class="ix-k">Motion</span></button><div class="ix-more"><img src="../img/el-ritual-ilustraci-n-animaci-n-frame-by.webp" alt="" loading="lazy"><p class="ix-w">Animación cuadro a cuadro, con luz y atmósfera.</p></div></li>
+ </ol>
 </div>
 </section>
 <section class="cta-band paper"><p class="disp">¿tu marca <i>es la próxima?</i></p><a class="pill" href="../contacto/">Contanos tu proyecto <span>→</span></a></section>
@@ -533,7 +578,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%6)*90+'ms';io.observe(el)});
 </script>
 <script>
-document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.grid .mount').forEach(m=>m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f))});
 const q=new URLSearchParams(location.search).get('f');if(q){const b=document.querySelector('.flt button[data-f="'+q+'"]');b&&b.click()}
 </script>
 <script>
@@ -563,6 +607,32 @@ function show(i){if(open[i]){front(open[i]);return}
  if(mob())w.scrollIntoView({behavior:'smooth',block:'nearest'});}
 document.querySelectorAll('.ic').forEach(b=>b.addEventListener('click',()=>show(b.dataset.i)));
 show('0');})();
+</script>
+<script>
+(()=>{const ix=document.querySelectorAll('.ix');if(!ix.length)return;
+const big=()=>matchMedia('(min-width:901px)').matches;
+let lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+lb.innerHTML='<button class="lb-x" type="button" aria-label="Cerrar">×</button><div class="lb-img"><img alt=""></div><div class="lb-txt"><span class="caps"></span><h3></h3><p></p><div class="lb-nav"><button type="button" class="lb-p" aria-label="Anterior">←</button><button type="button" class="lb-n" aria-label="Siguiente">→</button></div></div>';
+document.body.appendChild(lb);let cur=null,list=[];
+function fill(li){cur=li;const im=lb.querySelector('.lb-img img');im.src=li.dataset.img;im.alt=li.dataset.alt||'';
+ lb.querySelector('.caps').innerHTML=li.querySelector('.ix-k').innerHTML;lb.querySelector('h3').innerHTML=li.querySelector('.ix-t').innerHTML;lb.querySelector('p').innerHTML=li.querySelector('.ix-w').innerHTML}
+function open(li){list=[...li.closest('.ix-list').querySelectorAll('.ix-row[data-img]:not(.hide)')];fill(li);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
+function close(){lb.classList.remove('on');document.documentElement.style.overflow='';cur&&cur.querySelector('button').focus()}
+function step(d){const i=list.indexOf(cur);fill(list[(i+d+list.length)%list.length])}
+lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-p').onclick=()=>step(-1);lb.querySelector('.lb-n').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+ix.forEach(box=>{const img=box.querySelector('.ix-frame img'),vw=box.querySelector('.ix-vw');
+ function show(li){if(!li||!li.dataset.img||li.classList.contains('on'))return;box.querySelectorAll('.ix-row').forEach(r=>r.classList.toggle('on',r===li));
+  img.classList.remove('on');const n=new Image();n.onload=()=>{img.src=li.dataset.img;img.alt='';requestAnimationFrame(()=>img.classList.add('on'))};n.src=li.dataset.img;vw.innerHTML=li.querySelector('.ix-w').innerHTML}
+ box.querySelectorAll('.ix-row[data-img]').forEach(li=>{const b=li.querySelector('button');
+  li.addEventListener('mouseenter',()=>show(li));b.addEventListener('focus',()=>show(li));
+  b.addEventListener('click',()=>{if(big())open(li);else li.classList.toggle('open')})});
+ box.filter=()=>show(box.querySelector('.ix-row[data-img]:not(.hide)'));
+ show(box.querySelector('.ix-row[data-img]'))});
+document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+ document.querySelectorAll('.ix-row').forEach(m=>m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f));ix.forEach(x=>{x.querySelectorAll('.ix-row').forEach(r=>r.classList.remove('on'));x.filter&&x.filter()})});
+})();
 </script>
 <script src="../i18n.js"></script>
 </body>
