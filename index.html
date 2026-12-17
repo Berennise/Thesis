@@ -91,6 +91,10 @@ header nav a:hover::after{transform:none}
 
 .boxes{grid-column:7/13;grid-row:1;align-self:end;justify-self:end;width:min(100%,760px);z-index:3;margin:0 -2vw -3vw 0}
 @media(max-width:900px){.boxes{width:100%;margin:-30px 0 0}}
+.photo{grid-column:7/13;grid-row:1;align-self:center;z-index:3;background:var(--cream);padding:clamp(10px,1vw,16px);transform:rotate(3deg) translateY(3vw);margin-right:-1vw}
+.photo img{width:100%;aspect-ratio:1728/1326;object-fit:cover}
+.stripes{transform:rotate(-4deg) translate(-3vw,-2vw)!important}
+@media(max-width:900px){.photo{transform:rotate(2deg);margin:0 0 20px}}
 /* ---------- section scaffolding ---------- */
 section{position:relative;padding:clamp(70px,9vw,150px) var(--pad)}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-bottom:clamp(36px,4vw,64px);align-items:end}
@@ -271,6 +275,7 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
 <section class="hero" style="padding-top:clamp(10px,2vw,30px)">
  <span class="tag t1 caps paper sheet deal" style="--r:-8deg">Agenda 2027 abierta</span>
  <div class="stripes paper sheet deal" style="--r:5deg"></div>
+ <figure class="photo sheet deal" style="--r:3deg"><img src="img/p_hero.webp" alt="Cajas de la línea de cocina Baza fotografiadas sobre papeles de color"></figure>
  <div class="arch paper sheet deal" style="--r:-2deg">
   <span class="caps">Estudio de diseño gráfico · Argentina</span>
   <h1 class="logo-h"><img src="img/logo-burdeos.svg" alt="the SIS"></h1>
@@ -278,7 +283,7 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
   <p class="lead" style="margin-top:22px">Dos diseñadoras gráficas que <b>resuelven identidad y packaging</b> para que tu marca gane los segundos en los que alguien decide comprar.</p>
   <div class="btns"><a class="pill" href="#contacto">Contanos tu proyecto <span>→</span></a><a class="pill ghost" href="#trabajos">Ver trabajos</a></div>
  </div>
- <img class="boxes deal" src="img/r_boxes.webp" alt="Cajas de la línea de cocina Baza: cafetera Surjet, jarra eléctrica y yogurtera Yoba, render 3D">
+ 
  </section>
 
 <!-- SERVICES -->
@@ -311,10 +316,10 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
  <div class="shead"><span class="caps">Trabajos elegidos</span><h2 class="disp">lo que <i>salió</i> del estudio</h2><p>Mostramos trabajo terminado y en uso. Cada pieza conserva su formato: nada se recorta para entrar en la grilla.</p></div>
  <div class="works">
   <figure class="mount m1 sheet paper deal" style="--r:-1.2deg"><div class="ph full" style="--ar:1/1"><img src="img/ph_cafetera.webp" alt="Cafetera Surjet en uso" loading="lazy"></div><figcaption><b>Cafetera <i>Surjet</i></b><span class="caps">Baza · 2025</span></figcaption></figure>
-  <figure class="mount m2 sheet paper deal" style="--r:1.5deg"><div class="ph prod" style="--ar:3/4"><img src="img/r_jarra.webp" alt="Caja de la jarra eléctrica" loading="lazy"></div><figcaption><b>Jarra <i>eléctrica</i></b><span class="caps">Packaging</span></figcaption></figure>
+  <figure class="mount m2 sheet paper deal" style="--r:1.5deg"><div class="ph full" style="--ar:10/9"><img src="img/p_jarra.webp" alt="Caja de la jarra eléctrica" loading="lazy"></div><figcaption><b>Jarra <i>eléctrica</i></b><span class="caps">Packaging</span></figcaption></figure>
   <figure class="mount m3 sheet paper deal" style="--r:-.8deg"><div class="ph prod" style="--ar:4/5"><img src="img/sw_box.webp" alt="Caja de la sandwichera 6 en 1" loading="lazy"></div><figcaption><b>Sandwichera <i>6 en 1</i></b><span class="caps">Packaging</span></figcaption></figure>
   <figure class="mount m4 sheet paper deal" style="--r:1deg"><div class="ph full" style="--ar:808/632"><img src="img/san-valentin.webp" alt="Ilustración floral de San Valentín" loading="lazy"></div><figcaption><b>Flores <i>de San Valentín</i></b><span class="caps">Ilustración</span></figcaption></figure>
-  <figure class="mount m5 sheet paper deal" style="--r:-1.4deg"><div class="ph prod" style="--ar:5/4"><img src="img/r_yoba.webp" alt="Caja de la yogurtera Yoba" loading="lazy"></div><figcaption><b>Yogurtera <i>Yoba</i></b><span class="caps">Packaging</span></figcaption></figure>
+  <figure class="mount m5 sheet paper deal" style="--r:-1.4deg"><div class="ph full" style="--ar:10/9"><img src="img/p_yoba.webp" alt="Caja de la yogurtera Yoba" loading="lazy"></div><figcaption><b>Yogurtera <i>Yoba</i></b><span class="caps">Packaging</span></figcaption></figure>
   <figure class="mount m6 sheet paper deal" style="--r:2deg"><div class="ph full" style="--ar:808/632"><img src="img/bat-digital-illustration.webp" alt="Ilustración de murciélago entre frutillas" loading="lazy"></div><figcaption><b>Murciélago <i>dulce</i></b><span class="caps">Ilustración</span></figcaption></figure>
  </div>
  <div class="more"><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
