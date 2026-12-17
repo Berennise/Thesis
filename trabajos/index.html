@@ -284,6 +284,16 @@ footer{background:var(--red)!important}
 .shead p::before{content:"";position:absolute;left:0;top:0;width:56px;height:7px;background:currentColor;opacity:.85}
 .stamps-band .shead .caps{color:var(--cream)!important}
 @media(max-width:900px){.shead h2{grid-column:1/-1!important}.shead p{grid-column:1/-1!important;grid-row:3!important;margin-top:20px;max-width:none}}
+
+/* no widows anywhere; the text box sits on the title's baseline, hung from the same rule */
+p,li,figcaption,h2,h3,h4{text-wrap:pretty}
+.shead{align-items:end!important}
+.shead p{grid-column:9/13!important;justify-self:end;width:100%;max-width:36ch;margin-bottom:.55em!important;padding-top:16px!important;border-top:1.2px solid currentColor;text-align:justify;text-align-last:left}
+.shead p::before{display:none!important}
+
+/* no decorative dashes */
+.arch .rule,.ls-bar,.ls-rule,.shead p::before{display:none!important}
+.shead p{border-top:0!important;padding-top:0!important}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
@@ -374,6 +384,9 @@ document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%
 <script>
 document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.grid .mount').forEach(m=>m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f))});
 const q=new URLSearchParams(location.search).get('f');if(q){const b=document.querySelector('.flt button[data-f="'+q+'"]');b&&b.click()}
+</script>
+<script>
+document.querySelectorAll('p,figcaption b,.shead h2,.cap h3,.stamp h3,.card h3').forEach(el=>{const w=el.lastChild;if(w&&w.nodeType===3){w.textContent=w.textContent.replace(/\s+(\S+)\s*$/,'\u00a0$1')}});
 </script>
 </body>
 </html>

@@ -310,6 +310,16 @@ footer{background:var(--red)!important}
 .shead p::before{content:"";position:absolute;left:0;top:0;width:56px;height:7px;background:currentColor;opacity:.85}
 .stamps-band .shead .caps{color:var(--cream)!important}
 @media(max-width:900px){.shead h2{grid-column:1/-1!important}.shead p{grid-column:1/-1!important;grid-row:3!important;margin-top:20px;max-width:none}}
+
+/* no widows anywhere; the text box sits on the title's baseline, hung from the same rule */
+p,li,figcaption,h2,h3,h4{text-wrap:pretty}
+.shead{align-items:end!important}
+.shead p{grid-column:9/13!important;justify-self:end;width:100%;max-width:36ch;margin-bottom:.55em!important;padding-top:16px!important;border-top:1.2px solid currentColor;text-align:justify;text-align-last:left}
+.shead p::before{display:none!important}
+
+/* no decorative dashes */
+.arch .rule,.ls-bar,.ls-rule,.shead p::before{display:none!important}
+.shead p{border-top:0!important;padding-top:0!important}
 </style>
 </head>
 <body>
@@ -339,7 +349,7 @@ footer{background:var(--red)!important}
  <div class="arch paper sheet deal" style="--r:-2deg">
   <span class="caps">Estudio de diseño gráfico · Argentina</span>
   <h1 class="logo-h"><img src="img/logo-burdeos.svg" alt="the SIS"></h1>
-  <div class="rule"></div>
+  
   <p class="lead" style="margin-top:22px">Somos un estudio de <b>identidad y packaging</b>. Cuidamos cada detalle para que tu marca se entienda, se recuerde y se elija.</p>
   <div class="btns"><a class="pill" href="#contacto">Contanos tu historia <span>→</span></a><a class="pill ghost" href="trabajos/">Ver trabajos</a></div>
  </div>
@@ -351,7 +361,7 @@ footer{background:var(--red)!important}
 <section class="lamp-s paper" id="ideas" aria-label="Donde empiezan las ideas">
  <div class="ls-top"><span class="ls-l">Donde empiezan<br>las ideas</span><nav class="ls-r"><span>Escuchamos</span><span>Dibujamos</span><span>Diseñamos</span><span>Entregamos</span></nav></div>
  <div class="ls-txt"><p class="ls-h disp">acá empiezan <i>las ideas.</i></p></div>
- <div class="ls-note"><span class="ls-bar"></span><p>Toda marca empieza a oscuras: una intuición, una charla, algo que todavía no tiene forma. Nuestro trabajo es encender la luz justa para que se vea.</p><span class="ls-sig">the SIS</span></div>
+ <div class="ls-note"><p>Toda marca empieza a oscuras: una intuición, una charla, algo que todavía no tiene forma. Nuestro trabajo es encender la luz justa para que se vea.</p><span class="ls-sig">the SIS</span></div>
  <svg class="ls-art" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A" stop-opacity="1"/><stop offset=".5" stop-color="#F6A23B" stop-opacity=".75"/><stop offset="1" stop-color="#F0642D" stop-opacity="0"/></linearGradient>
@@ -500,6 +510,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%6)*90+'ms';io.observe(el)});
+</script>
+<script>
+document.querySelectorAll('p,figcaption b,.shead h2,.cap h3,.stamp h3,.card h3').forEach(el=>{const w=el.lastChild;if(w&&w.nodeType===3){w.textContent=w.textContent.replace(/\s+(\S+)\s*$/,'\u00a0$1')}});
 </script>
 </body>
 </html>
