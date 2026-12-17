@@ -375,6 +375,12 @@ footer .big i{display:block;margin-top:.1em;white-space:nowrap}
 h2,h3{text-wrap:balance}
 footer .big span{display:block;white-space:nowrap}
 @media(max-width:700px){footer .big{font-size:9.4vw!important}}
+.letter{border-radius:6px!important}
+.letter .lt{margin:16px 0 28px!important}
+.works .m7,.works .m8,.works .m9{width:calc((100% - 2*clamp(18px,2vw,32px))*var(--w))}
+.works .m7{--w:.2085}.works .m8{--w:.5664}.works .m9{--w:.2251}
+.works .m7 .ph{aspect-ratio:1177/1800!important}.works .m8 .ph{aspect-ratio:1800/1013!important}.works .m9 .ph{aspect-ratio:1273/1800!important}
+.works .ph.full img{object-fit:contain}
 </style>
 </head>
 <body>
@@ -482,6 +488,10 @@ footer .big span{display:block;white-space:nowrap}
   <figure class="mount m3 sheet paper deal" style="--r:-.8deg"><div class="ph prod" style="--ar:4/5"><img src="img/sw_box.webp" alt="Caja de la sandwichera 6 en 1" loading="lazy"></div><figcaption><b>Sandwichera <i>6 en 1</i></b><span class="caps">Packaging</span></figcaption></figure>
   <figure class="mount m4 sheet paper deal" style="--r:1deg"><div class="ph full" style="--ar:808/632"><img src="img/san-valentin.webp" alt="Ilustración floral de San Valentín" loading="lazy"></div><figcaption><b>Flores <i>de San Valentín</i></b><span class="caps">Ilustración</span></figcaption></figure>
   <figure class="mount m6 sheet paper deal" style="--r:2deg"><div class="ph full" style="--ar:808/632"><img src="img/bat-digital-illustration.webp" alt="Ilustración de murciélago entre frutillas" loading="lazy"></div><figcaption><b>Murciélago <i>dulce</i></b><span class="caps">Ilustración</span></figcaption></figure>
+<figure class="mount m7 deal"><div class="ph full" style="--ar:1177/1800"><img src="img/rec_sw.webp" alt="Tapa ilustrada del recetario de la sandwichera 6 en 1" loading="lazy"></div><figcaption><b>Recetario <i>Sandwichera</i></b><span class="caps">Editorial</span></figcaption></figure>
+<figure class="mount m8 deal"><div class="ph full" style="--ar:1800/1013"><img src="img/apoteca.webp" alt="Tarjeta de Apoteca Casa Cultural" loading="lazy"></div><figcaption><b>Apoteca <i>Casa Cultural</i></b><span class="caps">Identidad</span></figcaption></figure>
+<figure class="mount m9 deal"><div class="ph full" style="--ar:1273/1800"><img src="img/frozy.webp" alt="Tapa del recetario Frozy Touch" loading="lazy"></div><figcaption><b>Recetario <i>Frozy</i></b><span class="caps">Editorial</span></figcaption></figure>
+
  </div>
  <div class="more"><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
 </section>
@@ -543,7 +553,7 @@ footer .big span{display:block;white-space:nowrap}
    <p class="lb">Cómo se llama tu marca, en qué momento está y qué soñás para ella. Con eso llegamos a la primera charla sabiendo quién sos.</p>
    <a class="pill" href="contacto/">Empezar el cuestionario <span>→</span></a>
   </div>
-  <div class="env-front paper"><span class="addr caps">thesis.studiodg@gmail.com · Argentina, para toda Latinoamérica</span></div>
+  <div class="env-front paper"><span class="addr caps">thesis.studiodg@gmail.com · Desde Argentina, para todo el mundo</span></div>
   <span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#grain)"><path d="M50 6c7 0 9 6 15 8s12-2 16 3 1 11 4 16 9 7 9 13-6 9-8 15 2 12-3 16-11 1-16 4-7 9-14 9-9-6-15-8-12 2-16-3-1-11-4-16-9-7-9-13 6-9 8-15-2-12 3-16 11-1 16-4 8-9 14-9z" fill="url(#gFuch)"/><path d="M50 30c1.4 12 6 16.6 20 20-14 3.4-18.6 8-20 20-1.4-12-6-16.6-20-20 14-3.4 18.6-8 20-20z" fill="#FAD2E1"/></g></svg></span>
  </div>
 </section>
@@ -551,7 +561,7 @@ footer .big span{display:block;white-space:nowrap}
 
 <footer class="paper">
  <p class="big"><span>acá, las ideas</span><span>se transforman</span><i>en diseño.</i></p>
- <div class="row"><img src="img/thesis-logo.svg" alt="the SIS"><span class="caps">Desde Argentina, para toda Latinoamérica</span><a class="caps" href="mailto:thesis.studiodg@gmail.com">thesis.studiodg@gmail.com</a><span class="caps">© 2026</span></div>
+ <div class="row"><img src="img/thesis-logo.svg" alt="the SIS"><span class="caps">Desde Argentina, para todo el mundo</span><a class="caps" href="mailto:thesis.studiodg@gmail.com">thesis.studiodg@gmail.com</a><span class="caps">© 2026</span></div>
 </footer>
 
 <script>
@@ -569,5 +579,6 @@ document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%
 <script>
 document.querySelectorAll('p,figcaption b,.shead h2,.cap h3,.stamp h3,.card h3').forEach(el=>{const w=el.lastChild;if(w&&w.nodeType===3){w.textContent=w.textContent.replace(/\s+(\S+)\s*$/,'\u00a0$1')}});
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

@@ -153,8 +153,8 @@ h1,h2{text-wrap:balance}
 body{background:#F3EBDD}
 main{display:block;min-height:100vh;padding:120px clamp(16px,4vw,56px) 80px}
 footer{position:static}
-.env{position:relative;max-width:900px;margin:0 auto}
-.letter{position:relative;z-index:2;width:90%;max-width:none;margin:0 auto calc(var(--tuck)*-1);--tuck:clamp(70px,8vw,100px);background:#FBF5EA;border-radius:min(300px,40vw) min(300px,40vw) 10px 10px/150px 150px 10px 10px;padding:clamp(96px,10vw,130px) clamp(22px,6vw,72px) calc(var(--tuck) + 60px);box-shadow:0 1px 0 rgba(94,26,36,.08),0 30px 50px -40px rgba(94,26,36,.5);transform-origin:50% 100%;transition:transform 1s var(--ease)}
+.env{position:relative;width:100%;max-width:900px;margin:0 auto}
+.letter{position:relative;z-index:2;width:90%;max-width:none;margin:0 auto calc(var(--tuck)*-1);--tuck:clamp(70px,8vw,100px);background:#FBF5EA;border-radius:6px;padding:clamp(64px,7vw,96px) clamp(22px,6vw,72px) calc(var(--tuck) + 60px);box-shadow:0 1px 0 rgba(94,26,36,.08),0 30px 50px -40px rgba(94,26,36,.5);transform-origin:50% 100%;transition:transform 1s var(--ease)}
 .letter>*{transition:opacity .4s}
 .box{position:relative;height:clamp(190px,26vw,280px)}
 .box>*{position:absolute}
@@ -175,7 +175,17 @@ footer{position:static}
 .env.s3 .seal{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}
 .env.s4 .done2{opacity:1;transform:none;pointer-events:auto}
 .env.s1~*{}
-@media(max-width:720px){.letter{width:100%;border-radius:200px 200px 10px 10px/110px 110px 10px 10px}.addr{font-size:9px!important}.seal{top:50%;width:58px}}
+@media(max-width:720px){.letter{width:100%;border-radius:6px}.addr{font-size:9px!important}.seal{top:50%;width:58px}}
+
+/* papel estampilla sobre rosa */
+body{background:#F5C6DA!important}
+.letter{border-radius:0!important;--r:8px;--g:24px;
+ -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - var(--g)) calc(100% - var(--g)) no-repeat,radial-gradient(circle at center,#000 var(--r),#0000 calc(var(--r) + .6px)) 0 0/var(--g) var(--g) round;
+ mask:linear-gradient(#000 0 0) center/calc(100% - var(--g)) calc(100% - var(--g)) no-repeat,radial-gradient(circle at center,#000 var(--r),#0000 calc(var(--r) + .6px)) 0 0/var(--g) var(--g) round;
+ box-shadow:none!important}
+.env{filter:drop-shadow(0 18px 24px rgba(120,20,50,.16))}
+.lstar{position:absolute;top:clamp(36px,5vw,56px);right:clamp(36px,5vw,64px);width:clamp(34px,4vw,48px);height:auto;transform:rotate(12deg)}
+.flap{background-color:#FBE3EC!important}
 </style>
 </head>
 <body>
@@ -198,6 +208,7 @@ footer{position:static}
 <main>
 <div class="env" id="env">
 <form class="stage letter" id="f" novalidate autocomplete="on">
+ <svg class="lstar" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#grain)"><path d="M50 4c3 26 10 38 46 46-36 8-43 20-46 46-3-26-10-38-46-46 36-8 43-20 46-46z" fill="#E7B43C"/></g></svg>
  <span class="cf a"></span><span class="cf b"></span>
 
  <!-- 0 intro -->
@@ -220,7 +231,7 @@ footer{position:static}
  <section class="q" data-i="2" data-req="pais">
   <div class="num"><span class="it">2</span><span class="lab">Desde dónde</span></div>
   <h2>¿desde dónde nos escribís, <span class="nm">vos</span>?</h2>
-  <p class="hint">Trabajamos a distancia con toda Latinoamérica. Nos sirve para coordinar horarios y moneda.</p>
+  <p class="hint">Trabajamos a distancia con marcas de todo el mundo. Nos sirve para coordinar horarios y moneda.</p>
   <div class="row2">
    <div class="field"><label class="lab" for="pais">País</label>
     <select name="País" id="pais">
@@ -335,8 +346,8 @@ footer{position:static}
 
  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 </form>
-<div class="box" aria-hidden="true"><div class="eback"></div><div class="flap"></div><div class="front"><span class="lab addr">thesis.studiodg@gmail.com · Argentina, para toda Latinoamérica</span></div><span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#grain)"><path d="M50 6c7 0 9 6 15 8s12-2 16 3 1 11 4 16 9 7 9 13-6 9-8 15 2 12-3 16-11 1-16 4-7 9-14 9-9-6-15-8-12 2-16-3-1-11-4-16-9-7-9-13 6-9 8-15-2-12 3-16 11-1 16-4 8-9 14-9z" fill="url(#gFuch)"/><path d="M50 30c1.4 12 6 16.6 20 20-14 3.4-18.6 8-20 20-1.4-12-6-16.6-20-20 14-3.4 18.6-8 20-20z" fill="#FAD2E1"/></g></svg></span></div>
-<div class="done2" aria-live="polite"><p class="lab">Ya va en camino</p><h2>¡enviado!</h2><p id="thx">Gracias por contarnos de tu marca. Te escribimos en 48 horas.</p><a class="btn" href="../">Volver a la web <i>→</i></a></div>
+<div class="box" aria-hidden="true"><div class="eback"></div><div class="flap"></div><div class="front"><span class="lab addr">thesis.studiodg@gmail.com · Desde Argentina, para todo el mundo</span></div><span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#grain)"><path d="M50 6c7 0 9 6 15 8s12-2 16 3 1 11 4 16 9 7 9 13-6 9-8 15 2 12-3 16-11 1-16 4-7 9-14 9-9-6-15-8-12 2-16-3-1-11-4-16-9-7-9-13 6-9 8-15-2-12 3-16 11-1 16-4 8-9 14-9z" fill="url(#gFuch)"/><path d="M50 30c1.4 12 6 16.6 20 20-14 3.4-18.6 8-20 20-1.4-12-6-16.6-20-20 14-3.4 18.6-8 20-20z" fill="#FAD2E1"/></g></svg></span></div>
+<div class="done2" aria-live="polite"><p class="lab">Ya va en camino</p><h2>¡enviado!</h2><p id="thx">Gracias por contarnos de tu marca. En 48 horas nos comunicamos con vos.</p><a class="btn" href="../">Volver a la web <i>→</i></a></div>
 </div>
 </main>
 
@@ -404,7 +415,7 @@ async function send(){
 /* la carta se pliega, entra al sobre y el sobre se cierra */
 function magic(nombre){
  const n=(nombre||'').trim().split(' ')[0];
- if(n)document.getElementById('thx').textContent='Gracias, '+n+'. Ya tenemos tu historia: te escribimos en 48 horas con preguntas e ideas.';
+ if(n)document.getElementById('thx').textContent='Gracias, '+n+'. Ya tenemos tu historia: en 48 horas nos comunicamos con vos.';
  prog.style.width='100%';
  const env=document.getElementById('env'),L=f,box=env.querySelector('.box');
  const bh=box.offsetHeight,lh=L.offsetHeight,tuck=parseFloat(getComputedStyle(L).marginBottom)*-1;
@@ -418,5 +429,6 @@ function magic(nombre){
 
 show(0);nav.hidden=true;
 </script>
+<script src="../i18n.js"></script>
 </body>
 </html>
