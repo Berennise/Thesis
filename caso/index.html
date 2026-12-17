@@ -614,6 +614,45 @@ footer .big span{display:block;white-space:nowrap}
 @media(max-width:760px){.wt-m{flex-direction:row;align-items:center;justify-content:space-between}.wt-row{grid-template-columns:1fr}}
 .ltab-im{background:#F4C7D5!important}.ltab-im{width:46px!important;height:46px!important}.ltab-im svg{width:84%;height:84%;overflow:visible}
 .ltab.on .ltab-im,.ltab:hover .ltab-im{background:#FBF5EA!important}
+
+/* overview: a hero photo and the system on notepad sheets */
+.ov{margin:clamp(30px,3vw,50px) 0 clamp(50px,6vw,90px)}
+.ov-hero{margin:0;border-radius:14px 14px 0 0;overflow:hidden;background:#1C3A30}
+.ov-hero img{display:block;width:100%;height:auto}
+.ov-pad{background:#3B1017;border-radius:0 0 14px 14px;padding:clamp(28px,3.4vw,56px) clamp(20px,3.4vw,56px) clamp(34px,4vw,64px)}
+.ov-lead{color:#FBF6EA;font:400 clamp(18px,1.6vw,24px)/1.3 "PF";margin:0 0 clamp(24px,2.6vw,40px)}
+.ov-lead i{color:#F7A9C6}
+.nbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.nb{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;background:#F7F4EE;border-radius:4px 4px 18px 18px;padding:34px 18px 16px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.nb::before{content:"";position:absolute;left:14px;right:14px;top:-7px;height:16px;background:repeating-linear-gradient(90deg,#F7F4EE 0 6px,transparent 6px 13px);-webkit-mask:linear-gradient(#000 0 0);}
+.nb::after{content:"";position:absolute;left:14px;right:14px;top:12px;height:5px;background:repeating-linear-gradient(90deg,#3B1017 0 6px,transparent 6px 13px);border-radius:2px}
+.nb:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 26px 40px -26px rgba(0,0,0,.6)}
+.nb:focus-visible{outline:2px solid #F7A9C6;outline-offset:4px}
+.nb-m,.nb-f{display:flex;justify-content:space-between;gap:10px;font:600 9.5px/1.3 "IS";letter-spacing:.14em;text-transform:uppercase;color:#5E1A24}
+.nb-m{border-bottom:1px solid rgba(94,26,36,.25);padding-bottom:8px}
+.nb-f{border-top:1px solid rgba(94,26,36,.25);padding-top:8px;align-items:center}
+.nb-b{flex:1;display:grid;place-items:center;padding:12px 0;min-height:0}
+.nb-b img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.nb-w{width:78%;height:auto}
+.nb-logo .nb-b{grid-template-rows:auto auto;align-content:center;gap:12px}
+.nb-logo em{font:italic 400 22px/1 "PF";color:#D84517}
+.nb-dots{display:flex;gap:5px}.nb-dots i{width:14px;height:14px;border-radius:50%;display:block}
+.nb-pink .nb-b{background:#F4C7D5;border-radius:6px;margin:12px 0;padding:14px}
+.nb-sky .nb-b{background:#E3EEF6;border-radius:6px;margin:12px 0;padding:14px}
+.nb-photo{background:#1C3A30}.nb-photo::before{background:repeating-linear-gradient(90deg,#1C3A30 0 6px,transparent 6px 13px)}
+.nb-photo .nb-m,.nb-photo .nb-f{color:#F3EBDD;border-color:rgba(243,235,221,.3)}
+.nb-photo .nb-b img{border-radius:6px}
+@media(max-width:900px){.nbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nb{padding:30px 12px 12px}.nb-m,.nb-f{font-size:8.5px;letter-spacing:.08em}.nb-logo em{font-size:16px}}
+#ficha{scroll-margin-top:90px}
+
+.nb-b{position:relative}
+.nb-b img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain}
+.nb-pink .nb-b img,.nb-sky .nb-b img{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.nb-bands{position:absolute;inset:12px 0;display:flex;flex-direction:column;border-radius:6px;overflow:hidden}
+.nb-bands i{flex:1;display:flex;justify-content:space-between;align-items:flex-end;padding:0 10px 6px;font-style:normal}
+.nb-bands b{font:600 11px/1 "IS"}.nb-bands span{font:400 10px/1 "IS";opacity:.85}
+@media(max-width:640px){.nbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:10px 4px 14px;margin:0 -8px}.nb{flex:0 0 74%;scroll-snap-align:center}.nb-m span:last-child{display:none}.nb-m,.nb-f{font-size:9.5px!important}}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
@@ -663,8 +702,12 @@ footer .big span{display:block;white-space:nowrap}
 
 <main>
 <section class="case" id="caso">
- <div class="shead"><span class="caps">Un caso de punta a punta</span><h1 class="disp" style="font-size:clamp(40px,5vw,80px);font-weight:700;color:var(--red);line-height:1;margin:0">un producto, <i style="font-weight:400;color:#E0679A;white-space:nowrap">todo el sistema</i></h1><p>Con Baza acompañamos cada etapa de la Frozy Touch, del color del producto a la receta. Elegí una etapa y mirá qué hicimos en cada una.</p></div>
- <div class="lbl" aria-live="polite">
+ <div class="shead"><span class="caps">Un caso de punta a punta</span><h1 class="disp" style="font-size:clamp(40px,5vw,80px);font-weight:700;color:var(--red);line-height:1;margin:0">un producto, <i style="font-weight:400;color:#E0679A;white-space:nowrap">todo el sistema</i></h1><p>Con Baza acompañamos cada etapa de la Frozy Touch, del color del producto a la receta. Primero, el sistema completo; después, cada etapa en detalle.</p></div>
+<div class="ov">
+ <figure class="ov-hero"><img src="../img/fz_foto.webp" alt="Máquina de helado Frozy Touch rosa en una cocina con helados y granizados"></figure>
+ <div class="ov-pad"><p class="ov-lead">Todo el sistema de un vistazo. <i>Tocá una hoja</i> para ver qué hicimos en esa etapa.</p><div class="nbs"><button type="button" class="nb nb-logo" data-tab="0" aria-label="Ver la marca"><span class="nb-m"><span>Marca</span><span>Frozy Touch</span></span><span class="nb-b"><svg viewBox="0 0 329 105" class="nb-w"><g fill="#0E0E0E"><path d="M93.52,53.44c-1.01-3.55-2.37-6.93-4.4-9.98-3.04-4.74-7.1-8.96-11.84-12.01v-1.35c0-16.57-13.19-30.1-29.6-30.1H0v33.15h11.33V11.5h36.36c5.07,0,9.64,2.11,12.94,5.49,5.020,5.150,5.320,11.380,5.330,13.100,0,1.050-.070,7.920-5.240,13.190-2.470,2.520-5.140,3.700-6.250,4.140-2.130.840-4.410,1.270-6.770,1.270H0v54.12h57.160c10.150,0,19.620-3.890,26.890-11.160,7.100-7.440,10.990-17.080,10.990-27.400,0-3.720-.510-7.270-1.520-10.820ZM81.85,74.58c-1.35,3.38-3.38,6.26-5.92,8.79-4.9,5.24-11.67,7.95-18.77,7.95H11.33v-31.12h36.36c7.95,0,15.39-3.04,20.97-8.79,2.37-2.37,4.23-5.07,5.58-7.95,6.09,5.07,9.64,12.51,9.640,20.800,0,3.550-.850,7.100-2.030,10.320Z"/><path d="M106.84,78.84c0-15.46,12.69-25.01,33.68-25.01,6.8,0,13.59.91,20.24,3.18-1.36-14.1-9.36-19.85-23.86-19.85-7.55,0-15.1,1.82-23.41,5.91v-11.06c7.85-4.09,16.76-5.91,25.52-5.91,23.71,0,36.25,11.52,36.25,36.07v40.01h-14.2v-12.73c-5.14,9.55-14.8,14.25-26.13,14.25-15.71,0-28.09-8.94-28.09-24.86ZM138.26,93.09c14.2,0,22.81-9.85,22.81-23.95v-1.21c-6.8-1.97-13.14-2.73-18.58-2.73-15.1,0-21.45,5.61-21.45,13.94,0,8.79,7.25,13.94,17.22,13.94Z"/><path d="M185.75,95.22l42.3-56.69h-42.3v-10.91h62.69v6.52l-43.66,57.15,43.81.15v10.76h-62.84v-6.97Z"/><path d="M260.13,78.84c0-15.46,12.69-25.01,33.68-25.01,6.8,0,13.59.91,20.24,3.18-1.36-14.1-9.36-19.85-23.86-19.85-7.55,0-15.1,1.82-23.41,5.91v-11.06c7.85-4.09,16.76-5.91,25.52-5.91,23.71,0,36.25,11.52,36.25,36.07v40.01h-14.2v-12.73c-5.14,9.550-14.8,14.250-26.130,14.250-15.710,0-28.090-8.940-28.090-24.860ZM291.55,93.09c14.2,0,22.81-9.85,22.81-23.95v-1.21c-6.8-1.97-13.14-2.73-18.58-2.73-15.1,0-21.45,5.61-21.45,13.94,0,8.79,7.25,13.94,17.22,13.94Z"/></g></svg><em>Frozy Touch</em></span><span class="nb-f"><span class="nb-dots"><i style="background:#D84517"></i><i style="background:#E0A929"></i><i style="background:#B9D6EE"></i><i style="background:#EF7EAB"></i><i style="background:#0E0E0E"></i></span></span></button><button type="button" class="nb nb-pink" data-tab="0" aria-label="Ver el producto"><span class="nb-m"><span>Producto</span><span>Frozy Touch</span></span><span class="nb-b"><img src="../img/fz_prod.webp" alt=""></span><span class="nb-f">Color de cuerpo y logo</span></button><button type="button" class="nb " data-tab="1" aria-label="Ver el packaging"><span class="nb-m"><span>Packaging</span><span>Frozy Touch</span></span><span class="nb-b"><img src="../img/fz_pack.webp" alt=""></span><span class="nb-f">Caja 490 × 225 × 484 mm</span></button><button type="button" class="nb " data-tab="2" aria-label="Ver el manual"><span class="nb-m"><span>Manual</span><span>Frozy Touch</span></span><span class="nb-b"><img src="../img/fz_man.webp" alt=""></span><span class="nb-f">A5 · 22 páginas</span></button><button type="button" class="nb nb-sky" data-tab="3" aria-label="Ver el recetario"><span class="nb-m"><span>Recetario</span><span>Frozy Touch</span></span><span class="nb-b"><img src="../img/frozy.webp" alt=""></span><span class="nb-f">A4 · 19 páginas</span></button><button type="button" class="nb nb-pal" data-tab="4" aria-label="Ver la fotografía"><span class="nb-m"><span>Color</span><span>Frozy Touch</span></span><span class="nb-b"><span class="nb-bands"><i style="background:#D84517"><b style="color:#FBF6EA">Terracota</b><span style="color:#FBF6EA">#D84517</span></i><i style="background:#1C3A30"><b style="color:#FBF6EA">Verde profundo</b><span style="color:#FBF6EA">#1C3A30</span></i><i style="background:#F6CFDB"><b style="color:#5E1A24">Rosa</b><span style="color:#5E1A24">#F6CFDB</span></i><i style="background:#B9D6EE"><b style="color:#5E1A24">Celeste</b><span style="color:#5E1A24">#B9D6EE</span></i><i style="background:#E0A929"><b style="color:#5E1A24">Mostaza</b><span style="color:#5E1A24">#E0A929</span></i></span></span><span class="nb-f">En el producto y en la escena</span></button></div></div>
+</div>
+ <div class="lbl" aria-live="polite" id="ficha">
   <div class="lbl-bar" aria-hidden="true"><i></i><i></i><i></i><span>bazalatam.com</span></div>
   <div class="lbl-body">
   <div class="lbl-top"><span>Baza</span><b>Frozy <i>Touch</i></b><span>BZMH-0004R</span></div>
@@ -750,6 +793,9 @@ document.querySelectorAll('.wt-row[data-img]').forEach(li=>li.querySelectorAll('
 document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.wt-row').forEach(m=>{m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f);m.classList.add('in')})});
 const q=new URLSearchParams(location.search).get('f');if(q){const b=document.querySelector('.flt button[data-f="'+q+'"]');b&&b.click()}
 })();
+</script>
+<script>
+document.querySelectorAll('.nb').forEach(n=>n.addEventListener('click',()=>{const t=document.querySelectorAll('.ltab')[+n.dataset.tab];t&&t.click();document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'})}));
 </script>
 <script src="../i18n.js"></script>
 </body>
