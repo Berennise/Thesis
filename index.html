@@ -145,10 +145,13 @@ section{position:relative;padding:clamp(70px,9vw,150px) var(--pad)}
 .clients{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
 .wave{grid-column:2/12;background:var(--pistachio);padding:clamp(48px,6vw,90px) clamp(24px,5vw,80px);text-align:center;transform:rotate(-1.5deg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cpath d='M0 18 Q25 0 50 18 T100 18 T150 18 T200 18 T250 18 T300 18 T350 18 T400 18 T450 18 T500 18 T550 18 T600 18 T650 18 T700 18 T750 18 T800 18 T850 18 T900 18 T950 18 T1000 18 V382 Q975 400 950 382 T900 382 T850 382 T800 382 T750 382 T700 382 T650 382 T600 382 T550 382 T500 382 T450 382 T400 382 T350 382 T300 382 T250 382 T200 382 T150 382 T100 382 T50 382 T0 382Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cpath d='M0 18 Q25 0 50 18 T100 18 T150 18 T200 18 T250 18 T300 18 T350 18 T400 18 T450 18 T500 18 T550 18 T600 18 T650 18 T700 18 T750 18 T800 18 T850 18 T900 18 T950 18 T1000 18 V382 Q975 400 950 382 T900 382 T850 382 T800 382 T750 382 T700 382 T650 382 T600 382 T550 382 T500 382 T450 382 T400 382 T350 382 T300 382 T250 382 T200 382 T150 382 T100 382 T50 382 T0 382Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .wave .caps{color:var(--red);margin-bottom:22px}
-.wave ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
-.wave li{font-family:"PF";font-weight:700;font-size:clamp(34px,4.4vw,76px);line-height:1.05;color:var(--burgundy);letter-spacing:-.02em}
+.wave ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;max-width:900px;margin:0 auto}
+.wave li{font-family:"PF";font-weight:700;font-size:clamp(20px,1.8vw,28px);line-height:1;letter-spacing:-.01em;color:var(--burgundy);background:var(--cream);padding:14px 24px 15px;border-radius:999px;box-shadow:0 1px 0 rgba(119,5,35,.12),0 8px 16px -10px rgba(119,5,35,.35);transition:transform .5s var(--ease)}
+.wave li:nth-child(3n+1){transform:rotate(-2deg)}.wave li:nth-child(3n+2){transform:rotate(1.5deg)}.wave li:nth-child(3n){transform:rotate(-.5deg)}
+.wave li:nth-child(4n+2){background:var(--peony)}.wave li:nth-child(4n+3){background:var(--red);color:var(--cream)}.wave li:nth-child(4n){background:var(--butter)}
+.wave li:hover{transform:rotate(0) translateY(-4px)}
 
-.wave li:not(:last-child)::after{content:"✦";font-family:"IS";font-style:normal;font-size:.32em;color:var(--fuchsia);vertical-align:.7em;margin:0 .45em}
+
 .wave p{max-width:46ch;margin:26px auto 0;color:var(--burgundy)}
 
 /* ---------- process: a row of arched cards ---------- */
@@ -202,8 +205,8 @@ section{position:relative;padding:clamp(70px,9vw,150px) var(--pad)}
 .letter .lb{max-width:44ch;margin:0 auto 22px}
 .env-front{position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--red);border-radius:0 0 10px 10px;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;z-index:4;filter:drop-shadow(0 -6px 10px rgba(94,3,27,.25))}
 .env-front .addr{color:var(--peony)}
-.seal{z-index:6;position:absolute;left:50%;top:71%;width:clamp(64px,6vw,90px);height:clamp(64px,6vw,90px);margin:calc(clamp(64px,6vw,90px)/-2) 0 0 calc(clamp(64px,6vw,90px)/-2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#EF4F8E,#B20F4C 70%);display:grid;place-items:center;box-shadow:0 4px 0 rgba(94,3,27,.25),inset 0 -4px 8px rgba(0,0,0,.18)}
-.seal svg{width:56%}
+.seal{z-index:6;position:absolute;left:50%;top:71%;width:clamp(70px,7vw,100px);height:clamp(70px,7vw,100px);transform:translate(-50%,-50%) rotate(-8deg);display:block}
+.seal svg{width:100%;height:100%;display:block}
 .env.deal .letter{transform:translateY(22%)}
 .env.deal.in .letter{transform:translateY(0)}
 .env:hover .letter{transform:translateY(-3%)}
@@ -368,7 +371,7 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
    <a class="pill" href="contacto/">Empezar el cuestionario <span>→</span></a>
   </div>
   <div class="env-front paper"><span class="addr caps">thesis.studiodg@gmail.com · Argentina, para toda Latinoamérica</span></div>
-  <span class="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C21 15 25 19 36 20 25 21 21 25 20 36 19 25 15 21 4 20 15 19 19 15 20 4Z" fill="#FAD2E1"/></svg></span>
+  <span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#grain)"><path d="M50 6c7 0 9 6 15 8s12-2 16 3 1 11 4 16 9 7 9 13-6 9-8 15 2 12-3 16-11 1-16 4-7 9-14 9-9-6-15-8-12 2-16-3-1-11-4-16-9-7-9-13 6-9 8-15-2-12 3-16 11-1 16-4 8-9 14-9z" fill="url(#gFuch)"/><path d="M50 30c1.4 12 6 16.6 20 20-14 3.4-18.6 8-20 20-1.4-12-6-16.6-20-20 14-3.4 18.6-8 20-20z" fill="#FAD2E1"/></g></svg></span>
  </div>
 </section>
 </main>
