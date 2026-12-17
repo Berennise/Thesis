@@ -283,6 +283,27 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
 .mount figcaption b i{font-style:normal!important;font-weight:700!important;color:inherit!important}
 .mount figcaption .caps{color:var(--burgundy)!important;border:1.2px solid rgba(119,5,35,.35);border-radius:999px;padding:7px 12px 6px;font-size:10px!important;letter-spacing:.14em}
 .m6 figcaption b,.m6 figcaption .caps{color:var(--cream)!important}.m6 figcaption .caps{border-color:rgba(251,246,234,.45)}
+
+/* headlines: one red, the accent word in rose — no burgundy/red clash */
+.shead h2,.post h2,.letter .lt,.ls-h,.cap h3,.stamp h3,.card h3,.wave li,.mount figcaption b{color:var(--red)!important}
+.shead h2 i,.letter .lt i,.ls-h i,.cap h3 i,.stamp h3 i,.post h2 i{color:#E0679A!important}
+.stamps-band .shead h2{color:var(--cream)!important}.stamps-band .shead h2 i{color:var(--peony)!important}
+.card.b h3{color:var(--cream)!important}
+.cap.dark h3{color:var(--cream)!important}.cap.dark h3 i{color:var(--peony)!important}
+.wave li:nth-child(4n+3){color:var(--cream)!important}
+.m6 figcaption b{color:var(--cream)!important}
+footer .big{color:var(--peony)!important}footer .big i{color:#F7A9C6!important}
+
+.manifest{max-width:900px;margin:clamp(80px,9vw,140px) auto 0;text-align:center}
+.mstar{width:34px;margin:0 auto 26px;display:block}
+.manifest .mq{font-family:"PF";font-weight:400;font-size:clamp(28px,2.8vw,46px);line-height:1.15;letter-spacing:-.01em;color:var(--red)}
+.manifest .mq i{color:#E0679A}
+.manifest .mb{max-width:56ch;margin:28px auto 0;font-size:clamp(16px,1.2vw,18px);line-height:1.6}
+
+/* no burgundy blocks: red and pink carry the colour */
+.card.b{background:var(--red)!important;color:var(--peony)!important}.card.b .caps{color:var(--butter)!important}
+footer{background:var(--red)!important}
+.m6{background:var(--peony)!important}.m6 figcaption b{color:var(--red)!important}.m6 figcaption .caps{color:var(--burgundy)!important;border-color:rgba(119,5,35,.35)!important}
 </style>
 </head>
 <body>
@@ -410,7 +431,7 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
 
 <!-- WHO -->
 <section id="estudio" style="padding-top:clamp(110px,11vw,180px)">
- <div class="shead"><span class="caps">Quiénes somos</span><h2 class="disp">dos diseñadoras, <i>una mirada</i></h2><p>Diseñamos sistemas y no piezas sueltas, porque una marca que se entiende se elige dos veces: la primera y la siguiente.</p></div>
+ <div class="shead"><span class="caps">Quiénes somos</span><h2 class="disp">dos diseñadoras, <i>una mirada</i></h2><p>Somos un estudio chico a propósito. Trabajamos juntas en cada proyecto, de la primera charla al último archivo, para que nada se pierda en el camino.</p></div>
  <div class="who">
   <article class="card a paper sheet deal" style="--r:-1.5deg"><svg class="sis2d" viewBox="0 0 220 270" aria-hidden="true"><g filter="url(#grain)">
  <path d="M58 168L28 204" stroke="url(#gRed)" stroke-width="15" stroke-linecap="round"/><circle cx="25" cy="208" r="12" fill="url(#gRed)"/>
@@ -425,6 +446,12 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
  <rect x="42" y="72" width="136" height="146" rx="38" fill="url(#gPink)"/>
  <ellipse cx="88" cy="136" rx="12" ry="15" fill="#FBF6EA"/><ellipse cx="132" cy="136" rx="12" ry="15" fill="#FBF6EA"/><ellipse cx="89" cy="138" rx="4" ry="8" fill="#5E031B"/><ellipse cx="133" cy="138" rx="4" ry="8" fill="#5E031B"/>
  <ellipse cx="74" cy="164" rx="9" ry="5.5" fill="#EF4F8E" opacity=".45"/><ellipse cx="146" cy="164" rx="9" ry="5.5" fill="#EF4F8E" opacity=".45"/></g></svg><h3>Florencia Short</h3><span class="caps">Diseñadora gráfica e ilustradora</span><p>Le gusta ilustrar y experimentar. Es buena creando marcas y los sistemas que las hacen crecer sin perder coherencia.</p></article>
+ </div>
+
+ <div class="manifest deal">
+  <svg class="mstar" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C21.4 14 26 18.6 37 20 26 21.4 21.4 26 20 37 18.6 26 14 21.4 3 20 14 18.6 18.6 14 20 3Z" fill="#E0679A"/></svg>
+  <p class="mq">Somos expertas en identidad y packaging, y nos obsesionan los detalles: <i>el color exacto en pantalla y en imprenta</i>, el orden en que se lee una caja, la palabra justa en una ficha.</p>
+  <p class="mb">Como somos dos, cada marca tiene nuestra atención completa. Quien escucha tu historia es quien la diseña, y la misma que te acompaña después de entregar. Diseñamos sistemas y no piezas sueltas, porque una marca que se entiende se elige dos veces: la primera y la siguiente.</p>
  </div>
 </section>
 

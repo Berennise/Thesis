@@ -259,6 +259,21 @@ footer .sis{position:absolute;right:var(--pad);top:-110px;width:clamp(180px,16vw
 .mount figcaption b i{font-style:normal!important;font-weight:700!important;color:inherit!important}
 .mount figcaption .caps{color:var(--burgundy)!important;border:1.2px solid rgba(119,5,35,.35);border-radius:999px;padding:7px 12px 6px;font-size:10px!important;letter-spacing:.14em}
 .m6 figcaption b,.m6 figcaption .caps{color:var(--cream)!important}.m6 figcaption .caps{border-color:rgba(251,246,234,.45)}
+
+/* headlines: one red, the accent word in rose — no burgundy/red clash */
+.shead h2,.post h2,.letter .lt,.ls-h,.cap h3,.stamp h3,.card h3,.wave li,.mount figcaption b{color:var(--red)!important}
+.shead h2 i,.letter .lt i,.ls-h i,.cap h3 i,.stamp h3 i,.post h2 i{color:#E0679A!important}
+.stamps-band .shead h2{color:var(--cream)!important}.stamps-band .shead h2 i{color:var(--peony)!important}
+.card.b h3{color:var(--cream)!important}
+.cap.dark h3{color:var(--cream)!important}.cap.dark h3 i{color:var(--peony)!important}
+.wave li:nth-child(4n+3){color:var(--cream)!important}
+.m6 figcaption b{color:var(--cream)!important}
+footer .big{color:var(--peony)!important}footer .big i{color:#F7A9C6!important}
+
+/* no burgundy blocks: red and pink carry the colour */
+.card.b{background:var(--red)!important;color:var(--peony)!important}.card.b .caps{color:var(--butter)!important}
+footer{background:var(--red)!important}
+.m6{background:var(--peony)!important}.m6 figcaption b{color:var(--red)!important}.m6 figcaption .caps{color:var(--burgundy)!important;border-color:rgba(119,5,35,.35)!important}
 </style>
 <style>
 .thead{padding-top:clamp(40px,5vw,80px)}
