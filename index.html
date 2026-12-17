@@ -348,6 +348,26 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 .m4{grid-column:1/7!important}.m6{grid-column:7/13!important}
 .paper.mount::after{display:none!important}
 .lamp-s{background:#CF0A2C!important;margin-bottom:-2px!important}.lamp-s .ls-art{height:calc(100% + 2px)}
+
+/* air: a title always sits further from its text than the text's own line spacing */
+:is(h3,h4)+:is(p,ul){margin-top:16px!important}
+.shead p{margin-top:24px!important}
+.shead .caps{margin-bottom:18px!important}
+.wave .caps{display:block;margin-bottom:46px!important}
+.wave p{margin-top:44px!important}
+.win-txt .caps{margin-bottom:14px!important}
+
+/* works: rows of equal height, every image whole, nothing left floating */
+.works{display:flex!important;flex-wrap:wrap;gap:clamp(48px,5vw,72px) clamp(18px,2vw,32px)!important}
+.works>.mount{flex:none;grid-column:auto!important}
+.works .m1,.works .m2,.works .m3{width:calc((100% - 2*clamp(18px,2vw,32px))*var(--w))}
+.works .m1{--w:.3401}.works .m2{--w:.3401}.works .m3{--w:.3198}
+.works .m4,.works .m6{width:calc((100% - clamp(18px,2vw,32px))/2)}
+.works .m2 .ph{aspect-ratio:1/1!important}
+.works .m3 .ph{aspect-ratio:944/1003!important}
+.works .m1 .ph{aspect-ratio:1/1!important}
+@media(max-width:760px){.works .mount{width:100%!important}}
+.stamp .val{display:none}
 </style>
 </head>
 <body>
