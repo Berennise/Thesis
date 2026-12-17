@@ -514,8 +514,139 @@ body{overflow-x:clip}
 .cinta a:hover,.cinta a:focus-visible{color:var(--burgundy);outline:none;text-decoration:underline;text-underline-offset:4px}
 .cinta span{color:var(--red);opacity:.6}
 @media(max-width:700px){.cinta{gap:8px;padding:11px 32px 12px}.cinta a{font-size:15px}}
-@media(max-width:900px){.lamp-s{aspect-ratio:auto!important;width:100%!important;min-height:0!important;height:640px!important;background:#F1E8D8!important}}
+@media(max-width:900px){.lamp-s{aspect-ratio:auto!important;width:100%!important;min-height:0!important;height:640px!important;background:#EFE6D6!important}}
 @media(max-width:900px){.ls-art{inset:auto!important;top:0!important;height:100%!important;width:auto!important;aspect-ratio:1000/625;left:calc(50% - 655px)!important;top:150px!important}.ls-top{padding-top:44px!important}}
+
+/* ===== works as an editorial table: client, name, why, and the piece in its own cell ===== */
+.wt{list-style:none;margin:0;padding:0;border-top:1.2px solid rgba(94,26,36,.25)}
+.wt-row{display:grid;grid-template-columns:minmax(120px,.55fr) minmax(0,2fr) minmax(200px,1fr);border-bottom:1.2px solid rgba(94,26,36,.25);opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease),background .4s}
+.wt-row.in{opacity:1;transform:none}
+.wt-row.hide{display:none}
+.wt-row>*{padding:clamp(20px,2vw,30px) clamp(16px,1.8vw,28px)}
+.wt-row>*+*{border-left:1.2px solid rgba(94,26,36,.18)}
+.wt-m{font:600 11px/1.3 "IS";letter-spacing:.14em;text-transform:uppercase;color:#9A6B72;padding-left:0!important}
+.wt-b{display:flex;flex-direction:column;align-items:flex-start}
+.wt-t{all:unset;cursor:pointer;font:700 clamp(26px,2.4vw,38px)/1.05 "PF";color:var(--red);letter-spacing:-.01em}
+.wt-t i{font-weight:400;color:#E0679A}
+.wt-t:focus-visible{outline:2px solid var(--burgundy);outline-offset:4px}
+.wt-w{font-size:14.5px;line-height:1.55;color:var(--burgundy);max-width:52ch;margin:16px 0 18px}
+.wt-k{margin-top:auto;font:600 10.5px/1 "IS";letter-spacing:.14em;text-transform:uppercase;color:var(--red);padding:7px 12px 6px;border-radius:99px;background:#E2E6C8;color:#4F5D2A}
+.wt-im{all:unset;cursor:pointer;display:block;padding:14px!important;padding-right:0!important}
+.wt-im img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#F3F3F3;padding:6%;box-sizing:border-box;transition:transform .6s var(--ease)}
+.wt-row:hover{background:rgba(251,245,234,.55)}
+.wt-row:hover .wt-im img{transform:scale(1.03)}
+.wt-ext{display:grid!important;place-items:center;background:#F3F3F3;margin:14px 0;font:italic 400 20px/1 "PF";color:var(--red);aspect-ratio:4/3;box-sizing:border-box}
+@media(max-width:760px){
+ .wt-row{grid-template-columns:1fr;}
+ .wt-row>*+*{border-left:0}
+ .wt-m{padding:18px 0 0!important}
+ .wt-b{padding:10px 0 6px!important}
+ .wt-im{padding:6px 0 22px!important;order:-1;grid-row:1}
+ .wt-ext{margin:10px 0 18px}
+}
+/* ===== case: a product label that tells every stage ===== */
+.case{padding-top:clamp(60px,7vw,110px)}
+.lbl{position:relative;background:#FBF5EA;border:1.5px solid var(--red);box-shadow:inset 0 0 0 6px #FBF5EA,inset 0 0 0 7.5px var(--red);padding:clamp(26px,3vw,44px) clamp(48px,5vw,84px) clamp(30px,3vw,46px)}
+.lbl-v{position:absolute;top:50%;font:600 10.5px/1 "IS";letter-spacing:.2em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.lv-l{left:clamp(16px,1.6vw,28px);transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;margin-left:6px}
+.lv-r{right:clamp(16px,1.6vw,28px);transform:translate(50%,-50%) rotate(90deg);margin-right:6px}
+.lbl-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;border-bottom:1.2px solid rgba(207,10,44,.35);padding-bottom:16px;margin-bottom:clamp(24px,2.6vw,40px)}
+.lbl-top span{font:600 11px/1 "IS";letter-spacing:.18em;text-transform:uppercase;color:#9A6B72}
+.lbl-top span:last-child{text-align:right}
+.lbl-top b{font:700 clamp(26px,2.4vw,38px)/1 "PF";color:var(--red);text-align:center}
+.lbl-top b i{font-weight:400;color:#E0679A}
+.lbl-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center}
+.lbl-k{font:600 10.5px/1 "IS";letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.lbl-l h3{font:700 clamp(26px,2.3vw,36px)/1.05 "PF";color:var(--red);margin:0 0 22px}
+.lbl-l h3 i{font-weight:400;color:#E0679A}
+.lbl-d{font-size:15px;line-height:1.55;color:var(--burgundy);text-align:justify;text-align-last:left;margin:0 0 20px}
+.lbl-li{list-style:none;margin:0;padding:0;border-top:1px solid rgba(94,26,36,.2)}
+.lbl-li li{font:500 13px/1.3 "IS";color:var(--burgundy);padding:10px 0;border-bottom:1px solid rgba(94,26,36,.2)}
+.lbl-c{display:flex;flex-direction:column;align-items:center}
+.lbl-o{position:relative;width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:#F4C7D5;display:grid;place-items:center;transition:border-radius .6s var(--ease),aspect-ratio .6s var(--ease),background .6s}
+.lbl-o img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;transition:opacity .35s,transform .6s var(--ease)}
+.lbl-o img.out{opacity:0;transform:translateY(10px) scale(.97)}
+.lbl-o.photo{border-radius:10px;aspect-ratio:16/10;background:transparent;width:100%}
+.lbl-o.photo img{inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.lbl-band{list-style:none;margin:0 0 14px;padding:0;display:none;gap:8px;width:100%}
+.lbl-band li{flex:1;height:16px;border-radius:3px}
+.lbl-band.on{display:flex}
+.lbl-r dl{margin:0 0 22px;border-top:1px solid rgba(94,26,36,.2)}
+.lbl-r dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(94,26,36,.2)}
+.lbl-r dt{font:400 12.5px/1.3 "IS";color:#9A6B72}
+.lbl-r dd{margin:0;font:600 13px/1.3 "IS";color:var(--burgundy);text-align:right}
+.lbl-sw{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lbl-sw li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center}
+.lbl-sw i{grid-row:1/3;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(94,26,36,.18)}
+.lbl-sw b{font:600 12.5px/1.2 "IS";color:var(--burgundy)}
+.lbl-sw span{font:400 11.5px/1.2 "IS";color:#9A6B72}
+.lbl-tabs{display:flex;justify-content:center;gap:clamp(8px,1.2vw,18px);margin-top:26px;flex-wrap:wrap}
+.lt{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;border:1.2px solid rgba(207,10,44,.4);font:600 12px/1 "IS";letter-spacing:.1em;text-transform:uppercase;color:var(--red);transition:background .3s,color .3s,border-color .3s}
+.lt-im{width:40px;height:40px;border-radius:50%;background:#F4C7D5;display:grid;place-items:center;overflow:hidden}
+.lt-im img{width:78%;height:78%;object-fit:contain}
+.lt.on,.lt:hover{background:var(--red);color:#FBF5EA;border-color:var(--red)}
+.lt:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
+@media(max-width:900px){
+ .lbl{padding:28px 22px 30px}.lbl-v{display:none}
+ .lbl-g{grid-template-columns:1fr}.lbl-c{order:-1}
+ .lbl-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+ .lt{flex:none}
+}
+
+/* eyebrows live in a calm flat capsule, so they belong to the title */
+.shead .caps,.wave .caps{display:inline-block!important;padding:8px 15px 7px!important;border-radius:99px!important;background:#E2E6C8!important;color:#4F5D2A!important;font-size:11px!important;letter-spacing:.15em!important}
+.stamps-band .shead .caps{background:rgba(251,239,221,.16)!important;color:#FBEFDD!important}
+.wave .caps{background:#FBF5EA!important;color:var(--red)!important}
+
+/* titles like the rest of the site: red, with the pink italic voice */
+.ix-t{font-weight:700!important;color:var(--red)!important;letter-spacing:-.01em}
+.ix-t i{font-weight:400;color:#E0679A!important}
+.ix-row.on .ix-t,.ix-row>:hover .ix-t,.ix-row>:focus-visible .ix-t{opacity:1}
+.ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.55}
+.ix-t{transition:opacity .3s}
+.lb-txt h3,.win-txt h3{color:var(--red)!important;font-weight:700!important}
+.lb-txt h3 i,.win-txt h3 i{color:#E0679A!important;font-weight:400}
+/* palette + photo notes */
+.ix-lab{font:600 10.5px/1 "IS";letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.ix-pal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px}
+.ix-pal li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.ix-pal li i{grid-row:1/3;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(94,26,36,.15)}
+.ix-pal li b{font:600 13px/1.2 "IS";color:var(--burgundy)}
+.ix-pal li span{font:400 11.5px/1.3 "IS";color:#9A6B72}
+.ix-foto{margin-top:22px}.ix-foto p:last-child{font-size:14px;line-height:1.5;color:var(--burgundy);margin:0;max-width:52ch}
+.ix-vx{margin-top:26px}
+.lb-txt .ix-x{margin-top:34px}
+.lb-txt .ix-pal ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lb{overflow:auto}
+.ix-frame{background:#F3F3F3!important}
+.ix-more img{background:#F3F3F3!important}
+@media(max-width:900px){.ix-x{margin-top:18px}}
+
+
+/* the label becomes a flat browser window */
+.lbl{border:0!important;box-shadow:0 30px 60px -42px rgba(94,26,36,.35)!important;border-radius:14px;overflow:hidden;margin-inline:clamp(-28px,-2vw,0px);padding:0!important;background:#FBF5EA}
+.lbl-v{display:none!important}
+.lbl-bar{display:flex;align-items:center;gap:16px;padding:14px 20px;background:#F1E6D4}
+.lbl-bar i{width:11px;height:11px;border-radius:50%;background:#E0679A;display:block}
+.lbl-bar i:nth-child(2){background:#E7B43C}.lbl-bar i:nth-child(3){background:#8A9A63}
+.lbl-bar span{margin-left:10px;flex:1;max-width:520px;background:#FBF5EA;border-radius:99px;padding:8px 16px;font:400 12.5px/1 "IS";color:#9A6B72}
+.lbl-body{padding:clamp(28px,3vw,48px) clamp(28px,4vw,72px) clamp(34px,3.4vw,54px)}
+.lbl-top{border-bottom:1px solid rgba(94,26,36,.14)!important}
+
+.wt-row{grid-template-columns:minmax(130px,.42fr) minmax(0,1.45fr) minmax(240px,1.15fr)}
+.wt-m{display:flex;flex-direction:column;gap:10px}
+.wt-b .wt-k{display:none}
+.wt-m .wt-k{display:inline-block;align-self:flex-start;margin:0}
+.wt-more{margin-top:auto;font:600 11px/1 "IS";letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.wt-more::after{content:" →"}
+.wt-row:hover .wt-more{text-decoration:underline;text-underline-offset:4px}
+.wt-im{padding:16px 0 16px 16px!important}
+@media(max-width:760px){.wt-m{flex-direction:row;align-items:center;justify-content:space-between}.wt-row{grid-template-columns:1fr}}
+
+.cinta{left:36%!important;top:-58px!important;padding:13px 46px 13px!important}
+.cinta a{font:600 12.5px/1 "IS"!important;letter-spacing:.16em!important;text-transform:uppercase;font-style:normal!important}
+.cinta span{opacity:.5}
+@media(max-width:700px){.cinta{left:50%!important;top:-36px!important}.cinta a{font-size:10.5px!important;letter-spacing:.1em!important}}
 </style>
 </head>
 <body>
@@ -557,7 +688,7 @@ body{overflow-x:clip}
 <div class="cinta-wrap"><nav class="cinta paper" aria-label="Lo que hacemos"><a href="trabajos/?f=id">identidad</a> <span aria-hidden="true">·</span> <a href="trabajos/?f=pack">packaging</a> <span aria-hidden="true">·</span> <a href="trabajos/?f=ed">editorial</a> <span aria-hidden="true">·</span> <a href="trabajos/#todos">señalética</a></nav></div>
 
 <!-- IDEAS: a still lamp, a moving light that uncovers things -->
-<section class="lamp-s paper" id="ideas" aria-label="Donde empiezan las ideas">
+<section class="lamp-s" id="ideas" aria-label="Donde empiezan las ideas">
  <div class="ls-top"><span class="ls-l">Donde empiezan<br>las ideas</span><nav class="ls-r"><span>Escuchamos</span><span>Dibujamos</span><span>Diseñamos</span><span>Entregamos</span></nav></div>
  <div class="ls-txt"><p class="ls-h disp">acá empiezan <i>las ideas.</i></p></div>
  <div class="ls-note"><p>Pasá, que en el estudio la luz siempre está encendida. Traé tu idea como venga: la dibujamos, la probamos sobre la mesa y la hacemos crecer con vos, hasta que tu marca encuentre su lugar.</p><span class="ls-sig">the SIS</span></div>
@@ -567,7 +698,7 @@ body{overflow-x:clip}
    <filter id="spray" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="soft"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="soft" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="soft" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
    <clipPath id="beamclip"><path class="ls-rot" d="M652 214 L708 214 L1040 625 L320 625 Z"/></clipPath>
   </defs>
-  <rect width="1000" height="625" fill="#F3EADB"/>
+  <rect width="1000" height="625" fill="#EFE6D6"/>
   <path d="M0 330 L1000 290 L1000 625 L0 625Z" fill="#CF0A2C"/>
   <path class="ls-rot" d="M652 214 L708 214 L1040 625 L320 625 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
   <g clip-path="url(#beamclip)">
@@ -618,22 +749,33 @@ body{overflow-x:clip}
 </section>
 
 <!-- WORK -->
+<section class="case" id="caso">
+ <div class="shead"><span class="caps">Un caso de punta a punta</span><h2 class="disp">un producto, <i>todo el sistema</i></h2><p>Con Baza acompañamos cada etapa de la Frozy Touch, del color del producto a la receta. Elegí una etapa y mirá qué hicimos en cada una.</p></div>
+ <div class="lbl" aria-live="polite">
+  <div class="lbl-bar" aria-hidden="true"><i></i><i></i><i></i><span>bazalatam.com</span></div>
+  <div class="lbl-body">
+  <div class="lbl-top"><span>Baza</span><b>Frozy <i>Touch</i></b><span>BZMH-0004R</span></div>
+  <div class="lbl-g">
+   <div class="lbl-l"><p class="lbl-k" data-f="k"></p><h3 data-f="t"></h3><p class="lbl-d" data-f="d"></p><ul class="lbl-li" data-f="li"></ul></div>
+   <div class="lbl-c"><ul class="lbl-band" data-f="band"></ul><div class="lbl-o"><img alt="" data-f="img"></div></div>
+   <div class="lbl-r"><p class="lbl-k">Ficha técnica</p><dl data-f="spec"></dl><p class="lbl-k">Colores</p><ul class="lbl-sw" data-f="col"></ul></div>
+  </div>
+  </div>
+ </div>
+ <div class="lbl-tabs" role="tablist" aria-label="Etapas"><button type="button" role="tab" class="lt on" data-i="0" aria-selected="true"><span class="lt-im"><img src="img/fz_prod.webp" alt="" loading="lazy"></span><span>Producto</span></button><button type="button" role="tab" class="lt" data-i="1" aria-selected="false"><span class="lt-im"><img src="img/fz_pack.webp" alt="" loading="lazy"></span><span>Packaging</span></button><button type="button" role="tab" class="lt" data-i="2" aria-selected="false"><span class="lt-im"><img src="img/fz_man.webp" alt="" loading="lazy"></span><span>Manual</span></button><button type="button" role="tab" class="lt" data-i="3" aria-selected="false"><span class="lt-im"><img src="img/frozy.webp" alt="" loading="lazy"></span><span>Recetario</span></button><button type="button" role="tab" class="lt" data-i="4" aria-selected="false"><span class="lt-im"><img src="img/fz_foto.webp" alt="" loading="lazy"></span><span>Fotografía</span></button></div>
+</section>
+
 <section id="trabajos">
- <div class="shead"><span class="caps">Trabajos elegidos</span><h2 class="disp">lo que <i>salió</i> del estudio</h2><p>Trabajo terminado y en uso. Pasá por cada nombre para ver la pieza; tocalo para verla grande.</p></div>
- <div class="ix">
- <div class="ix-view" aria-hidden="true"><div class="ix-frame"><img alt=""></div><p class="ix-vw"></p><div class="ix-vx"></div></div>
- <ol class="ix-list">
-<li class="ix-row" data-c="ed" data-img="img/rec_sw.webp" data-alt=""><button type="button"><span class="ix-t">Recetario <i>Sandwichera 6 en 1</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="img/rec_sw.webp" alt="" loading="lazy"><p class="ix-w">Una tapa ilustrada que abre el apetito y recetas pensadas para leer con las manos ocupadas.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Siempre con comida o el producto en uso, y la información ordenada en el mismo lugar en cada página.</p></div></div></div></li>
-<li class="ix-row" data-c="id" data-img="img/apoteca_id.webp" data-alt="Logotipo y paleta de Apoteca Casa Cultural"><button type="button"><span class="ix-t">Apoteca <i>Casa Cultural</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="img/apoteca_id.webp" alt="Logotipo y paleta de Apoteca Casa Cultural" loading="lazy"><p class="ix-w">Un frasco de botica como emblema, con rojo, rosa y una tipografía con oficio.</p><div class="ix-x"><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Fotos reales de la casa: fachada, talleres y gente en actividad. Se aceptan fotos imperfectas, nunca bancos de imágenes.</p></div></div></div></li>
-<li class="ix-row" data-c="pack" data-img="img/ph_cafetera.webp" data-alt=""><button type="button"><span class="ix-t">Cafetera <i>Surjet</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="img/ph_cafetera.webp" alt="" loading="lazy"><p class="ix-w">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>El rosa va solo en el producto. El ambiente lo dominan el verde profundo y el terracota, con celeste en objetos reales: cerámica, azulejo o vidrio.</p></div></div></div></li>
-<li class="ix-row" data-c="pack" data-img="img/sw_box.webp" data-alt=""><button type="button"><span class="ix-t">Sandwichera <i>6 en 1</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="img/sw_box.webp" alt="" loading="lazy"><p class="ix-w">Seis funciones resumidas en una sola franja de datos.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>La foto de uso va al frente de la caja; la ficha y los datos, siempre en el mismo lateral.</p></div></div></div></li>
-<li class="ix-row" data-c="ed" data-img="img/catalogo.webp" data-alt=""><button type="button"><span class="ix-t">Catálogo <i>Baza 2026</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="img/catalogo.webp" alt="" loading="lazy"><p class="ix-w">Cada producto en una doble página: foto de uso, detalle y datos, siempre en el mismo orden.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Siempre con comida o el producto en uso, y la información ordenada en el mismo lugar en cada página.</p></div></div></div></li>
-<li class="ix-row" data-c="id" data-img="img/mdi_id.webp" data-alt="Logotipo y paleta de MDI Latam"><button type="button"><span class="ix-t">MDI <i>Latam</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="img/mdi_id.webp" alt="Logotipo y paleta de MDI Latam" loading="lazy"><p class="ix-w">Una marca técnica con un manual a su altura: grilla, pictogramas y una voz de laboratorio.</p><div class="ix-x"><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Fotografía documental técnica: equipos, manos y banco de trabajo, sin escenas armadas.</p></div></div></div></li>
-<li class="ix-row" data-c="il" data-img="img/san-valentin.webp" data-alt=""><button type="button"><span class="ix-t">Flores <i>de San Valentín</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/san-valentin.webp" alt="" loading="lazy"><p class="ix-w">Composición simétrica con textura, para campaña y estampa.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#DA3250"></i><b>Rojo</b><span>#DA3250</span></li><li><i style="background:#DE597D"></i><b>Rosa</b><span>#DE597D</span></li><li><i style="background:#79ADC3"></i><b>Celeste</b><span>#79ADC3</span></li><li><i style="background:#4A5128"></i><b>Verde oliva</b><span>#4A5128</span></li><li><i style="background:#EDEBE4"></i><b>Papel</b><span>#EDEBE4</span></li></ul></div></div></div></li>
-<li class="ix-row" data-c="il" data-img="img/bat-digital-illustration.webp" data-alt=""><button type="button"><span class="ix-t">Murciélago <i>dulce</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/bat-digital-illustration.webp" alt="" loading="lazy"><p class="ix-w">Personaje entre frutillas, dibujado para merch y redes.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#B13921"></i><b>Ladrillo</b><span>#B13921</span></li><li><i style="background:#DD9C8B"></i><b>Rosa piel</b><span>#DD9C8B</span></li><li><i style="background:#DCB3A3"></i><b>Rosa claro</b><span>#DCB3A3</span></li><li><i style="background:#3B3F2A"></i><b>Verde noche</b><span>#3B3F2A</span></li></ul></div></div></div></li>
- </ol>
-</div>
- <div class="more"><a class="pill" href="trabajos/#caso">Ver un caso completo <span>→</span></a><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
+ <div class="shead"><span class="caps">Trabajos elegidos</span><h2 class="disp">lo que <i>salió</i> del estudio</h2><p>Trabajo terminado y en uso. Tocá un trabajo para verlo grande, con su paleta y sus decisiones.</p></div>
+ <ol class="wt">
+<li class="wt-row ix-row" data-c="ed" data-img="img/rec_sw.webp" data-alt=""><span class="wt-m"><span class="wt-c">Baza</span><span class="wt-k ix-k">Editorial</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Recetario <i>Sandwichera 6 en 1</i></button><p class="wt-w ix-w">Una tapa ilustrada que abre el apetito y recetas pensadas para leer con las manos ocupadas.</p><span class="wt-more" aria-hidden="true">Ver la pieza</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="img/rec_sw.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Siempre con comida o el producto en uso, y la información ordenada en el mismo lugar en cada página.</p></div></div></li>
+<li class="wt-row ix-row" data-c="id" data-img="img/apoteca_id.webp" data-alt="Logotipo y paleta de Apoteca Casa Cultural"><span class="wt-m"><span class="wt-c">Apoteca</span><span class="wt-k ix-k">Identidad</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Apoteca <i>Casa Cultural</i></button><p class="wt-w ix-w">Un frasco de botica como emblema, con rojo, rosa y una tipografía con oficio.</p><span class="wt-more" aria-hidden="true">Ver la pieza</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="img/apoteca_id.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Fotos reales de la casa: fachada, talleres y gente en actividad. Se aceptan fotos imperfectas, nunca bancos de imágenes.</p></div></div></li>
+<li class="wt-row ix-row" data-c="pack" data-img="img/ph_cafetera.webp" data-alt=""><span class="wt-m"><span class="wt-c">Baza</span><span class="wt-k ix-k">Packaging</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Cafetera <i>Surjet</i></button><p class="wt-w ix-w">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</p><span class="wt-more" aria-hidden="true">Ver la pieza</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="img/ph_cafetera.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>El rosa va solo en el producto. El ambiente lo dominan el verde profundo y el terracota, con celeste en objetos reales: cerámica, azulejo o vidrio.</p></div></div></li>
+<li class="wt-row ix-row" data-c="ed" data-img="img/catalogo.webp" data-alt=""><span class="wt-m"><span class="wt-c">Baza</span><span class="wt-k ix-k">Editorial</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Catálogo <i>Baza 2026</i></button><p class="wt-w ix-w">Cada producto en una doble página: foto de uso, detalle y datos, siempre en el mismo orden.</p><span class="wt-more" aria-hidden="true">Ver la pieza</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="img/catalogo.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Siempre con comida o el producto en uso, y la información ordenada en el mismo lugar en cada página.</p></div></div></li>
+<li class="wt-row ix-row" data-c="id" data-img="img/mdi_id.webp" data-alt="Logotipo y paleta de MDI Latam"><span class="wt-m"><span class="wt-c">MDI Latam</span><span class="wt-k ix-k">Identidad</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">MDI <i>Latam</i></button><p class="wt-w ix-w">Una marca técnica con un manual a su altura: grilla, pictogramas y una voz de laboratorio.</p><span class="wt-more" aria-hidden="true">Ver la pieza</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="img/mdi_id.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Fotografía documental técnica: equipos, manos y banco de trabajo, sin escenas armadas.</p></div></div></li>
+<li class="wt-row ix-row" data-c="il" data-img="img/san-valentin.webp" data-alt=""><span class="wt-m"><span class="wt-c">Ilustración</span><span class="wt-k ix-k">Ilustración</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Flores <i>de San Valentín</i></button><p class="wt-w ix-w">Composición simétrica con textura, para campaña y estampa.</p><span class="wt-more" aria-hidden="true">Ver la pieza</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="img/san-valentin.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#DA3250"></i><b>Rojo</b><span>#DA3250</span></li><li><i style="background:#DE597D"></i><b>Rosa</b><span>#DE597D</span></li><li><i style="background:#79ADC3"></i><b>Celeste</b><span>#79ADC3</span></li><li><i style="background:#4A5128"></i><b>Verde oliva</b><span>#4A5128</span></li><li><i style="background:#EDEBE4"></i><b>Papel</b><span>#EDEBE4</span></li></ul></div></div></li>
+</ol>
+ <div class="more"><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
 </section>
 
 <!-- CLIENTS -->
@@ -720,30 +862,37 @@ document.querySelectorAll('.deal').forEach((el,i)=>{el.style.transitionDelay=(i%
 document.querySelectorAll('p,figcaption b,.shead h2,.cap h3,.stamp h3,.card h3').forEach(el=>{const w=el.lastChild;if(w&&w.nodeType===3){w.textContent=w.textContent.replace(/\s+(\S+)\s*$/,'\u00a0$1')}});
 </script>
 <script>
-(()=>{const ix=document.querySelectorAll('.ix');if(!ix.length)return;
-const big=()=>matchMedia('(min-width:901px)').matches;
+(()=>{const wt=document.querySelectorAll('.wt');if(!wt.length)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.wt-row').forEach((r,i)=>{r.style.transitionDelay=(i%4)*60+'ms';io.observe(r)});
 let lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-lb.innerHTML='<button class="lb-x" type="button" aria-label="Cerrar">×</button><div class="lb-img"><img alt=""></div><div class="lb-txt"><span class="caps"></span><h3></h3><p></p><div class="lb-nav"><button type="button" class="lb-p" aria-label="Anterior">←</button><button type="button" class="lb-n" aria-label="Siguiente">→</button></div></div>';
+lb.innerHTML='<button class="lb-x" type="button" aria-label="Cerrar">×</button><div class="lb-img"><img alt=""></div><div class="lb-txt"><span class="caps"></span><h3></h3><p class="lb-p"></p><div class="ix-x"></div><div class="lb-nav"><button type="button" class="lb-p2" aria-label="Anterior">←</button><button type="button" class="lb-n" aria-label="Siguiente">→</button></div></div>';
 document.body.appendChild(lb);let cur=null,list=[];
 function fill(li){cur=li;const im=lb.querySelector('.lb-img img');im.src=li.dataset.img;im.alt=li.dataset.alt||'';
- lb.querySelector('.caps').innerHTML=li.querySelector('.ix-k').innerHTML;lb.querySelector('h3').innerHTML=li.querySelector('.ix-t').innerHTML;lb.querySelector('.lb-txt>p').innerHTML=li.querySelector('.ix-w').innerHTML;let x=lb.querySelector('.lb-txt .ix-x');if(!x){x=document.createElement('div');x.className='ix-x';lb.querySelector('.lb-nav').before(x)}x.innerHTML=li.querySelector('.ix-x').innerHTML}
-function open(li){list=[...li.closest('.ix-list').querySelectorAll('.ix-row[data-img]:not(.hide)')];fill(li);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
-function close(){lb.classList.remove('on');document.documentElement.style.overflow='';cur&&cur.querySelector('button').focus()}
+ lb.querySelector('.caps').innerHTML=li.querySelector('.wt-c').innerHTML+' · '+li.querySelector('.wt-k').innerHTML;lb.querySelector('h3').innerHTML=li.querySelector('.wt-t').innerHTML;lb.querySelector('.lb-p').innerHTML=li.querySelector('.wt-w').innerHTML;lb.querySelector('.lb-txt .ix-x').innerHTML=li.querySelector('.ix-x').innerHTML}
+function open(li){list=[...li.parentNode.querySelectorAll('.wt-row[data-img]:not(.hide)')];fill(li);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
+function close(){lb.classList.remove('on');document.documentElement.style.overflow='';cur&&cur.querySelector('.wt-t').focus()}
 function step(d){const i=list.indexOf(cur);fill(list[(i+d+list.length)%list.length])}
-lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-p').onclick=()=>step(-1);lb.querySelector('.lb-n').onclick=()=>step(1);
+lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-p2').onclick=()=>step(-1);lb.querySelector('.lb-n').onclick=()=>step(1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-ix.forEach(box=>{const img=box.querySelector('.ix-frame img'),vw=box.querySelector('.ix-vw');
- function show(li){if(!li||!li.dataset.img||li.classList.contains('on'))return;box.querySelectorAll('.ix-row').forEach(r=>r.classList.toggle('on',r===li));
-  img.classList.remove('on');const n=new Image();n.onload=()=>{img.src=li.dataset.img;img.alt='';requestAnimationFrame(()=>img.classList.add('on'))};n.src=li.dataset.img;vw.innerHTML=li.querySelector('.ix-w').innerHTML;const vx=box.querySelector('.ix-vx');if(vx)vx.innerHTML=li.querySelector('.ix-x').innerHTML}
- box.querySelectorAll('.ix-row[data-img]').forEach(li=>{const b=li.querySelector('button');
-  li.addEventListener('mouseenter',()=>show(li));b.addEventListener('focus',()=>show(li));
-  b.addEventListener('click',()=>{if(big())open(li);else li.classList.toggle('open')})});
- box.filter=()=>show(box.querySelector('.ix-row[data-img]:not(.hide)'));
- show(box.querySelector('.ix-row[data-img]'))});
-[].forEach(b=>b.onclick=()=>{[].forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
- document.querySelectorAll('.ix-row').forEach(m=>m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f));ix.forEach(x=>{x.querySelectorAll('.ix-row').forEach(r=>r.classList.remove('on'));x.filter&&x.filter()})});
+document.querySelectorAll('.wt-row[data-img]').forEach(li=>li.querySelectorAll('.wt-t,.wt-im').forEach(b=>b.addEventListener('click',()=>open(li))));
+document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.wt-row').forEach(m=>{m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f);m.classList.add('in')})});
+const q=new URLSearchParams(location.search).get('f');if(q){const b=document.querySelector('.flt button[data-f="'+q+'"]');b&&b.click()}
 })();
+</script>
+<script>
+(()=>{const box=document.querySelector('.case');if(!box)return;const D=[{"k": "Producto", "img": "fz_prod.webp", "shape": "circle", "t": "el producto, <i>en rosa</i>", "d": "Definimos con la fábrica el color del cuerpo y dónde va el logo, para que la máquina se reconozca como Baza apenas entra a la cocina.", "li": ["Color del cuerpo", "Logo sobre el frente", "Ida y vuelta de muestras con fábrica"], "spec": [["Modelo", "BZMH-0004R"], ["Funciones", "6 en 1"], ["Capacidad", "1 L de granizado"], ["Potencia", "800 W"], ["Control", "Digital"]], "col": [["Rosa cuerpo", "#F6CFDB", "muestra de fábrica"], ["Blanco", "#FFFFFF", "detalles"], ["Negro", "#0E0E0E", "pantalla"]]}, {"k": "Packaging", "img": "fz_pack.webp", "shape": "circle", "t": "una caja que <i>se lee sola</i>", "d": "Al frente, el producto en una cocina real y cuatro datos clave en una franja. En el lateral van las seis funciones con foto, y en el dorso, íconos y ficha.", "li": ["Foto de uso al frente", "Franja con cuatro datos", "Funciones con foto en el lateral"], "spec": [["Caja", "490 × 225 × 484 mm"], ["Frente", "Foto de uso"], ["Lateral", "Seis funciones"], ["Dorso", "Íconos y ficha"], ["Contacto", "QR a Instagram"]], "col": [["Terracota", "#D84517", "acento"], ["Rosa", "#EF7EAB", "producto"], ["Celeste", "#B9D6EE", "código"], ["Negro", "#0E0E0E", "texto"]]}, {"k": "Manual", "img": "fz_man.webp", "shape": "circle", "t": "instrucciones <i>que se entienden</i>", "d": "Un manual A5 con el producto dibujado en línea, índice por tareas y guía de solución de problemas, con la misma voz y tipografía que la caja.", "li": ["Dibujo de línea del producto", "Índice por tareas", "Guía de solución de problemas"], "spec": [["Formato", "A5"], ["Páginas", "22"], ["Secciones", "12"], ["Idioma", "Español"]], "col": [["Negro", "#0E0E0E", "texto y dibujo"], ["Blanco", "#FFFFFF", "página"]]}, {"k": "Recetario", "img": "frozy.webp", "shape": "circle", "t": "recetas para <i>el primer día</i>", "d": "Helados, granizados y smoothies con tiempos y medidas a la vista, para que la máquina se use desde que sale de la caja.", "li": ["Recetas por tipo de bebida", "Tiempos y medidas destacados", "Foto de cada receta"], "spec": [["Formato", "A4"], ["Páginas", "19"], ["Contenido", "Helados, frozen y smoothies"]], "col": [["Celeste", "#B9D6EE", "tapa"], ["Terracota", "#D84517", "títulos"], ["Rosa", "#EF7EAB", "acentos"]]}, {"k": "Fotografía", "img": "fz_foto.webp", "shape": "photo", "t": "la cocina <i>como escena</i>", "d": "Una cocina latinoamericana de pared terracota y muebles verde profundo: el rosa queda solo en el producto y la comida dice para qué sirve.", "li": ["Producto protagonista", "Comida en uso", "La paleta de marca dentro de la escena"], "spec": [["Uso", "Caja, web y redes"], ["Escena", "Cocina latinoamericana"], ["Regla", "El rosa, solo en el producto"]], "col": [["Terracota", "#D84517", "pared"], ["Verde profundo", "#1C3A30", "muebles"], ["Rosa", "#F6CFDB", "producto"]]}],PRE="";
+const q=s=>box.querySelector('[data-f="'+s+'"]'),o=box.querySelector('.lbl-o'),im=q('img');
+function set(i){const d=D[i];box.querySelectorAll('.lt').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+ q('k').textContent=d.k;q('t').innerHTML=d.t;q('d').textContent=d.d;q('li').innerHTML=d.li.map(x=>'<li>'+x+'</li>').join('');
+ q('spec').innerHTML=d.spec.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
+ q('col').innerHTML=d.col.map(([n,h,r])=>'<li><i style="background:'+h+'"></i><b>'+n+'</b><span>'+(/^#/.test(h)&&r!=='muestra de fábrica'?h+' · ':'')+r+'</span></li>').join('');
+ const band=q('band');band.innerHTML=d.col.map(c=>'<li style="background:'+c[1]+'"></li>').join('');band.classList.toggle('on',d.shape==='photo');
+ im.classList.add('out');const n=new Image();n.onload=()=>{setTimeout(()=>{im.src=n.src;o.classList.toggle('photo',d.shape==='photo');im.classList.remove('out')},180)};n.src=PRE+'img/'+d.img;im.alt=d.k}
+box.querySelectorAll('.lt').forEach(b=>b.addEventListener('click',()=>set(+b.dataset.i)));
+box.querySelector('.lbl-tabs').addEventListener('keydown',e=>{const t=[...box.querySelectorAll('.lt')],i=t.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:-1)+t.length)%t.length;t[j].focus();set(j)}});
+set(0)})();
 </script>
 <script src="i18n.js"></script>
 </body>
