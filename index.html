@@ -345,12 +345,12 @@ footer{background:var(--red)!important}
  <svg class="ls-art" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A" stop-opacity="1"/><stop offset=".5" stop-color="#F6A23B" stop-opacity=".75"/><stop offset="1" stop-color="#F0642D" stop-opacity="0"/></linearGradient>
-   <filter id="spray" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="SourceGraphic" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
-   <clipPath id="beamclip"><path class="ls-rot" d="M610 252 L750 252 L1060 720 L300 720 Z"/></clipPath>
+   <filter id="spray" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="soft"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="soft" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="soft" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
+   <clipPath id="beamclip"><path class="ls-rot" d="M652 214 L708 214 L1080 740 L280 740 Z"/></clipPath>
   </defs>
   <rect width="1000" height="625" fill="#EFE2CF"/>
   <path d="M0 330 L1000 290 L1000 625 L0 625Z" fill="#CF0A2C"/>
-  <path class="ls-rot" d="M610 252 L750 252 L1060 720 L300 720 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
+  <path class="ls-rot" d="M652 214 L708 214 L1080 740 L280 740 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
   <g clip-path="url(#beamclip)">
    <g filter="url(#grain)">
     <ellipse cx="160" cy="548" rx="62" ry="9" fill="#7A0620" opacity=".35"/>
