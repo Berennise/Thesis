@@ -99,7 +99,6 @@ header nav a:hover::after{transform:none}
 /* ---------- ideas: the lamp ---------- */
 .lamp-s{position:relative;height:min(100vh,920px);min-height:620px;padding:0;overflow:hidden;background:#EFE2CF}
 .ls-art{position:absolute;inset:0;width:100%;height:100%}
-.ls-sil{opacity:.55}
 .ls-top{position:absolute;left:var(--pad);right:var(--pad);top:clamp(26px,3vw,44px);z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:1.2px solid rgba(119,5,35,.55);color:var(--burgundy)}
 .ls-l{font:500 13px/1.25 "IS"}
 .ls-r{display:flex;gap:clamp(18px,3vw,48px);font:500 14px "IS"}
@@ -351,19 +350,20 @@ footer{background:var(--red)!important}
   </defs>
   <rect width="1000" height="625" fill="#EFE2CF"/>
   <path d="M0 330 L1000 290 L1000 625 L0 625Z" fill="#CF0A2C"/>
-  <g class="ls-sil">
-  <g transform="translate(150 470) rotate(-28)"><rect x="-10" y="-70" width="20" height="120" rx="3" fill="#B10722"/><path d="M-10 50 L10 50 L0 76Z" fill="#B10722"/><path d="M-3.5 66 L3.5 66 L0 76Z" fill="#B10722"/><rect x="-10" y="-84" width="20" height="16" rx="3" fill="#B10722"/></g>
-  <g transform="translate(330 445)"><path d="M-70 -10 L0 18 L0 96 L-70 66Z" fill="#B10722"/><path d="M70 -10 L0 18 L0 96 L70 66Z" fill="#B10722"/><path d="M-70 -10 L0 -38 L70 -10 L0 18Z" fill="#B10722"/><path d="M-70 -10 L-98 -40 L-28 -66 L0 -38Z" fill="#B10722"/><path d="M70 -10 L98 -40 L28 -66 L0 -38Z" fill="#B10722"/></g>
-  <g transform="translate(560 470)"><path d="M0 -92C8 -26 26 -8 92 0 26 8 8 26 0 92 -8 26 -26 8 -92 0 -26 -8 -8 -26 0 -92Z" fill="#B10722"/><path d="M60 -70C63 -52 68 -47 86 -44 68 -41 63 -36 60 -18 57 -36 52 -41 34 -44 52 -47 57 -52 60 -70Z" fill="#B10722"/></g>
-  <text x="815" y="560" text-anchor="middle" transform="rotate(-6 815 560)" font-family="PF" font-style="italic" font-weight="400" font-size="96" fill="#B10722">ideas</text>
-  <g transform="translate(905 400)"><circle r="34" fill="#B10722"/><circle r="12" fill="#B10722"/></g></g>
   <path class="ls-rot" d="M610 252 L750 252 L1060 720 L300 720 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
   <g clip-path="url(#beamclip)">
-  <g transform="translate(150 470) rotate(-28)"><rect x="-10" y="-70" width="20" height="120" rx="3" fill="#F6B93B"/><path d="M-10 50 L10 50 L0 76Z" fill="#FBEFDD"/><path d="M-3.5 66 L3.5 66 L0 76Z" fill="#3B0A16"/><rect x="-10" y="-84" width="20" height="16" rx="3" fill="#F3A6C2"/></g>
-  <g transform="translate(330 445)"><path d="M-70 -10 L0 18 L0 96 L-70 66Z" fill="#F3A6C2"/><path d="M70 -10 L0 18 L0 96 L70 66Z" fill="#F7C9DA"/><path d="M-70 -10 L0 -38 L70 -10 L0 18Z" fill="#FBEFDD"/><path d="M-70 -10 L-98 -40 L-28 -66 L0 -38Z" fill="#E0679A"/><path d="M70 -10 L98 -40 L28 -66 L0 -38Z" fill="#F3A6C2"/></g>
-  <g transform="translate(560 470)"><path d="M0 -92C8 -26 26 -8 92 0 26 8 8 26 0 92 -8 26 -26 8 -92 0 -26 -8 -8 -26 0 -92Z" fill="#FBEFDD"/><path d="M60 -70C63 -52 68 -47 86 -44 68 -41 63 -36 60 -18 57 -36 52 -41 34 -44 52 -47 57 -52 60 -70Z" fill="#F6B93B"/></g>
-  <text x="815" y="560" text-anchor="middle" transform="rotate(-6 815 560)" font-family="PF" font-style="italic" font-weight="400" font-size="96" fill="#FBEFDD">ideas</text>
-  <g transform="translate(905 400)"><circle r="34" fill="#F3A6C2"/><circle r="12" fill="#F6B93B"/></g></g>
+   <g filter="url(#grain)">
+    <ellipse cx="160" cy="548" rx="62" ry="9" fill="#7A0620" opacity=".35"/>
+    <g transform="translate(160 470) rotate(-62)"><rect x="-11" y="-80" width="22" height="130" rx="4" fill="url(#gButter)"/><rect x="-11" y="-80" width="7" height="130" fill="#E9A42E" opacity=".6"/><path d="M-11 50 L11 50 L0 80Z" fill="#FBEFDD"/><path d="M-4 68 L4 68 L0 80Z" fill="#5E031B"/><rect x="-11" y="-98" width="22" height="20" rx="4" fill="url(#gPink)"/></g>
+    <ellipse cx="335" cy="545" rx="86" ry="12" fill="#7A0620" opacity=".35"/>
+    <g transform="translate(335 452)"><path d="M-72 -8 L0 20 L0 94 L-72 66Z" fill="url(#gPink)"/><path d="M72 -8 L0 20 L0 94 L72 66Z" fill="#F7C9DA"/><path d="M-72 -8 L0 -36 L72 -8 L0 20Z" fill="#FBEFDD"/><path d="M-72 -8 L-100 -40 L-28 -66 L0 -36Z" fill="url(#gFuch)"/><path d="M72 -8 L100 -40 L28 -66 L0 -36Z" fill="url(#gPink)"/><path d="M14 58 l34 -13" stroke="#FBEFDD" stroke-width="5" stroke-linecap="round"/></g>
+    <ellipse cx="565" cy="560" rx="70" ry="10" fill="#7A0620" opacity=".3"/>
+    <g transform="translate(565 470)"><path d="M0 -86C7 -24 24 -7 86 0 24 7 7 24 0 86 -7 24 -24 7 -86 0 -24 -7 -7 -24 0 -86Z" fill="url(#gButter)"/><path d="M56 -66C59 -50 64 -45 80 -42 64 -39 59 -34 56 -18 53 -34 48 -39 32 -42 48 -45 53 -50 56 -66Z" fill="url(#gPink)"/></g>
+    <ellipse cx="760" cy="560" rx="88" ry="11" fill="#7A0620" opacity=".35"/>
+    <g transform="translate(760 500) rotate(-4)"><path d="M0 -30C-26 -44 -60 -44 -84 -34V46C-60 36 -26 36 0 50Z" fill="#FBEFDD"/><path d="M0 -30C26 -44 60 -44 84 -34V46C60 36 26 36 0 50Z" fill="url(#gGreen)"/><path d="M-70 -14h50M-70 0h50M-70 14h36" stroke="#E0679A" stroke-width="5" stroke-linecap="round"/></g>
+    <text x="905" y="590" text-anchor="middle" transform="rotate(-5 905 590)" font-family="PF" font-style="italic" font-weight="400" font-size="84" fill="#FBEFDD">ideas</text>
+   </g>
+  </g>
   <rect x="677" y="64" width="6" height="76" fill="#3B0A16"/><circle cx="680" cy="64" r="5" fill="#3B0A16"/>
   <path d="M662 132 h36 v22 h-36z" fill="#3B0A16"/>
   <path d="M650 150 L710 150 L790 252 L570 252 Z" fill="#F6B93B"/>
