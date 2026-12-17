@@ -473,16 +473,6 @@ footer .big span{display:block;white-space:nowrap}
 .lb-txt .ix-foto p:last-child{font-size:14.5px!important;text-align:left!important}
 .ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.7}
 
-/* tira under the hero: what we do, always moving, always clickable */
-.tira{position:relative;z-index:4;background:var(--red);overflow:hidden;border-block:1px solid rgba(0,0,0,.06)}
-.tira-in{display:flex;width:max-content;align-items:center;animation:tira 42s linear infinite}
-.tira:hover .tira-in,.tira:focus-within .tira-in{animation-play-state:paused}
-.tira a,.tira-dup a{font:italic 400 clamp(20px,1.7vw,26px)/1 "PF";color:#FBEFDD;text-decoration:none;padding:17px 0 18px;transition:color .3s}
-.tira a:hover,.tira a:focus-visible{color:#F7A9C6;outline:none}
-.tira span[aria-hidden]{color:#F7A9C6;font-size:14px;padding:0 clamp(18px,2vw,30px)}
-.tira-dup{display:flex;align-items:center}
-@keyframes tira{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.tira-in{animation:none}}
 /* clients: the green band runs edge to edge */
 body{overflow-x:clip}
 .clients .wave{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;transform:none!important;box-sizing:border-box}
@@ -516,6 +506,16 @@ body{overflow-x:clip}
 .ix-frame{background:#F3F3F3!important}
 .ix-more img{background:#F3F3F3!important}
 @media(max-width:900px){.ix-x{margin-top:18px}}
+
+/* a green ribbon taped over the seam between hero and lamp */
+.cinta-wrap{position:relative;height:0;z-index:6}
+.cinta{position:absolute;left:50%;top:0;transform:translate(-50%,-50%) rotate(-2.2deg);display:flex;align-items:center;gap:14px;white-space:nowrap;background:var(--pistachio);padding:14px 54px 15px;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 50%,100% 100%,0 100%,18px 50%);filter:drop-shadow(0 6px 8px rgba(94,26,36,.12))}
+.cinta a{font:italic 400 clamp(18px,1.5vw,23px)/1 "PF";color:var(--red);text-decoration:none;transition:color .3s}
+.cinta a:hover,.cinta a:focus-visible{color:var(--burgundy);outline:none;text-decoration:underline;text-underline-offset:4px}
+.cinta span{color:var(--red);opacity:.6}
+@media(max-width:700px){.cinta{gap:8px;padding:11px 32px 12px}.cinta a{font-size:15px}}
+@media(max-width:900px){.lamp-s{aspect-ratio:auto!important;width:100%!important;min-height:0!important;height:640px!important;background:#F1E8D8!important}}
+@media(max-width:900px){.ls-art{inset:auto!important;top:0!important;height:100%!important;width:auto!important;aspect-ratio:1000/625;left:calc(50% - 655px)!important;top:150px!important}.ls-top{padding-top:44px!important}}
 </style>
 </head>
 <body>
@@ -553,7 +553,8 @@ body{overflow-x:clip}
  </section>
 
 
-<div class="tira" role="navigation" aria-label="Lo que hacemos"><div class="tira-in"><a href="trabajos/?f=id">identidad</a><span aria-hidden="true">✦</span><a href="trabajos/?f=pack">packaging</a><span aria-hidden="true">✦</span><a href="trabajos/?f=ed">editorial</a><span aria-hidden="true">✦</span><a href="trabajos/#todos">señalética</a><span aria-hidden="true">✦</span><a href="trabajos/?f=il">ilustración</a><span aria-hidden="true">✦</span><a href="trabajos/">redes</a><span aria-hidden="true">✦</span><a href="trabajos/">web y Google</a><span aria-hidden="true">✦</span><a href="trabajos/#caso">un caso completo</a><span aria-hidden="true">✦</span><span class="tira-dup" aria-hidden="true"><a tabindex="-1" href="trabajos/?f=id">identidad</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/?f=pack">packaging</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/?f=ed">editorial</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/#todos">señalética</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/?f=il">ilustración</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/">redes</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/">web y Google</a><span aria-hidden="true">✦</span><a tabindex="-1" href="trabajos/#caso">un caso completo</a><span aria-hidden="true">✦</span></span></div></div>
+
+<div class="cinta-wrap"><nav class="cinta paper" aria-label="Lo que hacemos"><a href="trabajos/?f=id">identidad</a> <span aria-hidden="true">·</span> <a href="trabajos/?f=pack">packaging</a> <span aria-hidden="true">·</span> <a href="trabajos/?f=ed">editorial</a> <span aria-hidden="true">·</span> <a href="trabajos/#todos">señalética</a></nav></div>
 
 <!-- IDEAS: a still lamp, a moving light that uncovers things -->
 <section class="lamp-s paper" id="ideas" aria-label="Donde empiezan las ideas">
@@ -566,7 +567,7 @@ body{overflow-x:clip}
    <filter id="spray" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="soft"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="soft" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="soft" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
    <clipPath id="beamclip"><path class="ls-rot" d="M652 214 L708 214 L1040 625 L320 625 Z"/></clipPath>
   </defs>
-  <rect width="1000" height="625" fill="#EFE2CF"/>
+  <rect width="1000" height="625" fill="#F3EADB"/>
   <path d="M0 330 L1000 290 L1000 625 L0 625Z" fill="#CF0A2C"/>
   <path class="ls-rot" d="M652 214 L708 214 L1040 625 L320 625 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
   <g clip-path="url(#beamclip)">
