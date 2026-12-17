@@ -747,6 +747,20 @@ body{overflow-x:clip}
 .skb .k,.skb .k.k-o{background:#FBF6EA!important;color:var(--red)!important;box-shadow:none!important}
 .card.b .skb .k,.card.b .skb .k.k-o{background:rgba(251,246,234,.14)!important;color:#FBF6EA!important;box-shadow:inset 0 0 0 1.2px rgba(251,246,234,.55)!important}
 .yr-b{font-size:16px;font-style:italic;font-weight:400;line-height:1.05;padding:0 10px}
+.lamp-s{background:linear-gradient(transparent 55%,#CF0A2C 55%)!important}
+@media(max-width:900px){.lamp-s{background:transparent!important}}
+
+.yr2{position:absolute;top:18px;right:20px;width:108px;height:108px}
+.yr2 svg{width:100%;height:100%;overflow:visible}
+.yr2 text{font:600 9.6px "IS";letter-spacing:.06em;fill:var(--red)}
+.yr2.yf text{fill:#FBF6EA}
+.yr2 .rot{transform-origin:60px 60px;animation:yrspin 22s linear infinite}
+@keyframes yrspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.yr2 .rot{animation:none}}
+@media(max-width:700px){.yr2{width:84px;height:84px;top:12px;right:12px}}
+.lamp-s{margin-top:0!important}
+.hero{padding-top:clamp(70px,8vw,120px)!important}
+@media(max-width:900px){.ls-art{top:130px!important;height:calc(100% - 130px)!important;left:calc(50% - 560px)!important}}
 </style>
 </head>
 <body>
@@ -768,25 +782,6 @@ body{overflow-x:clip}
 </header>
 
 <main>
-<!-- HERO -->
-<section class="hero" style="padding-top:clamp(10px,2vw,30px)">
- <span class="tag t1 caps paper sheet deal" style="--r:-8deg">Agenda 2027 abierta</span>
- <div class="stripes paper sheet deal" style="--r:5deg"></div>
- <figure class="photo sheet deal" style="--r:3deg"><img src="img/ph_jarras.webp" alt="Jarras eléctricas Baza en una cocina"></figure>
- <div class="arch paper sheet deal" style="--r:-2deg">
-  <span class="caps">Estudio de diseño gráfico · Argentina</span>
-  <h1 class="logo-h"><img src="img/logo-burdeos.svg" alt="the SIS"></h1>
-  
-  <p class="lead" style="margin-top:22px">Somos un estudio de <b>identidad y packaging</b>. Cuidamos cada detalle para que tu marca se entienda, se recuerde y se elija.</p>
-  <div class="btns"><a class="pill" href="#contacto">Contanos tu historia <span>→</span></a><a class="pill ghost" href="trabajos/">Ver trabajos</a></div>
- </div>
- 
- </section>
-
-
-
-<div class="cinta-wrap"><nav class="cinta paper" aria-label="Lo que hacemos"><a href="trabajos/?f=id">identidad</a> <span aria-hidden="true">·</span> <a href="trabajos/?f=pack">packaging</a> <span aria-hidden="true">·</span> <a href="trabajos/?f=ed">editorial</a> <span aria-hidden="true">·</span> <a href="trabajos/#todos">señalética</a></nav></div>
-
 <!-- IDEAS: a still lamp, a moving light that uncovers things -->
 <section class="lamp-s" id="ideas" aria-label="Donde empiezan las ideas">
  <div class="ls-top"><span class="ls-l">Donde empiezan<br>las ideas</span><nav class="ls-r"><span>Escuchamos</span><span>Dibujamos</span><span>Diseñamos</span><span>Entregamos</span></nav></div>
@@ -798,7 +793,7 @@ body{overflow-x:clip}
    <filter id="spray" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="soft"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="soft" in2="na" operator="arithmetic" k1="0" k2="1" k3="1.6" k4="-1" result="mix"/><feComponentTransfer in="mix" result="dots"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="soft" in2="dots" operator="in" result="d2"/><feComponentTransfer in="d2"><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter>
    <clipPath id="beamclip"><path class="ls-rot" d="M652 214 L708 214 L1040 625 L320 625 Z"/></clipPath>
   </defs>
-  <rect width="1000" height="625" fill="#EFE6D6"/>
+  <rect width="1000" height="625" fill="none"/>
   <path d="M0 330 L1000 290 L1000 625 L0 625Z" fill="#CF0A2C"/>
   <path class="ls-rot" d="M652 214 L708 214 L1040 625 L320 625 Z" fill="url(#beam)" filter="url(#spray)" opacity=".9"/>
   <g clip-path="url(#beamclip)">
@@ -822,6 +817,26 @@ body{overflow-x:clip}
   <circle cx="680" cy="258" r="20" fill="#FFF3CC"/>
  </svg>
 </section>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:clamp(10px,2vw,30px)">
+ <span class="tag t1 caps paper sheet deal" style="--r:-8deg">Agenda 2027 abierta</span>
+ <div class="stripes paper sheet deal" style="--r:5deg"></div>
+ <figure class="photo sheet deal" style="--r:3deg"><img src="img/ph_jarras.webp" alt="Jarras eléctricas Baza en una cocina"></figure>
+ <div class="arch paper sheet deal" style="--r:-2deg">
+  <span class="caps">Estudio de diseño gráfico · Argentina</span>
+  <h1 class="logo-h"><img src="img/logo-burdeos.svg" alt="the SIS"></h1>
+  
+  <p class="lead" style="margin-top:22px">Somos un estudio de <b>identidad y packaging</b>. Cuidamos cada detalle para que tu marca se entienda, se recuerde y se elija.</p>
+  <div class="btns"><a class="pill" href="#contacto">Contanos tu historia <span>→</span></a><a class="pill ghost" href="trabajos/">Ver trabajos</a></div>
+ </div>
+ 
+ </section>
+
+
+
+
+
 
 <!-- SERVICES -->
 <section class="stamps-band paper" id="servicios">
@@ -886,14 +901,14 @@ body{overflow-x:clip}
  <path d="M90 222v30M132 222v30" stroke="url(#gRed)" stroke-width="15" stroke-linecap="round"/><ellipse cx="86" cy="256" rx="15" ry="8" fill="url(#gBurg)"/><ellipse cx="136" cy="256" rx="15" ry="8" fill="url(#gBurg)"/>
  <path d="M110 26c40 0 50 60 64 110 16 58-12 92-64 92S30 194 46 136C60 86 70 26 110 26z" fill="url(#gRed)"/>
  <path d="M80 136q11-13 22 0M120 136q11-13 22 0" stroke="#FBF6EA" stroke-width="6" fill="none" stroke-linecap="round"/>
- <ellipse cx="78" cy="156" rx="9" ry="5.5" fill="#F7A3BC" opacity=".8"/><ellipse cx="144" cy="156" rx="9" ry="5.5" fill="#F7A3BC" opacity=".8"/></g></svg><span class="yr yr-b" aria-hidden="true"><small>de la idea</small>a la góndola</span><h3>Berenise Ramirez</h3><span class="caps">Diseñadora gráfica</span><p>Soy Berenise. Diseño marcas de producto: llevé la identidad de Baza de la primera idea a la góndola y trabajé con Powercase, MDI Latam, Hom, Muresco y Box Build. Me gusta que una caja, una ficha o una página se entiendan solas.</p>
+ <ellipse cx="78" cy="156" rx="9" ry="5.5" fill="#F7A3BC" opacity=".8"/><ellipse cx="144" cy="156" rx="9" ry="5.5" fill="#F7A3BC" opacity=".8"/></g></svg><h3>Berenise Ramirez</h3><span class="caps">Diseñadora gráfica</span><p>Soy Berenise. Diseño marcas de producto: llevé la identidad de Baza de la primera idea a la góndola y trabajé con Powercase, MDI Latam, Hom, Muresco y Box Build. Me gusta que una caja, una ficha o una página se entiendan solas.</p>
 <div class="skb" aria-label="En qué trabajo"><span class="k k-a c-butter">identidad</span><span class="k k-b c-red"><i>packaging</i></span><span class="k k-c c-pis">editorial</span><span class="k k-d c-cream">fichas técnicas</span><span class="k k-o c-red">web</span><span class="k k-b c-pis">automatización</span><span class="k k-d c-butter"><i>IA como herramienta</i></span></div></article>
   <article class="card b paper sheet deal" style="--r:1.5deg"><svg class="sis2d" viewBox="0 0 220 270" aria-hidden="true"><g filter="url(#grain)">
  <path d="M52 118L24 62M168 118L196 62" stroke="url(#gPink)" stroke-width="15" stroke-linecap="round"/><circle cx="22" cy="56" r="12" fill="url(#gPink)"/><circle cx="198" cy="56" r="12" fill="url(#gPink)"/>
  <path d="M90 214v36M130 214v36" stroke="url(#gPink)" stroke-width="15" stroke-linecap="round"/><ellipse cx="86" cy="254" rx="15" ry="8" fill="url(#gFuch)"/><ellipse cx="134" cy="254" rx="15" ry="8" fill="url(#gFuch)"/>
  <rect x="42" y="72" width="136" height="146" rx="38" fill="url(#gPink)"/>
  <ellipse cx="88" cy="136" rx="12" ry="15" fill="#FBF6EA"/><ellipse cx="132" cy="136" rx="12" ry="15" fill="#FBF6EA"/><ellipse cx="89" cy="138" rx="4" ry="8" fill="#5E031B"/><ellipse cx="133" cy="138" rx="4" ry="8" fill="#5E031B"/>
- <ellipse cx="74" cy="164" rx="9" ry="5.5" fill="#EF4F8E" opacity=".45"/><ellipse cx="146" cy="164" rx="9" ry="5.5" fill="#EF4F8E" opacity=".45"/></g></svg><span class="yr yr-f" aria-hidden="true"><small>a mano</small>y digital</span><h3>Florencia Short</h3><span class="caps">Diseñadora gráfica e ilustradora</span><p>Soy Flor. Ilustro, pruebo técnicas a mano y en digital, y armo marcas con sistemas que crecen sin perder coherencia. Mi dibujo le da a cada proyecto imágenes propias.</p>
+ <ellipse cx="74" cy="164" rx="9" ry="5.5" fill="#EF4F8E" opacity=".45"/><ellipse cx="146" cy="164" rx="9" ry="5.5" fill="#EF4F8E" opacity=".45"/></g></svg><h3>Florencia Short</h3><span class="caps">Diseñadora gráfica e ilustradora</span><p>Soy Flor. Ilustro, pruebo técnicas a mano y en digital, y armo marcas con sistemas que crecen sin perder coherencia. Mi dibujo le da a cada proyecto imágenes propias.</p>
 <div class="skb" aria-label="En qué trabajo"><span class="k k-a c-butter"><i>ilustración</i></span><span class="k k-o c-cream">marcas</span><span class="k k-b c-pis">sistemas</span><span class="k k-d c-cream">técnicas manuales</span><span class="k k-c c-peony"><i>experimentación</i></span><span class="k k-b c-butter">piezas editoriales</span></div></article>
  </div>
 
