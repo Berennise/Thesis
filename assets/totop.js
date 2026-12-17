@@ -5,7 +5,7 @@
   css.textContent =
     '#sis-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:55;width:56px;height:56px;border:0;border-radius:50%;' +
     'background:#CF0A2C;color:#FBF6EA;display:flex;align-items:center;justify-content:center;cursor:pointer;' +
-    'box-shadow:0 0 0 3px #FBF6EA,0 10px 24px rgba(119,5,35,.28);opacity:0;visibility:hidden;transform:translateY(14px) rotate(0);' +
+    'box-shadow:0 10px 24px rgba(119,5,35,.28);opacity:0;visibility:hidden;transform:translateY(14px) rotate(0);' +
     'transition:opacity .35s,visibility .35s,transform .45s cubic-bezier(.16,1,.3,1),background .3s}' +
     '#sis-top.on{opacity:1;visibility:visible;transform:translateY(0)}' +
     '#sis-top:hover{background:#770523;transform:translateY(-3px) rotate(-8deg)}' +
