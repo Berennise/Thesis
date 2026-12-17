@@ -423,6 +423,55 @@ footer .big span{display:block;white-space:nowrap}
  .ix-row>button,.ix-row>a{flex-direction:column;align-items:flex-start;gap:6px}
  .ix-k{white-space:normal;text-align:left}
 }
+
+/* titles like the rest of the site: red, with the pink italic voice */
+.ix-t{font-weight:700!important;color:var(--red)!important;letter-spacing:-.01em}
+.ix-t i{font-weight:400;color:#E0679A!important}
+.ix-row.on .ix-t,.ix-row>:hover .ix-t,.ix-row>:focus-visible .ix-t{opacity:1}
+.ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.55}
+.ix-t{transition:opacity .3s}
+.lb-txt h3,.win-txt h3{color:var(--red)!important;font-weight:700!important}
+.lb-txt h3 i,.win-txt h3 i{color:#E0679A!important;font-weight:400}
+/* palette + photo notes */
+.ix-lab{font:600 10.5px/1 "IS";letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.ix-pal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px}
+.ix-pal li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.ix-pal li i{grid-row:1/3;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(94,26,36,.15)}
+.ix-pal li b{font:600 13px/1.2 "IS";color:var(--burgundy)}
+.ix-pal li span{font:400 11.5px/1.3 "IS";color:#9A6B72}
+.ix-foto{margin-top:22px}.ix-foto p:last-child{font-size:14px;line-height:1.5;color:var(--burgundy);margin:0;max-width:52ch}
+.ix-vx{margin-top:26px}
+.lb-txt .ix-x{margin-top:34px}
+.lb-txt .ix-pal ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lb{overflow:auto}
+@media(max-width:900px){.ix-x{margin-top:18px}}
+
+/* titles like the rest of the site: red, with the pink italic voice */
+.ix-t{font-weight:700!important;color:var(--red)!important;letter-spacing:-.01em}
+.ix-t i{font-weight:400;color:#E0679A!important}
+.ix-row.on .ix-t,.ix-row>:hover .ix-t,.ix-row>:focus-visible .ix-t{opacity:1}
+.ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.55}
+.ix-t{transition:opacity .3s}
+.lb-txt h3,.win-txt h3{color:var(--red)!important;font-weight:700!important}
+.lb-txt h3 i,.win-txt h3 i{color:#E0679A!important;font-weight:400}
+/* palette + photo notes */
+.ix-lab{font:600 10.5px/1 "IS";letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.ix-pal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px}
+.ix-pal li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.ix-pal li i{grid-row:1/3;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(94,26,36,.15)}
+.ix-pal li b{font:600 13px/1.2 "IS";color:var(--burgundy)}
+.ix-pal li span{font:400 11.5px/1.3 "IS";color:#9A6B72}
+.ix-foto{margin-top:22px}.ix-foto p:last-child{font-size:14px;line-height:1.5;color:var(--burgundy);margin:0;max-width:52ch}
+.ix-vx{margin-top:26px}
+.lb-txt .ix-x{margin-top:34px}
+.lb-txt .ix-pal ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lb{overflow:auto}
+.ix-frame{background:#F3F3F3!important}
+.ix-more img{background:#F3F3F3!important}
+@media(max-width:900px){.ix-x{margin-top:18px}}
+.lb-txt .ix-lab{font:600 10.5px/1 "IS"!important;letter-spacing:.14em!important;text-align:left!important;margin:0 0 12px!important}
+.lb-txt .ix-foto p:last-child{font-size:14.5px!important;text-align:left!important}
+.ix-list:hover .ix-row:not(:hover) .ix-t{opacity:.7}
 </style>
 </head>
 <body>
@@ -525,17 +574,17 @@ footer .big span{display:block;white-space:nowrap}
 <section id="trabajos">
  <div class="shead"><span class="caps">Trabajos elegidos</span><h2 class="disp">lo que <i>salió</i> del estudio</h2><p>Trabajo terminado y en uso. Pasá por cada nombre para ver la pieza; tocalo para verla grande.</p></div>
  <div class="ix">
- <div class="ix-view" aria-hidden="true"><div class="ix-frame"><img alt=""></div><p class="ix-vw"></p></div>
+ <div class="ix-view" aria-hidden="true"><div class="ix-frame"><img alt=""></div><p class="ix-vw"></p><div class="ix-vx"></div></div>
  <ol class="ix-list">
-<li class="ix-row" data-c="ed" data-img="img/rec_sw.webp" data-alt=""><button type="button"><span class="ix-t">Recetario <i>Sandwichera 6 en 1</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="img/rec_sw.webp" alt="" loading="lazy"><p class="ix-w">Una tapa ilustrada que abre el apetito y recetas pensadas para leer con las manos ocupadas.</p></div></li>
-<li class="ix-row" data-c="id" data-img="img/apoteca.webp" data-alt=""><button type="button"><span class="ix-t">Apoteca <i>Casa Cultural</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="img/apoteca.webp" alt="" loading="lazy"><p class="ix-w">Un frasco de botica como emblema, con rojo, rosa y una tipografía con oficio.</p></div></li>
-<li class="ix-row" data-c="pack" data-img="img/ph_cafetera.webp" data-alt=""><button type="button"><span class="ix-t">Cafetera <i>Surjet</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="img/ph_cafetera.webp" alt="" loading="lazy"><p class="ix-w">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</p></div></li>
-<li class="ix-row" data-c="pack" data-img="img/sw_box.webp" data-alt=""><button type="button"><span class="ix-t">Sandwichera <i>6 en 1</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="img/sw_box.webp" alt="" loading="lazy"><p class="ix-w">Seis funciones resumidas en una sola franja de datos.</p></div></li>
-<li class="ix-row" data-c="ed" data-img="img/catalogo.webp" data-alt=""><button type="button"><span class="ix-t">Catálogo <i>Baza 2026</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="img/catalogo.webp" alt="" loading="lazy"><p class="ix-w">Cada producto en una doble página: foto de uso, detalle y datos, siempre en el mismo orden.</p></div></li>
-<li class="ix-row" data-c="il" data-img="img/eilik.webp" data-alt=""><button type="button"><span class="ix-t">Manual <i>Eilik</i></span><span class="ix-k">Baza · Ilustración</span></button><div class="ix-more"><img src="img/eilik.webp" alt="" loading="lazy"><p class="ix-w">Un manual dibujado, donde cada función se explica con el robot en acción.</p></div></li>
-<li class="ix-row" data-c="id" data-img="img/mdi.webp" data-alt=""><button type="button"><span class="ix-t">MDI <i>Latam</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="img/mdi.webp" alt="" loading="lazy"><p class="ix-w">Una marca técnica con un manual a su altura: grilla, pictogramas y una voz de laboratorio.</p></div></li>
-<li class="ix-row" data-c="il" data-img="img/san-valentin.webp" data-alt=""><button type="button"><span class="ix-t">Flores <i>de San Valentín</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/san-valentin.webp" alt="" loading="lazy"><p class="ix-w">Composición simétrica con textura, para campaña y estampa.</p></div></li>
-<li class="ix-row" data-c="il" data-img="img/bat-digital-illustration.webp" data-alt=""><button type="button"><span class="ix-t">Murciélago <i>dulce</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/bat-digital-illustration.webp" alt="" loading="lazy"><p class="ix-w">Personaje entre frutillas, dibujado para merch y redes.</p></div></li>
+<li class="ix-row" data-c="ed" data-img="img/rec_sw.webp" data-alt=""><button type="button"><span class="ix-t">Recetario <i>Sandwichera 6 en 1</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="img/rec_sw.webp" alt="" loading="lazy"><p class="ix-w">Una tapa ilustrada que abre el apetito y recetas pensadas para leer con las manos ocupadas.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Siempre con comida o el producto en uso, y la información ordenada en el mismo lugar en cada página.</p></div></div></div></li>
+<li class="ix-row" data-c="id" data-img="img/apoteca_id.webp" data-alt="Logotipo y paleta de Apoteca Casa Cultural"><button type="button"><span class="ix-t">Apoteca <i>Casa Cultural</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="img/apoteca_id.webp" alt="Logotipo y paleta de Apoteca Casa Cultural" loading="lazy"><p class="ix-w">Un frasco de botica como emblema, con rojo, rosa y una tipografía con oficio.</p><div class="ix-x"><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Fotos reales de la casa: fachada, talleres y gente en actividad. Se aceptan fotos imperfectas, nunca bancos de imágenes.</p></div></div></div></li>
+<li class="ix-row" data-c="pack" data-img="img/ph_cafetera.webp" data-alt=""><button type="button"><span class="ix-t">Cafetera <i>Surjet</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="img/ph_cafetera.webp" alt="" loading="lazy"><p class="ix-w">La foto de uso ocupa el frente para que el producto se entienda antes de leer.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>El rosa va solo en el producto. El ambiente lo dominan el verde profundo y el terracota, con celeste en objetos reales: cerámica, azulejo o vidrio.</p></div></div></div></li>
+<li class="ix-row" data-c="pack" data-img="img/sw_box.webp" data-alt=""><button type="button"><span class="ix-t">Sandwichera <i>6 en 1</i></span><span class="ix-k">Baza · Packaging</span></button><div class="ix-more"><img src="img/sw_box.webp" alt="" loading="lazy"><p class="ix-w">Seis funciones resumidas en una sola franja de datos.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>La foto de uso va al frente de la caja; la ficha y los datos, siempre en el mismo lateral.</p></div></div></div></li>
+<li class="ix-row" data-c="ed" data-img="img/catalogo.webp" data-alt=""><button type="button"><span class="ix-t">Catálogo <i>Baza 2026</i></span><span class="ix-k">Baza · Editorial</span></button><div class="ix-more"><img src="img/catalogo.webp" alt="" loading="lazy"><p class="ix-w">Cada producto en una doble página: foto de uso, detalle y datos, siempre en el mismo orden.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#E0A929"></i><b>Mostaza</b><span>#E0A929 · CMYK 12 35 90 2</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Siempre con comida o el producto en uso, y la información ordenada en el mismo lugar en cada página.</p></div></div></div></li>
+<li class="ix-row" data-c="il" data-img="img/eilik.webp" data-alt=""><button type="button"><span class="ix-t">Manual <i>Eilik</i></span><span class="ix-k">Baza · Ilustración</span></button><div class="ix-more"><img src="img/eilik.webp" alt="" loading="lazy"><p class="ix-w">Un manual dibujado, donde cada función se explica con el robot en acción.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#8ACFC7"></i><b>Verde agua</b><span>#8ACFC7</span></li><li><i style="background:#C3EAE5"></i><b>Verde claro</b><span>#C3EAE5</span></li><li><i style="background:#FFFFFF"></i><b>Blanco</b><span>#FFFFFF</span></li></ul></div></div></div></li>
+<li class="ix-row" data-c="id" data-img="img/mdi_id.webp" data-alt="Logotipo y paleta de MDI Latam"><button type="button"><span class="ix-t">MDI <i>Latam</i></span><span class="ix-k">Identidad</span></button><div class="ix-more"><img src="img/mdi_id.webp" alt="Logotipo y paleta de MDI Latam" loading="lazy"><p class="ix-w">Una marca técnica con un manual a su altura: grilla, pictogramas y una voz de laboratorio.</p><div class="ix-x"><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>Fotografía documental técnica: equipos, manos y banco de trabajo, sin escenas armadas.</p></div></div></div></li>
+<li class="ix-row" data-c="il" data-img="img/san-valentin.webp" data-alt=""><button type="button"><span class="ix-t">Flores <i>de San Valentín</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/san-valentin.webp" alt="" loading="lazy"><p class="ix-w">Composición simétrica con textura, para campaña y estampa.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#DA3250"></i><b>Rojo</b><span>#DA3250</span></li><li><i style="background:#DE597D"></i><b>Rosa</b><span>#DE597D</span></li><li><i style="background:#79ADC3"></i><b>Celeste</b><span>#79ADC3</span></li><li><i style="background:#4A5128"></i><b>Verde oliva</b><span>#4A5128</span></li><li><i style="background:#EDEBE4"></i><b>Papel</b><span>#EDEBE4</span></li></ul></div></div></div></li>
+<li class="ix-row" data-c="il" data-img="img/bat-digital-illustration.webp" data-alt=""><button type="button"><span class="ix-t">Murciélago <i>dulce</i></span><span class="ix-k">Ilustración</span></button><div class="ix-more"><img src="img/bat-digital-illustration.webp" alt="" loading="lazy"><p class="ix-w">Personaje entre frutillas, dibujado para merch y redes.</p><div class="ix-x"><div class="ix-pal"><p class="ix-lab">Colores de la pieza</p><ul><li><i style="background:#B13921"></i><b>Ladrillo</b><span>#B13921</span></li><li><i style="background:#DD9C8B"></i><b>Rosa piel</b><span>#DD9C8B</span></li><li><i style="background:#DCB3A3"></i><b>Rosa claro</b><span>#DCB3A3</span></li><li><i style="background:#3B3F2A"></i><b>Verde noche</b><span>#3B3F2A</span></li></ul></div></div></div></li>
  </ol>
 </div>
  <div class="more"><a class="pill ghost" href="trabajos/">Ver todos los trabajos <span>→</span></a></div>
@@ -631,7 +680,7 @@ let lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','d
 lb.innerHTML='<button class="lb-x" type="button" aria-label="Cerrar">×</button><div class="lb-img"><img alt=""></div><div class="lb-txt"><span class="caps"></span><h3></h3><p></p><div class="lb-nav"><button type="button" class="lb-p" aria-label="Anterior">←</button><button type="button" class="lb-n" aria-label="Siguiente">→</button></div></div>';
 document.body.appendChild(lb);let cur=null,list=[];
 function fill(li){cur=li;const im=lb.querySelector('.lb-img img');im.src=li.dataset.img;im.alt=li.dataset.alt||'';
- lb.querySelector('.caps').innerHTML=li.querySelector('.ix-k').innerHTML;lb.querySelector('h3').innerHTML=li.querySelector('.ix-t').innerHTML;lb.querySelector('p').innerHTML=li.querySelector('.ix-w').innerHTML}
+ lb.querySelector('.caps').innerHTML=li.querySelector('.ix-k').innerHTML;lb.querySelector('h3').innerHTML=li.querySelector('.ix-t').innerHTML;lb.querySelector('.lb-txt>p').innerHTML=li.querySelector('.ix-w').innerHTML;let x=lb.querySelector('.lb-txt .ix-x');if(!x){x=document.createElement('div');x.className='ix-x';lb.querySelector('.lb-nav').before(x)}x.innerHTML=li.querySelector('.ix-x').innerHTML}
 function open(li){list=[...li.closest('.ix-list').querySelectorAll('.ix-row[data-img]:not(.hide)')];fill(li);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
 function close(){lb.classList.remove('on');document.documentElement.style.overflow='';cur&&cur.querySelector('button').focus()}
 function step(d){const i=list.indexOf(cur);fill(list[(i+d+list.length)%list.length])}
@@ -640,7 +689,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 ix.forEach(box=>{const img=box.querySelector('.ix-frame img'),vw=box.querySelector('.ix-vw');
  function show(li){if(!li||!li.dataset.img||li.classList.contains('on'))return;box.querySelectorAll('.ix-row').forEach(r=>r.classList.toggle('on',r===li));
-  img.classList.remove('on');const n=new Image();n.onload=()=>{img.src=li.dataset.img;img.alt='';requestAnimationFrame(()=>img.classList.add('on'))};n.src=li.dataset.img;vw.innerHTML=li.querySelector('.ix-w').innerHTML}
+  img.classList.remove('on');const n=new Image();n.onload=()=>{img.src=li.dataset.img;img.alt='';requestAnimationFrame(()=>img.classList.add('on'))};n.src=li.dataset.img;vw.innerHTML=li.querySelector('.ix-w').innerHTML;const vx=box.querySelector('.ix-vx');if(vx)vx.innerHTML=li.querySelector('.ix-x').innerHTML}
  box.querySelectorAll('.ix-row[data-img]').forEach(li=>{const b=li.querySelector('button');
   li.addEventListener('mouseenter',()=>show(li));b.addEventListener('focus',()=>show(li));
   b.addEventListener('click',()=>{if(big())open(li);else li.classList.toggle('open')})});
