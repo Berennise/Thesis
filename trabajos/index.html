@@ -678,6 +678,23 @@ footer .big span{display:block;white-space:nowrap}
 .cta-band p{font-size:clamp(48px,7vw,120px);color:var(--cream);margin-bottom:28px}.cta-band p i{font-family:"PF";font-style:italic;font-weight:400;color:var(--peony)}
 .cta-band .pill{background:var(--cream);color:var(--burgundy)}
 @media(max-width:900px){.caps-grid{grid-template-columns:1fr}.cap:nth-child(n){grid-column:auto;display:block}.cap ul{margin-top:18px!important}}
+
+/* grilla compacta: misma tarjeta que el índice del home */
+.wt{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(28px,3vw,48px);border-top:0!important;padding-top:clamp(20px,2vw,30px)!important}
+.wt-row{display:flex!important;flex-direction:column;border:0!important;padding:0!important;cursor:pointer;grid-template-columns:none!important}
+.wt-row.hide{display:none!important}
+.wt-row>.wt-im{order:-1;width:100%;padding:0!important;grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3;display:block!important;position:relative;margin:0 0 26px;background:none!important;box-shadow:none!important}
+.wt-row>.wt-im img{display:block;position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#FBF6EA;padding:10px;box-sizing:border-box;border-radius:4px;box-shadow:0 24px 44px -24px rgba(94,26,36,.55);transform:rotate(-2.2deg);transition:transform .6s var(--ease)}
+.wt-row:nth-child(even)>.wt-im img{transform:rotate(1.8deg)}
+.wt-row:hover>.wt-im img,.wt-row:focus-within>.wt-im img{transform:rotate(0) translateY(-6px)}
+.wt-row>.wt-ext{display:grid!important;place-items:center;font:italic 400 clamp(22px,1.8vw,28px)/1 "PF"!important;color:var(--red)!important;aspect-ratio:4/3!important;width:86%!important;margin:0 auto 26px!important;background:#FBF6EA!important;border-radius:4px;box-shadow:0 24px 44px -24px rgba(94,26,36,.55)!important;transform:rotate(1.8deg);text-decoration:none}
+.wt-m{padding:0!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
+.wt-b{padding:16px 0 0!important;height:auto!important}
+.wt-t{font-size:clamp(24px,2vw,32px)!important;line-height:1.08!important}
+.wt-row .wt-w{display:none!important}.wt-more{margin-top:14px!important}
+.wt-row:hover .wt-more{color:var(--burgundy)}
+@media(max-width:1000px){.wt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wt{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}.wt-row>.wt-im{margin-bottom:16px}.wt-t{font-size:19px!important}.wt-m{flex-wrap:wrap;gap:6px!important}.wt-c{font-size:9.5px!important}.wt-k{font-size:9px!important;padding:5px 8px 4px!important}.wt-more{font-size:9.5px!important;margin-top:10px!important}.wt-row>.wt-im img{padding:6px}}
 </style>
 </head>
 <body>
@@ -741,12 +758,12 @@ footer .big span{display:block;white-space:nowrap}
 <template id="w5"><div class="win" role="dialog" aria-label="Automatización" style="--c:#E0679A">
  <div class="win-bar"><span class="win-path">the SIS <b>›</b> servicios <b>›</b> Automatización</span><button type="button" class="win-x" aria-label="Cerrar">×</button></div>
  <div class="win-body"><div class="win-art"><svg viewBox="0 0 400 330" aria-hidden="true"><g filter="url(#grain)"><rect x="100" y="90" width="150" height="110" rx="8" fill="#FBEFDD"/><rect x="126" y="116" width="150" height="110" rx="8" fill="#F3A6C2"/><rect x="152" y="142" width="150" height="110" rx="8" fill="url(#gRed)"/><path d="M230 189C233.12 211.88 233.12 211.88 256 215C233.12 218.12 233.12 218.12 230 241C226.88 218.12 226.88 218.12 204 215C226.88 211.88 226.88 211.88 230 189Z" fill="#F6B93B"/></g></svg></div>
- <div class="win-txt"><div><p class="caps">Automatización</p><h3>diseño que <i>escala</i></h3></div><div><p class="win-p">Plantillas que generan fichas, etiquetas o posteos en serie, con la misma coherencia y sin horas repetidas.</p><ul class="win-l"><li>Plantillas</li><li>Fichas en serie</li><li>Flujos con IA</li></ul></div></div></div>
+ <div class="win-txt"><div><p class="caps">Automatización</p><h3>diseño que <i>escala</i></h3></div><div><p class="win-p">Plantillas que generan fichas, etiquetas o posteos en serie. Automatizamos procesos e imágenes, y retocamos cada pieza con una identidad pensada y dirigida.</p><ul class="win-l"><li>Plantillas</li><li>Fichas en serie</li><li>Imágenes retocadas</li></ul></div></div></div>
 </div></template>
 <template id="w6"><div class="win" role="dialog" aria-label="Ilustración y motion" style="--c:#5E1A24">
  <div class="win-bar"><span class="win-path">the SIS <b>›</b> servicios <b>›</b> Ilustración y motion</span><button type="button" class="win-x" aria-label="Cerrar">×</button></div>
  <div class="win-body"><div class="win-art"><svg viewBox="0 0 400 330" aria-hidden="true"><g filter="url(#grain)"><path d="M200 270V170" stroke="#FBEFDD" stroke-width="8" stroke-linecap="round"/><path d="M200 230c-34-2-50-22-54-46 28 0 50 16 54 46z" fill="#FBEFDD"/><ellipse cx="200" cy="96" rx="20" ry="34" transform="rotate(0 200 140)" fill="url(#gRed)"/><ellipse cx="200" cy="96" rx="20" ry="34" transform="rotate(60 200 140)" fill="url(#gRed)"/><ellipse cx="200" cy="96" rx="20" ry="34" transform="rotate(120 200 140)" fill="url(#gRed)"/><ellipse cx="200" cy="96" rx="20" ry="34" transform="rotate(180 200 140)" fill="url(#gRed)"/><ellipse cx="200" cy="96" rx="20" ry="34" transform="rotate(240 200 140)" fill="url(#gRed)"/><ellipse cx="200" cy="96" rx="20" ry="34" transform="rotate(300 200 140)" fill="url(#gRed)"/><circle cx="200" cy="140" r="20" fill="#F6B93B"/></g></svg></div>
- <div class="win-txt"><div><p class="caps">Ilustración y motion</p><h3>a mano, <i>probando y con IA</i></h3></div><div><p class="win-p">Dibujo a mano, técnicas experimentales y la IA como herramienta: íconos, piezas editoriales y animaciones con imágenes propias.</p><ul class="win-l"><li>Íconos</li><li>Ilustración editorial</li><li>Motion</li></ul></div></div></div>
+ <div class="win-txt"><div><p class="caps">Ilustración y motion</p><h3>a mano, <i>probando técnicas</i></h3></div><div><p class="win-p">Dibujo a mano y en digital con técnicas experimentales: íconos, piezas editoriales y animaciones con imágenes propias.</p><ul class="win-l"><li>Íconos</li><li>Ilustración editorial</li><li>Motion</li></ul></div></div></div>
 </div></template>
 <template id="w7"><div class="win" role="dialog" aria-label="Señalética" style="--c:#6FA0C4">
  <div class="win-bar"><span class="win-path">the SIS <b>›</b> servicios <b>›</b> Señalética</span><button type="button" class="win-x" aria-label="Cerrar">×</button></div>
@@ -852,7 +869,8 @@ function step(d){const i=list.indexOf(cur);fill(list[(i+d+list.length)%list.leng
 lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-p2').onclick=()=>step(-1);lb.querySelector('.lb-n').onclick=()=>step(1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-document.querySelectorAll('.wt-row[data-img]').forEach(li=>li.querySelectorAll('.wt-t,.wt-im').forEach(b=>b.addEventListener('click',()=>open(li))));
+document.querySelectorAll('.wt-row[data-img]').forEach(li=>li.addEventListener('click',()=>open(li)));
+document.querySelectorAll('.wt-row:not([data-img])').forEach(li=>{const a=li.querySelector('a[href]');a&&li.addEventListener('click',e=>{if(!e.target.closest('a'))a.click()})});
 document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.wt-row').forEach(m=>{m.classList.toggle('hide',f!=='all'&&m.dataset.c!==f);m.classList.add('in')})});
 const q=new URLSearchParams(location.search).get('f');if(q){const b=document.querySelector('.flt button[data-f="'+q+'"]');b&&b.click()}
 })();
