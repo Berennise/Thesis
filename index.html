@@ -328,6 +328,25 @@ p,li,figcaption,h2,h3,h4{text-wrap:pretty}
 .shead h2{font-weight:700!important;font-size:clamp(32px,3.3vw,54px)!important;line-height:1.04!important;letter-spacing:-.012em!important;max-width:22ch;margin:0!important}
 .shead p{max-width:52ch!important;margin:18px 0 0!important;padding:0!important;border:0!important;font-size:clamp(16px,1.15vw,18px)!important;line-height:1.55!important;text-align:left!important;color:var(--burgundy);justify-self:start!important;width:auto!important}
 .stamps-band .shead .caps{color:var(--peony)!important}.stamps-band .shead p{color:var(--cream)}
+
+/* ===== work: images straight on the grid, quiet captions in the text face (Bringhurst/Lupton) ===== */
+.mount,.grid .mount{background:none!important;padding:0!important;transform:none!important;box-shadow:none!important;border-radius:0!important}
+.mount:hover{transform:none!important}
+.mount .ph{background:var(--cream);overflow:hidden}
+.mount .ph img{transition:transform 1.2s var(--ease)}
+.mount:hover .ph img{transform:scale(1.03)}
+.mount .ph.prod{background:#F3D9E2}
+.mount::after,.grid .mount::after{display:none!important}
+.mount figcaption{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:16px;padding:14px 0 0!important;border:0!important}
+.mount figcaption b,.mount figcaption b i{font-family:"IS",sans-serif!important;font-weight:600!important;font-style:normal!important;font-size:15px!important;letter-spacing:0!important;color:var(--burgundy)!important}
+.mount figcaption .caps{border:0!important;padding:0!important;font:400 13px "IS"!important;letter-spacing:0!important;text-transform:none!important;color:#9A6B72!important;white-space:nowrap}
+.mount .why{font-size:13.5px!important;line-height:1.45!important;color:#7E5560!important;padding:4px 0 0!important;max-width:44ch}
+.m6 figcaption b,.m6 figcaption .caps{color:inherit}
+.works{align-items:start!important;row-gap:clamp(48px,5vw,80px)!important}
+.works .mount{margin-top:0!important}
+.m1{grid-column:1/7!important}.m2{grid-column:7/10!important}.m3{grid-column:10/13!important}
+.m4{grid-column:1/7!important}.m6{grid-column:7/13!important}
+.paper.mount::after{display:none!important}
 </style>
 </head>
 <body>
