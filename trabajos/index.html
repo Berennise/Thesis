@@ -735,6 +735,18 @@ footer .big span{display:block;white-space:nowrap}
 .cs-dani .cs-tiles .wt-row>.wt-im{aspect-ratio:1/1}
 </style>
 <style>.cs.cs-dani ol.cs-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.cs-baza .cs-tiles .wt-row.fit>.wt-im img{padding:3%!important}@media(max-width:1000px){.cs.cs-dani ol.cs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style>
+.ti-panel{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(20px,3vw,48px);overflow:hidden;border-radius:22px;padding:clamp(28px,4.4vw,64px);background:linear-gradient(172deg,#EFE6D6 0 46%,var(--red) 46.2% 100%)}
+.ti-copy .caps{color:var(--red)}
+.ti-copy h2{font:400 clamp(32px,4.2vw,58px)/1.04 "PF",serif;color:var(--burgundy);margin:12px 0 20px}
+.ti-copy h2 i{color:var(--red)}
+.ti-copy p{font-size:17px;line-height:1.6;color:var(--cream);max-width:38ch;margin:clamp(40px,6vw,90px) 0 0}
+.ti-ilu{width:100%;height:auto;display:block}
+.ti-steps{grid-column:1/-1;list-style:none;margin:clamp(8px,1.4vw,18px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ti-steps li{display:inline-flex;align-items:baseline;gap:8px;padding:11px 18px 10px;border-radius:999px;background:var(--cream);color:var(--burgundy);font:600 11.5px/1 "IS",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ti-steps span{font:italic 400 15px/1 "PF",serif;letter-spacing:0;text-transform:none;color:var(--red)}
+@media(max-width:820px){.ti-panel{grid-template-columns:minmax(0,1fr);background:linear-gradient(180deg,#EFE6D6 0 40%,var(--red) 40.2% 100%)}.ti-copy p{margin-top:24px;color:var(--burgundy)}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -757,9 +769,41 @@ footer .big span{display:block;white-space:nowrap}
 <main class="cs-pg">
 <section class="cs-head"><span class="caps">Trabajos</span><h1 class="disp">lo que hicimos, <i>visto en uso</i></h1><p>Una selección corta, ordenada por marca. Cada trabajo se muestra como lo vive quien lo usa: en la cocina, en la góndola, en la pantalla.</p></section>
 
+<section class="cs cs-intro">
+ <div class="ti-panel deal">
+  <div class="ti-copy">
+   <span class="caps">Nosotras</span>
+   <h2 class="disp">un estudio chico, <i>a propósito</i></h2>
+   <p>Somos the SIS, un estudio de diseño gráfico de Argentina que trabaja a la par en cada proyecto. Dibujamos, ordenamos y diseñamos marcas para que se vean igual en la caja, en la góndola y en la pantalla.</p>
+  </div>
+  <svg class="ti-ilu" viewBox="0 0 560 420" role="img" aria-label="Ilustración: un cuaderno abierto, una caja, un lápiz y estrellas bajo la luz del estudio">
+   <g filter="url(#grain)">
+    <ellipse cx="300" cy="372" rx="210" ry="16" fill="#9E0522" opacity=".45"/>
+    <path d="M72 250l92-40 92 40-92 40z" fill="url(#gPink)"/>
+    <path d="M72 250v80l92 40v-80z" fill="#F3A2C1"/>
+    <path d="M164 290v80l92-40v-80z" fill="#FAD2E1"/>
+    <path d="M72 250l-30-38 92-40 30 38z" fill="url(#gFuch)"/>
+    <path d="M256 250l30-38-92-40-30 38z" fill="#FFE0EB"/>
+    <path d="M288 352l120-24 120 24-120-14z" fill="#7a0a2a" opacity=".25"/>
+    <path d="M300 230l108 24v100l-108-22z" fill="#FBF6EA"/>
+    <path d="M408 254l112-30v100l-112 30z" fill="url(#gGreen)"/>
+    <path d="M322 262l68 14M322 284l68 14M322 306l46 10" stroke="#E46A9E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M240 150c6 70 18 86 82 96-64 10-76 26-82 96-6-70-18-86-82-96 64-10 76-26 82-96z" fill="url(#gButter)"/>
+    <path d="M430 70c3 30 8 36 34 40-26 4-31 10-34 40-3-30-8-36-34-40 26-4 31-10 34-40z" fill="url(#gPink)"/>
+    <path d="M110 70c2 18 5 22 20 24-15 2-18 6-20 24-2-18-5-22-20-24 15-2 18-6 20-24z" fill="#FBE6A8"/>
+    <path d="M430 190l90-70 14 16-90 70z" fill="url(#gOrange)"/>
+    <path d="M430 190l14 16-26 8z" fill="#FBF6EA"/>
+    <path d="M520 120l14 16 8-8-14-16z" fill="url(#gRed)"/>
+   </g>
+  </svg>
+  <ol class="ti-steps">
+   <li><span>i.</span>Escuchamos</li><li><span>ii.</span>Proponemos</li><li><span>iii.</span>Diseñamos</li><li><span>iv.</span>Ajustamos</li><li><span>v.</span>Entregamos</li>
+  </ol>
+ </div>
+</section>
+
 <section class="cs cs-baza">
- <figure class="cs-hero deal"><img src="../img/bz_mesa.webp" alt="Cuatro amigas comparten una mesa en la casa de Baza" loading="lazy"></figure>
- <div class="cs-txt deal"><span class="caps">Baza · hogar y tecnología</span><h2 class="disp">una marca que se ve igual <i>en toda la casa</i></h2><p>Baza vende electrodomésticos y tecnología. Le armamos una casa: una cocina, una luz y una paleta que se repiten en la foto, la caja, el catálogo, el manual y la tienda online, para que cada producto parezca de la misma familia.</p><a class="pill" href="../caso/">Mirá cómo trabajamos un producto <span>→</span></a></div>
+  <div class="cs-txt deal"><span class="caps">Baza · hogar y tecnología</span><h2 class="disp">una marca que se ve igual <i>en toda la casa</i></h2><p>Baza vende electrodomésticos y tecnología. Le armamos una casa: una cocina, una luz y una paleta que se repiten en la foto, la caja, el catálogo, el manual y la tienda online, para que cada producto parezca de la misma familia.</p><a class="pill" href="../caso/">Mirá cómo trabajamos un producto <span>→</span></a></div>
  <ol class="wt cs-tiles">
 <li class="wt-row ix-row fit" data-img="../img/r_boxes.webp" data-more='[["../img/baza_id.webp", "La paleta de la marca: un color por categoría, repetido en todo."]]' data-alt=""><span class="wt-m"><span class="wt-c">Baza</span><span class="wt-k ix-k">Identidad</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Una marca, <i>una paleta</i></button><p class="wt-w ix-w">Un color por categoría y la misma estructura en cada pieza, para que todo se lea como una sola marca.</p><span class="wt-more" aria-hidden="true">Ver todo · 2 vistas</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="../img/r_boxes.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>El rosa va solo en el producto. El ambiente lo dominan el verde profundo y el terracota, con celeste en objetos reales: cerámica, azulejo o vidrio.</p></div></div></li>
 <li class="wt-row ix-row" data-img="../img/caf_cover.webp" data-more='[["../img/caf_casa.webp", "La casa de Baza: la misma cocina verde, la misma luz de balcón, para que cada producto parezca vivir ahí."], ["../img/caf_accion.webp", "Un momento cotidiano antes que una foto de catálogo."], ["../img/caf_surjet.webp", "Para la espresso, la escena se oscurece: azulejo verde, mármol y cobre."], ["../img/r_surjet.webp", "La caja repite esa escena de frente, con el logo y los datos que se leen en la góndola."], ["../img/cat_surjet.webp", "En el catálogo: la foto de uso, el producto recortado y sus ventajas en una sola página."], ["../img/caf_ficha.webp", "La ficha técnica, con el mismo orden de datos que el resto de la línea."], ["../img/caf_manual.webp", "El manual abre con el dibujo del producto, sin foto, para que se lea de un tirón."], ["../img/caf_web.webp", "Y en la tienda online, la escena se recorta para el formato cuadrado."]]' data-alt=""><span class="wt-m"><span class="wt-c">Baza</span><span class="wt-k ix-k">Producto</span></span><div class="wt-b"><button type="button" class="wt-t ix-t">Cafeteras <i>Baza</i></button><p class="wt-w ix-w">Del mismo hogar a la caja: la foto, el catálogo, la ficha, el manual y la tienda hablan igual.</p><span class="wt-more" aria-hidden="true">Ver todo · 9 vistas</span></div><button type="button" class="wt-im" tabindex="-1" aria-hidden="true"><img src="../img/caf_cover.webp" alt="" loading="lazy"></button><div class="ix-x" hidden><div class="ix-pal"><p class="ix-lab">Paleta Baza</p><ul><li><i style="background:#D84517"></i><b>Terracota</b><span>#D84517 · Principal · Hogar</span></li><li><i style="background:#B9D6EE"></i><b>Celeste</b><span>#B9D6EE · Frío · Tecnología</span></li><li><i style="background:#EF7EAB"></i><b>Rosa</b><span>#EF7EAB · CMYK 0 64 5 0</span></li><li><i style="background:#0E0E0E"></i><b>Negro</b><span>#0E0E0E · CMYK 81 71 62 90</span></li></ul></div><div class="ix-foto"><p class="ix-lab">Fotografía</p><p>El rosa va solo en el producto. El ambiente lo dominan el verde profundo y el terracota, con celeste en objetos reales: cerámica, azulejo o vidrio.</p></div></div></li>
