@@ -110,11 +110,11 @@ if(nx)nx.onclick=async()=>{if(!valid())return;if(step<3){step++;upd();return}
  const fd=new FormData(f);if(fd.get('_honey'))return;const d={};
  for(const [k,v] of fd.entries()){if(k==='_honey'||!String(v).trim())continue;d[k]=d[k]?d[k]+', '+v:v}
  const es=L==='es';nx.disabled=true;nx.querySelector('span').textContent=es?'Enviando…':'Sending…';
- try{const r=await fetch('https://formsubmit.co/ajax/berennise.ramirez@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,Idioma:L.toUpperCase(),_subject:'Nuevo proyecto · '+(d['Marca']||d['Nombre'])+' ('+(d['País']||'')+')',_replyto:d['Email'],_template:'table',_captcha:'false'})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
+ try{const r=await fetch('/api/contacto',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({form:'proyecto',subject:'Nuevo proyecto · '+(d['Marca']||d['Nombre'])+' ('+(d['País']||'')+')',reply_to:d['Email'],fields:{...d,Idioma:L.toUpperCase()},_honey:''})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
   const nm=String(d['Nombre']).replace(/[<>&"]/g,'');
   f.innerHTML=`<div class="done"><span class="tag mono">${es?'Recibido':'Received'}</span><h4>${es?'¡Gracias, '+nm+'!':'Thank you, '+nm+'!'}</h4><p>${es?'Ya nos llegó tu proyecto. Te escribimos en 48 h para charlarlo.':'Your project reached us. We’ll write back within 48 h to talk it through.'}</p></div>`}
- catch(err){msg.innerHTML=(es?'Algo salió mal. Escribinos a ':'Something went wrong. Write to ')+'<a href="mailto:berennise.ramirez@gmail.com"><u>berennise.ramirez@gmail.com</u></a>';nx.disabled=false;upd()}};
+ catch(err){msg.innerHTML=(es?'Algo salió mal. Escribinos a ':'Something went wrong. Write to ')+'<a href="mailto:hola@thesisdg.com"><u>hola@thesisdg.com</u></a>';nx.disabled=false;upd()}};
 
 (function(){const c=document.querySelector('.cur');if(!c||matchMedia('(pointer:coarse)').matches)return;let x=0,y=0,cx=0,cy=0;
 addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.classList.add('on');c.classList.toggle('big',!!(e.target.closest&&e.target.closest('.w,.ilt a,.case,a.trw,.th')))});document.addEventListener('mouseleave',()=>c.classList.remove('on'));

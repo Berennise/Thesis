@@ -1818,8 +1818,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  const d=Object.fromEntries(new FormData(f));if(d._honey)return;
  if(!d.name||!d.email||!d.message||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.textContent=lang==='es'?'Completá nombre, un email válido y el mensaje.':'Please add your name, a valid email and a message.';return}
  btn.disabled=true;btn.textContent=bzT('Sending…');
- try{const r=await fetch('https://formsubmit.co/ajax/berennise.ramirez@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_subject:'Portfolio · mensaje de '+d.name,_replyto:d.email,_template:'table',_captcha:'false'})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+ try{const r=await fetch('/api/contacto',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({form:'portfolio',subject:'Portfolio · mensaje de '+d.name,reply_to:d.email,fields:[['Nombre',d.name],['Email',d.email],['Mensaje',d.message]],_honey:''})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
   msg.textContent=bzT('Thanks! Your message was sent. I’ll reply soon.');f.reset()}
  catch(err){msg.innerHTML=bzT('Something went wrong. Write to me at')+' <a href="mailto:berennise.ramirez@gmail.com">berennise.ramirez@gmail.com</a>'}
  btn.disabled=false;btn.textContent=bzT('Send')});
