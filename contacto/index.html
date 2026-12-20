@@ -375,10 +375,17 @@ drawRng('ARS');
 document.querySelectorAll('.mon button').forEach(b=>b.onclick=()=>{manualMon=true;drawRng(b.dataset.m)});
 document.getElementById('pais').addEventListener('change',e=>{if(!manualMon)drawRng(e.target.value==='Argentina'||!e.target.value?'ARS':'USD')});
 
-/* país detectado por la conexión: solo preselecciona, se puede cambiar */
+/* lista completa de países: los de arriba quedan fijos en el HTML; el resto se arma en español con Intl */
 const PAISES={AR:'Argentina',UY:'Uruguay',CL:'Chile',PY:'Paraguay',BO:'Bolivia',PE:'Perú',CO:'Colombia',EC:'Ecuador',VE:'Venezuela',MX:'México',CR:'Costa Rica',PA:'Panamá',DO:'República Dominicana',BR:'Brasil',ES:'España',US:'Estados Unidos'};
+const ISO='AD AE AF AG AI AL AM AO AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BQ BS BT BW BY BZ CA CC CD CF CG CH CI CK CM CN CU CV CW CX CY CZ DE DJ DK DM DZ EE EG EH ER ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PF PG PH PK PL PM PN PR PS PT PW QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UZ VA VC VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+const nombrePais=(()=>{try{const d=new Intl.DisplayNames(['es'],{type:'region'});return c=>PAISES[c]||d.of(c)}catch(e){return c=>PAISES[c]}})();
+(()=>{const s=document.getElementById('pais'),otro=[...s.options].find(o=>o.value==='Otro'),g=document.createElement('optgroup');g.label='Todos los países';
+ ISO.map(nombrePais).filter((n,i,a)=>n&&!/^[A-Z]{2}$/.test(n)&&a.indexOf(n)===i).sort((a,b)=>a.localeCompare(b,'es')).forEach(n=>g.appendChild(new Option(n,n)));
+ if(g.children.length)s.insertBefore(g,otro)})();
+
+/* país detectado por la conexión: solo preselecciona, se puede cambiar */
 fetch('/api/pais').then(r=>r.ok?r.json():{}).then(({country})=>{const s=document.getElementById('pais');
- if(!country||s.value)return;s.value=PAISES[country]||'Otro';s.dispatchEvent(new Event('change'))}).catch(()=>{});
+ if(!country||s.value)return;const n=nombrePais(country);s.value=n&&[...s.options].some(o=>o.value===n)?n:'Otro';s.dispatchEvent(new Event('change'))}).catch(()=>{});
 
 /* nombre en titulares */
 document.getElementById('nombre').addEventListener('input',e=>{const n=e.target.value.trim().split(' ')[0];document.querySelectorAll('.nm').forEach(s=>s.textContent=n||'vos')});
