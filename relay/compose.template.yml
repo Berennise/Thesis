@@ -1,0 +1,40 @@
+# Dokploy compose for the contact relay (project "Thesis", compose "relay").
+# relay/deploy.py inlines relay/app.py into configs.relay_app.content
+# (escaping "$" as "$$") and uploads the result as a raw Dokploy compose.
+services:
+  relay:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/app.py"]
+    configs:
+      - source: relay_app
+        target: /app/app.py
+    environment:
+      RELAY_TOKEN: ${RELAY_TOKEN:?RELAY_TOKEN is required}
+      SMTP_HOST: mail.box-build.com
+      SMTP_PORT: "25"
+      MAIL_FROM: no-reply@thesisdg.com
+      MAIL_TO: contacto@thesisdg.com
+      MAIL_COPY: berennise.ramirez@gmail.com
+      PORT: "8080"
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    cpus: 0.25
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - dokploy-network
+
+configs:
+  relay_app:
+    content: |
+__APP__
+
+networks:
+  dokploy-network:
+    external: true
