@@ -375,6 +375,11 @@ drawRng('ARS');
 document.querySelectorAll('.mon button').forEach(b=>b.onclick=()=>{manualMon=true;drawRng(b.dataset.m)});
 document.getElementById('pais').addEventListener('change',e=>{if(!manualMon)drawRng(e.target.value==='Argentina'||!e.target.value?'ARS':'USD')});
 
+/* país detectado por la conexión: solo preselecciona, se puede cambiar */
+const PAISES={AR:'Argentina',UY:'Uruguay',CL:'Chile',PY:'Paraguay',BO:'Bolivia',PE:'Perú',CO:'Colombia',EC:'Ecuador',VE:'Venezuela',MX:'México',CR:'Costa Rica',PA:'Panamá',DO:'República Dominicana',BR:'Brasil',ES:'España',US:'Estados Unidos'};
+fetch('/api/pais').then(r=>r.ok?r.json():{}).then(({country})=>{const s=document.getElementById('pais');
+ if(!country||s.value)return;s.value=PAISES[country]||'Otro';s.dispatchEvent(new Event('change'))}).catch(()=>{});
+
 /* nombre en titulares */
 document.getElementById('nombre').addEventListener('input',e=>{const n=e.target.value.trim().split(' ')[0];document.querySelectorAll('.nm').forEach(s=>s.textContent=n||'vos')});
 

@@ -104,3 +104,22 @@ test("other paths go to ASSETS", async () => {
   const r = await worker.fetch(new Request("https://thesisdg.com/"), mkEnv());
   assert.equal(await r.text(), "asset");
 });
+
+const geo = (cf) => {
+  const r = new Request("https://thesisdg.com/api/pais");
+  if (cf) Object.defineProperty(r, "cf", { value: cf });
+  return r;
+};
+test("GET /api/pais returns the visitor's country code", async () => {
+  const r = await worker.fetch(geo({ country: "AR", city: "Rosario" }), mkEnv());
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { country: "AR" });
+  assert.equal(r.headers.get("Cache-Control"), "no-store");
+  assert.equal(calls.length, 0);
+});
+test("GET /api/pais without geo data returns null", async () => {
+  for (const cf of [undefined, {}, { country: "XX" }, { country: "T1" }]) {
+    const r = await worker.fetch(geo(cf), mkEnv());
+    assert.deepEqual(await r.json(), { country: null });
+  }
+});

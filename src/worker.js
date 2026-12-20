@@ -68,10 +68,18 @@ async function handleContact(request, env) {
   return bad(502, "delivery failed");
 }
 
+// Visitor country (ISO 3166 alpha-2) from Cloudflare's geo data, used to preselect the
+// contact form country. XX = unknown, T1 = Tor: both reported as null.
+function visitorCountry(request) {
+  const code = request.cf && typeof request.cf.country === "string" ? request.cf.country : "";
+  return json(200, { country: /^[A-Z]{2}$/.test(code) && code !== "XX" ? code : null });
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === "/api/contacto") return handleContact(request, env);
+    if (pathname === "/api/pais") return visitorCountry(request);
     return env.ASSETS.fetch(request);
   },
 };
